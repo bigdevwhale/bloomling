@@ -1,0 +1,702 @@
+[
+ {
+  "key": "thinking_tower",
+  "ru": "Башенка раздумий",
+  "en": "Thinking Tower",
+  "gift": "THOUGHT",
+  "desc": "a narrow stone tower with one round window, a stack of old books on the sill and a brass telescope on the roof"
+ },
+ {
+  "key": "book_burrow",
+  "ru": "Нора в книгах",
+  "en": "Book Burrow",
+  "gift": "THOUGHT",
+  "desc": "a burrow in a grassy hillside with a door made from an old cloth-bound book and tiny bookshelves visible inside"
+ },
+ {
+  "key": "lamp_study",
+  "ru": "Кабинет под лампой",
+  "en": "Lamp-lit Study",
+  "gift": "THOUGHT",
+  "desc": "a tiny wooden study under a green-shaded reading lamp, a little writing desk, an inkwell and scattered blank paper"
+ },
+ {
+  "key": "walnut_shell",
+  "ru": "Ореховая скорлупка",
+  "en": "Walnut Shell Den",
+  "gift": "THOUGHT",
+  "desc": "a large walnut shell resting on moss with a little round door, a window and a thin tin chimney"
+ },
+ {
+  "key": "clock_house",
+  "ru": "Домик в часах",
+  "en": "Clock House",
+  "gift": "THOUGHT",
+  "desc": "an old carved wooden wall-clock case turned into a home, a tiny door below the dial and a slow brass pendulum"
+ },
+ {
+  "key": "hedge_maze",
+  "ru": "Беседка в лабиринте",
+  "en": "Hedge Maze Gazebo",
+  "gift": "THOUGHT",
+  "desc": "a small white gazebo with a bench at the centre of a neatly trimmed green hedge maze"
+ },
+ {
+  "key": "chess_rook",
+  "ru": "Шахматная ладья",
+  "en": "Chess Rook House",
+  "gift": "THOUGHT",
+  "desc": "a large carved wooden chess rook with arched windows and a little balcony, standing on checkered tiles"
+ },
+ {
+  "key": "jam_cupboard",
+  "ru": "Буфет с вареньем",
+  "en": "Jam Cupboard",
+  "gift": "THANKS",
+  "desc": "a small painted kitchen cupboard with open doors, shelves of jam jars under checked cloth lids and a lace curtain"
+ },
+ {
+  "key": "teacup_cottage",
+  "ru": "Домик-чашка",
+  "en": "Teacup Cottage",
+  "gift": "THANKS",
+  "desc": "a big porcelain teacup with a door cut in its side, a saucer for a porch and a spoon leaning by the entrance"
+ },
+ {
+  "key": "harvest_basket",
+  "ru": "Корзина урожая",
+  "en": "Harvest Basket",
+  "gift": "THANKS",
+  "desc": "a large wicker basket tipped on its side, lined with straw, red apples around it and a tiny patchwork blanket inside"
+ },
+ {
+  "key": "gift_box",
+  "ru": "Коробка-подарок",
+  "en": "Gift Box House",
+  "gift": "THANKS",
+  "desc": "a cardboard gift box with a big ribbon bow on the roof, a small door and two square windows cut in it"
+ },
+ {
+  "key": "bread_oven",
+  "ru": "Домик у печки",
+  "en": "Bread Oven Nook",
+  "gift": "THANKS",
+  "desc": "a round clay bread oven with a small arched door, fresh loaves on a wooden board and a sheaf of wheat"
+ },
+ {
+  "key": "sunflower_hut",
+  "ru": "Шалаш под подсолнухом",
+  "en": "Sunflower Shelter",
+  "gift": "THANKS",
+  "desc": "a tiny straw hut under one giant drooping sunflower head, seeds scattered on the doorstep"
+ },
+ {
+  "key": "pie_cottage",
+  "ru": "Домик с пирогом",
+  "en": "Pie Window Cottage",
+  "gift": "THANKS",
+  "desc": "a little white cottage with blue shutters, a pie cooling on the window sill and a checked tablecloth on the step"
+ },
+ {
+  "key": "hammock_tree",
+  "ru": "Гамак между берёз",
+  "en": "Hammock in the Birches",
+  "gift": "REST",
+  "desc": "two thin birch trunks with a striped cloth hammock between them and a small pillow"
+ },
+ {
+  "key": "pillow_fort",
+  "ru": "Крепость из подушек",
+  "en": "Pillow Fort",
+  "gift": "REST",
+  "desc": "a fort of plump pillows under a draped quilt, a string of warm fairy lights along the top and a cosy opening"
+ },
+ {
+  "key": "slipper_house",
+  "ru": "Домик-тапочек",
+  "en": "Slipper House",
+  "gift": "REST",
+  "desc": "one huge knitted slipper with a pompom, a round window in the toe and a tiny doormat"
+ },
+ {
+  "key": "haystack_nest",
+  "ru": "Стог сена",
+  "en": "Haystack Nest",
+  "gift": "REST",
+  "desc": "a soft golden haystack with a hollow in its side, a wool blanket tucked inside and a wooden pitchfork leaning nearby"
+ },
+ {
+  "key": "willow_hollow",
+  "ru": "Дупло в старой иве",
+  "en": "Willow Hollow",
+  "gift": "REST",
+  "desc": "a hollow in a gnarled old willow trunk, drooping branches hanging like a curtain and a moss mattress inside"
+ },
+ {
+  "key": "bathtub_bed",
+  "ru": "Ванна в лугу",
+  "en": "Meadow Bathtub",
+  "gift": "REST",
+  "desc": "an old enamel clawfoot bathtub standing in a meadow, filled with cushions and a folded quilt"
+ },
+ {
+  "key": "cloud_bed",
+  "ru": "Кровать-облако",
+  "en": "Cloud Bed",
+  "gift": "REST",
+  "desc": "a small bed shaped like a puffy white cloud on short wooden legs, a striped nightcap hanging from a hook"
+ },
+ {
+  "key": "little_lighthouse",
+  "ru": "Маячок",
+  "en": "Little Lighthouse",
+  "gift": "WORRY",
+  "desc": "a small red and white striped lighthouse on a rock, a warm lamp glowing at the top and a tiny door"
+ },
+ {
+  "key": "seashell_house",
+  "ru": "Ракушка",
+  "en": "Seashell Shelter",
+  "gift": "WORRY",
+  "desc": "a large pale spiral seashell lying on sand, a round door in its mouth and a pebble path leading to it"
+ },
+ {
+  "key": "branch_lantern",
+  "ru": "Фонарь на ветке",
+  "en": "Lantern Nook",
+  "gift": "WORRY",
+  "desc": "an old iron lantern hanging from a low branch, a tiny rope ladder, a candle and a folded blanket inside"
+ },
+ {
+  "key": "cairn_hut",
+  "ru": "Каменная хижина",
+  "en": "Cairn Hut",
+  "gift": "WORRY",
+  "desc": "a hut of stacked smooth river stones with a sturdy wooden door and soft moss growing on the roof"
+ },
+ {
+  "key": "umbrella_shelter",
+  "ru": "Под зонтиком",
+  "en": "Umbrella Shelter",
+  "gift": "WORRY",
+  "desc": "a big patterned umbrella planted in the grass as a roof, a round rug and a lit lantern beneath it"
+ },
+ {
+  "key": "bolted_burrow",
+  "ru": "Норка с засовом",
+  "en": "Bolted Burrow",
+  "gift": "WORRY",
+  "desc": "a round green door in a grassy bank with a heavy brass bolt, a doormat and a lamp glowing beside it"
+ },
+ {
+  "key": "music_box",
+  "ru": "Музыкальная шкатулка",
+  "en": "Music Box House",
+  "gift": "MEMORY",
+  "desc": "an open wooden music box with a little room inside, a tiny bed and a brass winding key on its side"
+ },
+ {
+  "key": "old_trunk",
+  "ru": "Старый сундук",
+  "en": "Old Trunk",
+  "gift": "MEMORY",
+  "desc": "an old leather travel trunk with brass corners, lid propped open, quilts and small keepsakes inside"
+ },
+ {
+  "key": "album_house",
+  "ru": "Домик из альбомов",
+  "en": "Album House",
+  "gift": "MEMORY",
+  "desc": "a little house built from stacked old photo albums, a ribbon bookmark hanging over the doorway as a curtain"
+ },
+ {
+  "key": "attic_corner",
+  "ru": "Чердачное окошко",
+  "en": "Attic Window",
+  "gift": "MEMORY",
+  "desc": "a slanted attic corner with a round window, a few old boxes, a small rocking chair and a knitted blanket"
+ },
+ {
+  "key": "grandma_dresser",
+  "ru": "Бабушкин комод",
+  "en": "Grandma's Dresser",
+  "gift": "MEMORY",
+  "desc": "a pulled-out drawer of an old carved dresser made into a bed with lace, scattered buttons and thread spools"
+ },
+ {
+  "key": "flower_press",
+  "ru": "Гербарий",
+  "en": "Herbarium Press",
+  "gift": "MEMORY",
+  "desc": "a wooden flower press propped open like a tiny two-storey house, pressed flowers peeking out between the boards"
+ },
+ {
+  "key": "old_well",
+  "ru": "Старый колодец",
+  "en": "Old Well",
+  "gift": "MEMORY",
+  "desc": "an old stone well under a little shingled roof, a bucket on a rope and a small door in its side"
+ },
+ {
+  "key": "little_bathhouse",
+  "ru": "Банька",
+  "en": "Little Bathhouse",
+  "gift": "BODY",
+  "desc": "a tiny log bathhouse with a smoking chimney, a birch-twig broom by the door and a wooden bucket"
+ },
+ {
+  "key": "rain_barrel",
+  "ru": "Бочка с дождевой водой",
+  "en": "Rain Barrel House",
+  "gift": "BODY",
+  "desc": "a wooden rain barrel with a round door, a tin ladle hanging on its side and a lily pad floating on top"
+ },
+ {
+  "key": "pumpkin_house",
+  "ru": "Тыква",
+  "en": "Pumpkin House",
+  "gift": "BODY",
+  "desc": "a large ripe orange pumpkin with an arched wooden door, a curling vine over the top and leaves around"
+ },
+ {
+  "key": "skipping_shed",
+  "ru": "Сарайчик со скакалкой",
+  "en": "Skipping Rope Shed",
+  "gift": "BODY",
+  "desc": "a small wooden shed with a skipping rope on a hook, a little ball and tiny sneakers by the door"
+ },
+ {
+  "key": "spring_grotto",
+  "ru": "Родник",
+  "en": "Spring Grotto",
+  "gift": "BODY",
+  "desc": "a little stone grotto over a bubbling spring, a tin cup on a chain and green ferns all around"
+ },
+ {
+  "key": "orchard_leanto",
+  "ru": "Шалаш в саду",
+  "en": "Orchard Lean-to",
+  "gift": "BODY",
+  "desc": "a branch lean-to under an apple tree, a basket of apples and a clay jug of water by the entrance"
+ },
+ {
+  "key": "long_table",
+  "ru": "Дом с длинным столом",
+  "en": "Long Table Porch",
+  "gift": "PEOPLE",
+  "desc": "a wide open porch with a long wooden table, many mismatched chairs and a string of paper lanterns above"
+ },
+ {
+  "key": "twin_burrow",
+  "ru": "Двойная норка",
+  "en": "Twin Burrow",
+  "gift": "PEOPLE",
+  "desc": "two round doors side by side in a grassy hill, sharing one porch with a bench and two mugs"
+ },
+ {
+  "key": "old_tram",
+  "ru": "Старый трамвайчик",
+  "en": "Old Tram Car",
+  "gift": "PEOPLE",
+  "desc": "a little retired red tram car resting in tall grass, curtains in its windows and a step at the door"
+ },
+ {
+  "key": "linden_bench",
+  "ru": "Скамейка под липой",
+  "en": "Bench under the Linden",
+  "gift": "PEOPLE",
+  "desc": "a wooden bench under a linden tree, a small plank roof above it and a teapot with two cups on the seat"
+ },
+ {
+  "key": "birdhouse_row",
+  "ru": "Скворечники в ряд",
+  "en": "Birdhouse Row",
+  "gift": "PEOPLE",
+  "desc": "three colourful wooden birdhouses on one post, joined by little rope bridges"
+ },
+ {
+  "key": "samovar_house",
+  "ru": "Самовар",
+  "en": "Samovar House",
+  "gift": "PEOPLE",
+  "desc": "a large polished brass samovar with a small door at its base and teacups hanging around it"
+ },
+ {
+  "key": "kiosk_cafe",
+  "ru": "Ларёк-кафе",
+  "en": "Kiosk Café",
+  "gift": "PEOPLE",
+  "desc": "a tiny kiosk with a striped awning, two stools at the counter and a pot of flowers"
+ },
+ {
+  "key": "treetop_fort",
+  "ru": "Крепость на дереве",
+  "en": "Treetop Fort",
+  "gift": "COURAGE",
+  "desc": "a wooden fort high in an oak with a rope ladder, a small plain pennant and a lookout platform"
+ },
+ {
+  "key": "castle_turret",
+  "ru": "Башня крепости",
+  "en": "Castle Turret",
+  "gift": "COURAGE",
+  "desc": "a small stone castle turret with battlements, a pennant on top and a heavy studded oak door"
+ },
+ {
+  "key": "balloon_basket",
+  "ru": "Воздушный шар",
+  "en": "Hot-Air Balloon",
+  "gift": "COURAGE",
+  "desc": "a wicker basket under a patchwork hot-air balloon, tied with ropes to a wooden peg in the grass"
+ },
+ {
+  "key": "cliff_cave",
+  "ru": "Пещера в скале",
+  "en": "Cliff Cave",
+  "gift": "COURAGE",
+  "desc": "a cave mouth halfway up a rocky cliff, a rope ladder hanging down, a ledge and a small campfire"
+ },
+ {
+  "key": "boat_hull",
+  "ru": "Перевёрнутая лодка",
+  "en": "Boat Hull Cabin",
+  "gift": "COURAGE",
+  "desc": "an upturned wooden boat hull made into a cabin, a brass porthole window and an anchor by the door"
+ },
+ {
+  "key": "knight_helmet",
+  "ru": "Рыцарский шлем",
+  "en": "Knight's Helmet House",
+  "gift": "COURAGE",
+  "desc": "an old steel knight's helmet lying on its side, the visor raised as a door and a red plume on top"
+ },
+ {
+  "key": "stargazer_tower",
+  "ru": "Звездочётная башня",
+  "en": "Stargazer Tower",
+  "gift": "DREAM",
+  "desc": "a slim tower with a domed roof, a brass telescope poking out and paper stars hanging from the eaves"
+ },
+ {
+  "key": "moon_swing",
+  "ru": "Качели-месяц",
+  "en": "Crescent Moon Swing",
+  "gift": "DREAM",
+  "desc": "a wooden crescent moon hanging from ropes like a swing, with a soft cushion and a small lantern"
+ },
+ {
+  "key": "paper_boat",
+  "ru": "Бумажный кораблик",
+  "en": "Paper Boat",
+  "gift": "DREAM",
+  "desc": "a large folded paper boat floating on a still pond, a tiny sail and a candle glowing inside"
+ },
+ {
+  "key": "cloud_cottage",
+  "ru": "Домик на облаке",
+  "en": "Cloud Cottage",
+  "gift": "DREAM",
+  "desc": "a little white cottage sitting on a fluffy cloud, a rope ladder hanging down to the grass"
+ },
+ {
+  "key": "map_tent",
+  "ru": "Шатёр из карты",
+  "en": "Map Tent",
+  "gift": "DREAM",
+  "desc": "a small tent sewn from an old pictorial map without lettering, a compass hanging at the entrance"
+ },
+ {
+  "key": "bottle_house",
+  "ru": "Дом в бутылке",
+  "en": "House in a Bottle",
+  "gift": "DREAM",
+  "desc": "a big green glass bottle lying on its side with a tiny house built inside, the cork used as a door"
+ },
+ {
+  "key": "lantern_gazebo",
+  "ru": "Беседка с фонариками",
+  "en": "Wish Lantern Gazebo",
+  "gift": "DREAM",
+  "desc": "a round gazebo hung with dozens of glowing paper lanterns, a cushion and an open notebook inside"
+ },
+ {
+  "key": "kettle_house",
+  "ru": "Чайник",
+  "en": "Kettle House",
+  "gift": "STEAM",
+  "desc": "a big copper kettle with a door in its belly, a thin wisp of steam from the spout and a small ladder"
+ },
+ {
+  "key": "little_forge",
+  "ru": "Кузня",
+  "en": "Little Forge",
+  "gift": "STEAM",
+  "desc": "a tiny stone forge with a glowing hearth, an anvil, a hammer and leather bellows by the door"
+ },
+ {
+  "key": "steam_engine",
+  "ru": "Паровозик",
+  "en": "Little Steam Engine",
+  "gift": "STEAM",
+  "desc": "a small green steam locomotive on a short piece of track, a puff of steam and a door in the cab"
+ },
+ {
+  "key": "geyser_hut",
+  "ru": "Домик у гейзера",
+  "en": "Hot Spring Hut",
+  "gift": "STEAM",
+  "desc": "a stone hut beside a small hot spring with steam rising, smooth rocks and a wooden bucket"
+ },
+ {
+  "key": "chilli_house",
+  "ru": "Перчик",
+  "en": "Chilli Pepper House",
+  "gift": "STEAM",
+  "desc": "a giant red chilli pepper standing in a clay pot of soil, with a little door and a round window"
+ },
+ {
+  "key": "drum_house",
+  "ru": "Барабан",
+  "en": "Drum House",
+  "gift": "STEAM",
+  "desc": "a large red and gold drum with a door cut in its side and two drumsticks crossed above it"
+ },
+ {
+  "key": "reed_hut",
+  "ru": "Хижина в камышах",
+  "en": "Reed Hut on Stilts",
+  "gift": "QUIET",
+  "desc": "a reed hut on thin stilts over still water, a narrow wooden walkway and a lantern at the door"
+ },
+ {
+  "key": "snow_hut",
+  "ru": "Снежный домик",
+  "en": "Snow Hut",
+  "gift": "QUIET",
+  "desc": "a small snow-block igloo with a warm glow inside and a pair of mittens drying by the entrance"
+ },
+ {
+  "key": "glass_dome",
+  "ru": "Под стеклянным колпаком",
+  "en": "Glass Dome",
+  "gift": "QUIET",
+  "desc": "a glass cloche over a tiny mossy garden with a wooden bench and a little candle"
+ },
+ {
+  "key": "tea_pavilion",
+  "ru": "Чайный павильон",
+  "en": "Tea Pavilion",
+  "gift": "QUIET",
+  "desc": "a small wooden pavilion with paper screens, a low table with a teapot and a stone lantern outside"
+ },
+ {
+  "key": "rock_cell",
+  "ru": "Келья в скале",
+  "en": "Rock Cell",
+  "gift": "QUIET",
+  "desc": "a small arched niche carved into a grey rock face, a single candle and a woven mat"
+ },
+ {
+  "key": "lily_pad",
+  "ru": "Лист кувшинки",
+  "en": "Lily Pad House",
+  "gift": "QUIET",
+  "desc": "a tiny round hut on a large floating lily pad, a white water lily blooming beside it"
+ },
+ {
+  "key": "candle_lantern",
+  "ru": "Свечной фонарь",
+  "en": "Candle Lantern House",
+  "gift": "QUIET",
+  "desc": "a big glass candle lantern with a little door, a soft flame inside and wax drips on its base"
+ },
+ {
+  "key": "block_house",
+  "ru": "Домик из кубиков",
+  "en": "Toy Block House",
+  "gift": "PLAY",
+  "desc": "a little house built of plain painted wooden toy blocks in red, yellow and blue"
+ },
+ {
+  "key": "carousel",
+  "ru": "Карусель",
+  "en": "Carousel",
+  "gift": "PLAY",
+  "desc": "a tiny merry-go-round with a striped canopy and small wooden seats, strings of bunting around it"
+ },
+ {
+  "key": "slide_house",
+  "ru": "Домик с горкой",
+  "en": "Slide House",
+  "gift": "PLAY",
+  "desc": "a wooden playhouse with a slide coming down from its upper door and a sandbox in front"
+ },
+ {
+  "key": "big_top",
+  "ru": "Шапито",
+  "en": "Big Top Tent",
+  "gift": "PLAY",
+  "desc": "a small red and white striped circus tent with pennants on top and a round entrance"
+ },
+ {
+  "key": "rubber_boot",
+  "ru": "Резиновый сапог",
+  "en": "Rubber Boot House",
+  "gift": "PLAY",
+  "desc": "a giant yellow rubber boot standing in a puddle, a window in the heel and a door in the toe"
+ },
+ {
+  "key": "top_hat",
+  "ru": "Шляпа фокусника",
+  "en": "Magician's Hat",
+  "gift": "PLAY",
+  "desc": "a tall black top hat with a red ribbon band, a small door cut in its side and confetti on the ground"
+ },
+ {
+  "key": "kite_treehouse",
+  "ru": "Домик со змеями",
+  "en": "Kite Treehouse",
+  "gift": "PLAY",
+  "desc": "a small treehouse with colourful paper kites tangled in the branches above it"
+ },
+ {
+  "key": "pencil_house",
+  "ru": "Домик из карандашей",
+  "en": "Pencil House",
+  "gift": "MAKE",
+  "desc": "a round house made of tall coloured pencils standing in a ring, their sharpened tips forming the roof"
+ },
+ {
+  "key": "potter_hut",
+  "ru": "Гончарная",
+  "en": "Potter's Hut",
+  "gift": "MAKE",
+  "desc": "a clay hut with a potter's wheel by the door and freshly made pots drying on a shelf"
+ },
+ {
+  "key": "thread_spool",
+  "ru": "Катушка ниток",
+  "en": "Thread Spool House",
+  "gift": "MAKE",
+  "desc": "a large wooden thread spool wound with red thread, a door in the middle and a sewing needle as a flagpole"
+ },
+ {
+  "key": "paint_tin",
+  "ru": "Банка с краской",
+  "en": "Paint Tin House",
+  "gift": "MAKE",
+  "desc": "a big paint tin with colourful drips down its sides, a round door and paintbrushes standing like a fence"
+ },
+ {
+  "key": "woodshop",
+  "ru": "Мастерская",
+  "en": "Woodshop",
+  "gift": "MAKE",
+  "desc": "a tiny wooden workshop with a workbench, curled wood shavings, a saw and small tools on the wall"
+ },
+ {
+  "key": "loom_corner",
+  "ru": "Ткацкий станок",
+  "en": "Loom Corner",
+  "gift": "MAKE",
+  "desc": "a small wooden weaving loom with half-woven striped cloth and baskets of yarn balls around it"
+ },
+ {
+  "key": "origami_house",
+  "ru": "Бумажный домик",
+  "en": "Origami House",
+  "gift": "MAKE",
+  "desc": "a folded paper origami house in soft pastel colours with a folded paper star on the roof"
+ },
+ {
+  "key": "mushroom_house",
+  "ru": "Грибной домик",
+  "en": "Mushroom House",
+  "gift": "WONDER",
+  "desc": "a big red-capped mushroom with white spots, a door in the stem and a little round window"
+ },
+ {
+  "key": "stump_house",
+  "ru": "Пень с дверцей",
+  "en": "Stump House",
+  "gift": "WONDER",
+  "desc": "a hollow mossy tree stump with an arched wooden door, ferns and tiny mushrooms around it"
+ },
+ {
+  "key": "acorn_cottage",
+  "ru": "Жёлудь",
+  "en": "Acorn Cottage",
+  "gift": "WONDER",
+  "desc": "a giant acorn with its cap as the roof, a round door and a ladder made of twigs"
+ },
+ {
+  "key": "greenhouse",
+  "ru": "Теплица",
+  "en": "Little Greenhouse",
+  "gift": "WONDER",
+  "desc": "a tiny glass greenhouse with potted seedlings, a watering can and climbing beans inside"
+ },
+ {
+  "key": "branch_nest",
+  "ru": "Гнездо на ветке",
+  "en": "Branch Nest",
+  "gift": "WONDER",
+  "desc": "a large woven twig nest on a branch, lined with moss and down, with a broad leaf as a roof"
+ },
+ {
+  "key": "pinecone_hut",
+  "ru": "Шишка",
+  "en": "Pine Cone Hut",
+  "gift": "WONDER",
+  "desc": "a huge pine cone standing in fallen pine needles, a small door tucked between its scales"
+ },
+ {
+  "key": "bluebell_house",
+  "ru": "Колокольчик",
+  "en": "Bluebell House",
+  "gift": "WONDER",
+  "desc": "a big drooping bluebell flower forming a roof, a tiny lantern hanging inside and a pebble path"
+ },
+ {
+  "key": "mitten_house",
+  "ru": "Варежка",
+  "en": "Mitten House",
+  "gift": "KIND",
+  "desc": "a large knitted red mitten lying in the snow with a round opening and a warm glow inside"
+ },
+ {
+  "key": "tea_cosy",
+  "ru": "Грелка для чайника",
+  "en": "Tea Cosy Cottage",
+  "gift": "KIND",
+  "desc": "a knitted tea cosy shaped like a cottage, with a pompom chimney and buttons for windows"
+ },
+ {
+  "key": "patchwork_cottage",
+  "ru": "Лоскутный домик",
+  "en": "Patchwork Cottage",
+  "gift": "KIND",
+  "desc": "a little cottage covered entirely in patchwork quilt fabric, with button windows and a felt door"
+ },
+ {
+  "key": "yarn_basket",
+  "ru": "Корзинка с клубками",
+  "en": "Yarn Basket",
+  "gift": "KIND",
+  "desc": "a wicker basket full of soft yarn balls, a folded blanket on top and knitting needles tucked in"
+ },
+ {
+  "key": "fireside_nook",
+  "ru": "Уголок у камина",
+  "en": "Fireside Nook",
+  "gift": "KIND",
+  "desc": "a small brick fireplace with a crackling fire, a tiny armchair, a footstool and a mug of cocoa"
+ },
+ {
+  "key": "rose_arbour",
+  "ru": "Беседка в розах",
+  "en": "Rose Arbour",
+  "gift": "KIND",
+  "desc": "a white wooden arbour covered with climbing pink roses and a cushioned seat inside"
+ }
+]

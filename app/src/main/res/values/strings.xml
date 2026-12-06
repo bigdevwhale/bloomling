@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Bloomling</string>
+    <string name="widget_name">Mood of the day</string>
+    <string name="widget_hint">How are you?</string>
+</resources>

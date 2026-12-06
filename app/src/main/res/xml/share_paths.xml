@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Postcards before they're shared, and the camera's shot before it is kept. -->
+<paths>
+    <cache-path name="share" path="share/" />
+    <cache-path name="shot" path="." />
+</paths>

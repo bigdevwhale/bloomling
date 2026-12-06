@@ -1,0 +1,3737 @@
+[
+ {
+  "key": "THOUGHT",
+  "ru": "Мысли",
+  "en": "Thoughts",
+  "lineRu": "Помогает разложить мысли по полочкам.",
+  "lineEn": "Helps you put your thoughts in order.",
+  "questions": [
+   {
+    "ru": "О чём сегодня думалось чаще всего?",
+    "en": "What kept coming back to your mind today?"
+   },
+   {
+    "ru": "Какое решение далось легче, чем казалось?",
+    "en": "Which decision turned out easier than it seemed?"
+   },
+   {
+    "ru": "Что сегодня удалось понять?",
+    "en": "What finally made sense to you today?"
+   },
+   {
+    "ru": "Какой вопрос не даёт покоя?",
+    "en": "What question won't leave you alone?"
+   },
+   {
+    "ru": "Какой совет хочется дать себе на завтра?",
+    "en": "What advice would you give yourself for tomorrow?"
+   },
+   {
+    "ru": "Что сегодня заставило задуматься?",
+    "en": "What made you stop and think today?"
+   },
+   {
+    "ru": "Какую мысль хочется додумать завтра?",
+    "en": "Which thought do you want to finish tomorrow?"
+   },
+   {
+    "ru": "Из чего сегодня пришлось выбирать?",
+    "en": "What did you have to choose between today?"
+   },
+   {
+    "ru": "Что сегодня вышло не так, как думалось?",
+    "en": "What turned out differently than you expected?"
+   },
+   {
+    "ru": "Какая мелочь сегодня оказалась важной?",
+    "en": "What small thing turned out to matter today?"
+   },
+   {
+    "ru": "О чём можно больше не думать?",
+    "en": "What can you stop thinking about now?"
+   },
+   {
+    "ru": "О чём хочется узнать побольше?",
+    "en": "What would you like to learn more about?"
+   },
+   {
+    "ru": "Какое слово подходит к сегодняшнему дню?",
+    "en": "What word fits today?"
+   },
+   {
+    "ru": "Что сегодня было главным?",
+    "en": "What was the main thing today?"
+   },
+   {
+    "ru": "Что нового о себе удалось узнать?",
+    "en": "What did you learn about yourself lately?"
+   },
+   {
+    "ru": "Какую фразу из сегодняшнего дня хочется запомнить?",
+    "en": "Which line from today do you want to keep?"
+   },
+   {
+    "ru": "Что сейчас важнее всего?",
+    "en": "What matters most right now?"
+   },
+   {
+    "ru": "Если бы день был книгой – как бы она называлась?",
+    "en": "If today were a book, what would it be called?"
+   },
+   {
+    "ru": "Что хочется сделать по-другому?",
+    "en": "What would you do differently?"
+   },
+   {
+    "ru": "В чём сегодня удалось разобраться?",
+    "en": "What did you manage to figure out today?"
+   },
+   {
+    "ru": "Какое сомнение сегодня стало меньше?",
+    "en": "Which doubt got smaller today?"
+   },
+   {
+    "ru": "О чём хочется спросить мудрого друга?",
+    "en": "What would you ask a wise friend?"
+   },
+   {
+    "ru": "Что давно откладывается – и почему?",
+    "en": "What have you been putting off, and why?"
+   },
+   {
+    "ru": "Что сегодня было лишним?",
+    "en": "What was unnecessary today?"
+   },
+   {
+    "ru": "Какой следующий шаг самый маленький?",
+    "en": "What's the smallest next step?"
+   },
+   {
+    "ru": "Какая мысль сегодня удивила?",
+    "en": "Which thought surprised you today?"
+   },
+   {
+    "ru": "Чему научил сегодняшний день?",
+    "en": "What did today teach you?"
+   },
+   {
+    "ru": "Что сегодня было ясно, а что – в тумане?",
+    "en": "What felt clear today, and what felt foggy?"
+   },
+   {
+    "ru": "Какую идею стоит записать, пока не забылась?",
+    "en": "What idea should you jot down before it slips away?"
+   },
+   {
+    "ru": "Что можно упростить?",
+    "en": "What could be made simpler?"
+   }
+  ],
+  "help": [
+   {
+    "ru": "Запиши три мысли, которые крутятся в голове. Просто запиши – решать не нужно.",
+    "en": "Write down three thoughts that keep spinning. Just write them – no need to solve anything."
+   },
+   {
+    "ru": "Выбери одну мысль и спроси: можно ли с ней что-то сделать сегодня? Если нет – пусть ждёт до завтра.",
+    "en": "Pick one thought and ask: is there anything to do about it today? If not, it can wait till tomorrow."
+   },
+   {
+    "ru": "Раздели листок на две части: «знаю точно» и «только кажется». Пять минут, не больше.",
+    "en": "Split a page in two: “I know for sure” and “it only seems so”. Five minutes, no more."
+   },
+   {
+    "ru": "Расскажи мне вслух, о чём думаешь. Я слушаю и не перебиваю.",
+    "en": "Tell me out loud what's on your mind. I'm listening, no interrupting."
+   },
+   {
+    "ru": "Выпиши одно решение, которое ждёт. Рядом – самый маленький шаг к нему.",
+    "en": "Write down one decision that's waiting. Next to it, the tiniest step toward it."
+   },
+   {
+    "ru": "Посмотри в окно одну минуту. Мысли подождут.",
+    "en": "Look out of the window for one minute. The thoughts can wait."
+   },
+   {
+    "ru": "Спроси себя: что из этого будет важно через год? Остальное можно отпустить.",
+    "en": "Ask yourself: which of this will still matter in a year? The rest can go."
+   },
+   {
+    "ru": "Убери со стола три лишние вещи. Порядок снаружи помогает и внутри.",
+    "en": "Clear three things off your desk. Tidy outside helps tidy inside."
+   }
+  ],
+  "react": {
+   "JOY": [
+    {
+     "ru": "Хороший день. Запомню, какой он.",
+     "en": "A good day. I'll remember what it was like."
+    },
+    {
+     "ru": "Как хорошо. Интересно, что сделало его таким?",
+     "en": "How lovely. I wonder what made it so."
+    },
+    {
+     "ru": "Светлая голова – светлый день.",
+     "en": "A clear head, a bright day."
+    }
+   ],
+   "CALM": [
+    {
+     "ru": "Тихо и ясно. Можно подумать о чём-нибудь не спеша.",
+     "en": "Calm and clear. A good time to think slowly."
+    },
+    {
+     "ru": "Спокойствие – хорошая почва для мыслей.",
+     "en": "Calm is good soil for thoughts."
+    },
+    {
+     "ru": "Посидим? Иногда мысли приходят сами.",
+     "en": "Shall we sit a while? Sometimes thoughts come on their own."
+    }
+   ],
+   "SAD": [
+    {
+     "ru": "Грустно – значит, что-то важно. Я рядом.",
+     "en": "Sadness means something matters. I'm here."
+    },
+    {
+     "ru": "Можно не разбираться прямо сейчас. Просто посидим.",
+     "en": "No need to figure it out right now. Let's just sit."
+    },
+    {
+     "ru": "Грусть тоже о чём-то говорит. Послушаем её вместе?",
+     "en": "Sadness is saying something too. Shall we listen together?"
+    }
+   ],
+   "ANXIOUS": [
+    {
+     "ru": "Много мыслей сразу? Давай по одной.",
+     "en": "Too many thoughts at once? Let's take them one by one."
+    },
+    {
+     "ru": "Тревога громкая, но не всегда права.",
+     "en": "Worry is loud, but it isn't always right."
+    },
+    {
+     "ru": "Я рядом. Разберём, что твоё, а что нет.",
+     "en": "I'm here. We'll sort out what's yours and what isn't."
+    }
+   ],
+   "ANGRY": [
+    {
+     "ru": "Злость – тоже мысль: что-то не так. Так бывает.",
+     "en": "Anger is a thought too: something's wrong. That happens."
+    },
+    {
+     "ru": "Сначала остынем, потом подумаем. Я никуда не денусь.",
+     "en": "Cool down first, think later. I'm not going anywhere."
+    },
+    {
+     "ru": "Что-то задело. Это важно знать.",
+     "en": "Something stung. That's worth knowing."
+    }
+   ]
+  },
+  "letter": [
+   {
+    "ru": "Вот одна мысль из хорошего дня. Это было {date}.",
+    "en": "Here's a thought from a good day. It was {date}."
+   },
+   {
+    "ru": "Смотри, что нашлось на полке. Запись от {date}.",
+    "en": "Look what turned up on the shelf. A note from {date}."
+   },
+   {
+    "ru": "Перечитай. Вот как думалось {date}.",
+    "en": "Read this again. This is how things looked on {date}."
+   }
+  ]
+ },
+ {
+  "key": "THANKS",
+  "ru": "Благодарность",
+  "en": "Gratitude",
+  "lineRu": "Учит замечать хорошее.",
+  "lineEn": "Helps you notice the good things.",
+  "questions": [
+   {
+    "ru": "За что сегодня хочется сказать спасибо?",
+    "en": "What are you thankful for today?"
+   },
+   {
+    "ru": "Кто сегодня сделал что-то хорошее?",
+    "en": "Who did something kind today?"
+   },
+   {
+    "ru": "Что сегодня было вкусным?",
+    "en": "What tasted good today?"
+   },
+   {
+    "ru": "Какой звук сегодня был приятным?",
+    "en": "What sound was nice to hear today?"
+   },
+   {
+    "ru": "Что сегодня получилось?",
+    "en": "What went well today?"
+   },
+   {
+    "ru": "Какая вещь сегодня выручила?",
+    "en": "Which thing came in handy today?"
+   },
+   {
+    "ru": "Кому хочется написать «спасибо»?",
+    "en": "Who would you like to send a thank-you to?"
+   },
+   {
+    "ru": "Что хорошего было утром?",
+    "en": "What was good this morning?"
+   },
+   {
+    "ru": "Какая мелочь сегодня порадовала?",
+    "en": "What little thing made you smile today?"
+   },
+   {
+    "ru": "За что можно сказать спасибо своему телу?",
+    "en": "What can you thank your body for?"
+   },
+   {
+    "ru": "Что сегодня было тёплым – в любом смысле?",
+    "en": "What felt warm today, in any sense?"
+   },
+   {
+    "ru": "Какое место сегодня было уютным?",
+    "en": "Which place felt cosy today?"
+   },
+   {
+    "ru": "Что сегодня было бесплатным, но ценным?",
+    "en": "What was free but precious today?"
+   },
+   {
+    "ru": "Чья улыбка сегодня запомнилась?",
+    "en": "Whose smile stayed with you today?"
+   },
+   {
+    "ru": "Что сегодня далось легко?",
+    "en": "What came easily today?"
+   },
+   {
+    "ru": "Что сегодня могло пойти не так, но обошлось?",
+    "en": "What could have gone wrong today but didn't?"
+   },
+   {
+    "ru": "Какой запах сегодня понравился?",
+    "en": "Which smell did you like today?"
+   },
+   {
+    "ru": "Какая песня сегодня была в тему?",
+    "en": "Which song fit the day?"
+   },
+   {
+    "ru": "Что хорошего есть в твоём доме?",
+    "en": "What's good about your home?"
+   },
+   {
+    "ru": "За какую свою привычку можно сказать себе спасибо?",
+    "en": "Which of your habits deserves a thank-you?"
+   },
+   {
+    "ru": "Что сегодня было красивым?",
+    "en": "What was beautiful today?"
+   },
+   {
+    "ru": "Кто тебя сегодня выслушал?",
+    "en": "Who listened to you today?"
+   },
+   {
+    "ru": "Какое удобство сегодня оказалось кстати?",
+    "en": "What small comfort came at just the right time?"
+   },
+   {
+    "ru": "Что из прошлого года радует до сих пор?",
+    "en": "What from last year still makes you glad?"
+   },
+   {
+    "ru": "Что сегодня случилось вовремя?",
+    "en": "What happened just in time today?"
+   },
+   {
+    "ru": "Какой подарок, хоть крошечный, сегодня случился?",
+    "en": "What gift, even a tiny one, came your way today?"
+   },
+   {
+    "ru": "Что хорошего в сегодняшней погоде?",
+    "en": "What's good about today's weather?"
+   },
+   {
+    "ru": "За что спасибо вчерашнему дню?",
+    "en": "What can you thank yesterday for?"
+   },
+   {
+    "ru": "Что сегодня рассмешило?",
+    "en": "What made you laugh today?"
+   },
+   {
+    "ru": "Что хочется сохранить из этого дня?",
+    "en": "What would you like to keep from today?"
+   }
+  ],
+  "help": [
+   {
+    "ru": "Вспомни три хорошие мелочи за день. Можно совсем крошечные.",
+    "en": "Think of three good little things from today. Tiny ones count."
+   },
+   {
+    "ru": "Напиши кому-нибудь короткое «спасибо». Одна строчка.",
+    "en": "Send someone a short thank-you. Just one line."
+   },
+   {
+    "ru": "Найди в комнате вещь, которая служит тебе давно. Скажи ей спасибо – я никому не скажу.",
+    "en": "Find something in the room that has served you for years. Thank it – I won't tell anyone."
+   },
+   {
+    "ru": "Съешь что-нибудь вкусное медленно, чтобы почувствовать вкус.",
+    "en": "Eat something tasty slowly, really noticing the taste."
+   },
+   {
+    "ru": "Пролистай старые фото и найди одно, от которого теплеет.",
+    "en": "Scroll through old photos and find one that warms you."
+   },
+   {
+    "ru": "Скажи спасибо своему телу за одну вещь, которую оно сегодня сделало.",
+    "en": "Thank your body for one thing it did today."
+   },
+   {
+    "ru": "Подойди к окну и найди что-нибудь красивое. Хоть облако.",
+    "en": "Go to the window and find something beautiful. Even a cloud will do."
+   },
+   {
+    "ru": "Вспомни человека, который однажды тебе помог. Просто подумай о нём минутку.",
+    "en": "Think of someone who once helped you. Just spend a minute with that thought."
+   }
+  ],
+  "react": {
+   "JOY": [
+    {
+     "ru": "Как хорошо. Давай запомним этот день.",
+     "en": "How lovely. Let's remember this day."
+    },
+    {
+     "ru": "Радость – тоже подарок. Спасибо, что делишься.",
+     "en": "Joy is a gift too. Thanks for sharing it."
+    },
+    {
+     "ru": "Вот бы закатать этот день в баночку.",
+     "en": "I wish I could keep this day in a jar."
+    }
+   ],
+   "CALM": [
+    {
+     "ru": "Тихий день – тоже хороший день.",
+     "en": "A quiet day is a good day too."
+    },
+    {
+     "ru": "Спокойно. За это тоже можно сказать спасибо.",
+     "en": "Peaceful. That's something to be thankful for too."
+    },
+    {
+     "ru": "Хорошо, когда можно просто быть.",
+     "en": "It's nice when you can just be."
+    }
+   ],
+   "SAD": [
+    {
+     "ru": "Грустно. Я посижу рядом – искать хорошее не нужно.",
+     "en": "It's sad. I'll sit with you – no need to look for the bright side."
+    },
+    {
+     "ru": "Сегодня можно никого не благодарить. Можно просто грустить.",
+     "en": "No need to be thankful today. You can just be sad."
+    },
+    {
+     "ru": "Спасибо, что честно. Я с тобой.",
+     "en": "Thank you for being honest. I'm with you."
+    }
+   ],
+   "ANXIOUS": [
+    {
+     "ru": "Тревожно. Давай подышим вместе.",
+     "en": "Feeling uneasy. Let's breathe together."
+    },
+    {
+     "ru": "Я здесь, рядом. Всё по очереди.",
+     "en": "I'm right here. One thing at a time."
+    },
+    {
+     "ru": "Тревога пройдёт. А я останусь.",
+     "en": "The worry will pass. I'll stay."
+    }
+   ],
+   "ANGRY": [
+    {
+     "ru": "Злиться можно. Я подожду, пока отпустит.",
+     "en": "It's okay to be angry. I'll wait till it eases."
+    },
+    {
+     "ru": "Что-то совсем не так. Понятно, почему кипит.",
+     "en": "Something's really wrong. No wonder you're boiling."
+    },
+    {
+     "ru": "Сегодня не до спасибо. И это нормально.",
+     "en": "Not a day for thank-yous. That's fine."
+    }
+   ]
+  },
+  "letter": [
+   {
+    "ru": "Вот за что было спасибо {date}.",
+    "en": "Here's what you were thankful for on {date}."
+   },
+   {
+    "ru": "Держи, это из хорошего дня – {date}.",
+    "en": "Here, this is from a good day – {date}."
+   },
+   {
+    "ru": "Смотри, сколько тепла было {date}.",
+    "en": "Look how much warmth there was on {date}."
+   }
+  ]
+ },
+ {
+  "key": "REST",
+  "ru": "Отдых",
+  "en": "Rest",
+  "lineRu": "Разрешает отдыхать без вины.",
+  "lineEn": "Lets you rest without feeling guilty.",
+  "questions": [
+   {
+    "ru": "Что сегодня можно было не делать?",
+    "en": "What could you have skipped today?"
+   },
+   {
+    "ru": "Когда сегодня удалось передохнуть?",
+    "en": "When did you get a breather today?"
+   },
+   {
+    "ru": "Какой отдых тебе нравится больше всего?",
+    "en": "What's your favourite way to rest?"
+   },
+   {
+    "ru": "Что сегодня отняло больше всего сил?",
+    "en": "What took the most out of you today?"
+   },
+   {
+    "ru": "Что хочется сделать в ближайший выходной?",
+    "en": "What would you like to do on your next day off?"
+   },
+   {
+    "ru": "Где тебе лучше всего отдыхается?",
+    "en": "Where do you rest best?"
+   },
+   {
+    "ru": "Сколько часов сна было этой ночью?",
+    "en": "How many hours of sleep did you get last night?"
+   },
+   {
+    "ru": "Что можно перенести на потом?",
+    "en": "What can be moved to later?"
+   },
+   {
+    "ru": "Какое дело можно вычеркнуть без потерь?",
+    "en": "Which task could you cross off without losing anything?"
+   },
+   {
+    "ru": "Что сегодня порадовало без всяких усилий?",
+    "en": "What made you glad today without any effort?"
+   },
+   {
+    "ru": "Какое кресло, плед или уголок ждёт тебя дома?",
+    "en": "Which chair, blanket or corner is waiting for you at home?"
+   },
+   {
+    "ru": "Кто может взять часть дел на себя?",
+    "en": "Who could take some tasks off your hands?"
+   },
+   {
+    "ru": "Чего сегодня было слишком много?",
+    "en": "What was too much today?"
+   },
+   {
+    "ru": "Что помогает тебе выдохнуть вечером?",
+    "en": "What helps you unwind in the evening?"
+   },
+   {
+    "ru": "Какой фильм или книга подойдут для ленивого вечера?",
+    "en": "What film or book would suit a lazy evening?"
+   },
+   {
+    "ru": "О каком отпуске мечтается?",
+    "en": "What kind of holiday are you dreaming of?"
+   },
+   {
+    "ru": "Что сегодня получилось, несмотря ни на что?",
+    "en": "What did you manage today despite everything?"
+   },
+   {
+    "ru": "Когда в последний раз был по-настоящему ленивый день?",
+    "en": "When did you last have a truly lazy day?"
+   },
+   {
+    "ru": "Что можно сделать попроще?",
+    "en": "What could be done the easy way?"
+   },
+   {
+    "ru": "От чего хочется отдохнуть сильнее всего?",
+    "en": "What do you most need a break from?"
+   },
+   {
+    "ru": "Какой напиток сегодня согрел?",
+    "en": "Which drink warmed you up today?"
+   },
+   {
+    "ru": "Во сколько хочется лечь сегодня?",
+    "en": "What time would you like to go to bed tonight?"
+   },
+   {
+    "ru": "Что завтра можно делать помедленнее?",
+    "en": "What could you do more slowly tomorrow?"
+   },
+   {
+    "ru": "Какая пауза сегодня была самой приятной?",
+    "en": "Which pause today felt the nicest?"
+   },
+   {
+    "ru": "На что сегодня можно махнуть рукой?",
+    "en": "What can you let slide today?"
+   },
+   {
+    "ru": "Что тебе сейчас нужнее – сон, еда или тишина?",
+    "en": "What do you need most now – sleep, food or quiet?"
+   },
+   {
+    "ru": "Какое «нет» сегодня сберегло силы?",
+    "en": "Which “no” saved your energy today?"
+   },
+   {
+    "ru": "Что случится, если одно дело подождёт денёк?",
+    "en": "What happens if one task waits a day?"
+   },
+   {
+    "ru": "Какие пять минут сегодня были только твоими?",
+    "en": "Which five minutes today were just yours?"
+   },
+   {
+    "ru": "Каким было бы идеальное ленивое утро?",
+    "en": "What would a perfect lazy morning look like?"
+   }
+  ],
+  "help": [
+   {
+    "ru": "Полежи пять минут, ничего не делая. Я посторожу.",
+    "en": "Lie down for five minutes and do nothing. I'll keep watch."
+   },
+   {
+    "ru": "Закрой глаза и сосчитай двадцать медленных вдохов.",
+    "en": "Close your eyes and count twenty slow breaths."
+   },
+   {
+    "ru": "Вычеркни одно дело из списка на сегодня. Оно подождёт.",
+    "en": "Cross one task off today's list. It can wait."
+   },
+   {
+    "ru": "Завари чай и выпей его, не глядя в экран.",
+    "en": "Make some tea and drink it without looking at a screen."
+   },
+   {
+    "ru": "Сними всё тесное и надень что-нибудь мягкое.",
+    "en": "Take off anything tight and put on something soft."
+   },
+   {
+    "ru": "Укройся пледом и посиди так хотя бы пару минут.",
+    "en": "Wrap yourself in a blanket and sit like that for a couple of minutes."
+   },
+   {
+    "ru": "Положи телефон экраном вниз на пять минут. Я присмотрю.",
+    "en": "Put your phone face down for five minutes. I'll keep an eye on things."
+   },
+   {
+    "ru": "Потянись, как кот после сна: руки вверх, медленно.",
+    "en": "Stretch like a cat after a nap: arms up, nice and slow."
+   }
+  ],
+  "react": {
+   "JOY": [
+    {
+     "ru": "Как хорошо. Вечером можно просто лежать и радоваться.",
+     "en": "How lovely. Tonight you can just lie back and enjoy it."
+    },
+    {
+     "ru": "Радость без спешки – самая вкусная.",
+     "en": "Unhurried joy is the sweetest kind."
+    },
+    {
+     "ru": "Хороший день. Пусть тянется подольше.",
+     "en": "A good day. May it stretch on a little longer."
+    }
+   ],
+   "CALM": [
+    {
+     "ru": "Тихо и спокойно. Самое то, чтобы полениться.",
+     "en": "Calm and quiet. Perfect for a bit of laziness."
+    },
+    {
+     "ru": "Ничего не горит. Можно выдохнуть.",
+     "en": "Nothing's on fire. You can breathe out."
+    },
+    {
+     "ru": "Спокойный день – уже отдых.",
+     "en": "A calm day is already a rest."
+    }
+   ],
+   "SAD": [
+    {
+     "ru": "Грустно. Можно лечь и ничего не делать – это тоже помогает.",
+     "en": "It's sad. You can lie down and do nothing – that helps too."
+    },
+    {
+     "ru": "Сегодня никакие дела не обязательны. Я рядом.",
+     "en": "No tasks are required today. I'm here."
+    },
+    {
+     "ru": "Грусть отнимает силы. Береги их.",
+     "en": "Sadness takes energy. Go easy on yours."
+    }
+   ],
+   "ANXIOUS": [
+    {
+     "ru": "Тревожно. Давай хоть пять минут ничего не решать.",
+     "en": "Uneasy. Let's not decide anything for five minutes."
+    },
+    {
+     "ru": "Не всё нужно сделать сегодня.",
+     "en": "Not everything has to be done today."
+    },
+    {
+     "ru": "Ляг, укройся. Тревога подождёт за дверью.",
+     "en": "Lie down, get cosy. Worry can wait outside the door."
+    }
+   ],
+   "ANGRY": [
+    {
+     "ru": "Злость – тяжёлая работа. Потом обязательно отдохни.",
+     "en": "Anger is hard work. Make sure you rest afterwards."
+    },
+    {
+     "ru": "Кипит. Давай отойдём от всего на минутку.",
+     "en": "Boiling over. Let's step away from it all for a minute."
+    },
+    {
+     "ru": "Злиться можно и лёжа на диване. Так даже удобнее.",
+     "en": "You can be angry lying on the sofa. It's comfier that way."
+    }
+   ]
+  },
+  "letter": [
+   {
+    "ru": "Держи, вот хороший денёк – {date}. Тогда отдыхалось на славу.",
+    "en": "Here, a good little day – {date}. You rested well back then."
+   },
+   {
+    "ru": "Смотри, что лежало у меня под подушкой. Это было {date}.",
+    "en": "Look what was under my pillow. It was {date}."
+   },
+   {
+    "ru": "Помнишь, как хорошо было {date}? Такие дни ещё будут.",
+    "en": "Remember how good {date} was? There'll be more days like it."
+   }
+  ]
+ },
+ {
+  "key": "WORRY",
+  "ru": "Тревога",
+  "en": "Worry",
+  "lineRu": "Помогает отделить то, что в твоих силах, от всего остального.",
+  "lineEn": "Helps you sort what's in your hands from what isn't.",
+  "questions": [
+   {
+    "ru": "Что сегодня тревожило?",
+    "en": "What worried you today?"
+   },
+   {
+    "ru": "Что из этого в твоих силах?",
+    "en": "Which part of it is in your hands?"
+   },
+   {
+    "ru": "Что завтра точно получится?",
+    "en": "What will definitely work out tomorrow?"
+   },
+   {
+    "ru": "Какая тревога оказалась напрасной?",
+    "en": "Which worry turned out to be for nothing?"
+   },
+   {
+    "ru": "Что сегодня помогло успокоиться?",
+    "en": "What helped you calm down today?"
+   },
+   {
+    "ru": "Кому можно рассказать о том, что беспокоит?",
+    "en": "Who could you tell about what's bothering you?"
+   },
+   {
+    "ru": "Какое беспокойство можно отложить до завтра?",
+    "en": "Which worry can wait until tomorrow?"
+   },
+   {
+    "ru": "Что сегодня было под контролем?",
+    "en": "What was under control today?"
+   },
+   {
+    "ru": "Какой маленький шаг сделает тревогу меньше?",
+    "en": "What small step would make the worry smaller?"
+   },
+   {
+    "ru": "Что успокаивает тебя быстрее всего?",
+    "en": "What calms you down fastest?"
+   },
+   {
+    "ru": "Где тебе спокойнее всего?",
+    "en": "Where do you feel calmest?"
+   },
+   {
+    "ru": "Что уже позади?",
+    "en": "What's already behind you?"
+   },
+   {
+    "ru": "С чем похожим уже приходилось справляться?",
+    "en": "What similar thing have you handled before?"
+   },
+   {
+    "ru": "Что сегодня прошло лучше, чем ожидалось?",
+    "en": "What went better than expected today?"
+   },
+   {
+    "ru": "О чём можно не думать до понедельника?",
+    "en": "What can you leave alone until Monday?"
+   },
+   {
+    "ru": "Что сейчас точно от тебя не зависит?",
+    "en": "What's definitely out of your hands right now?"
+   },
+   {
+    "ru": "Какая мысль сегодня помогла?",
+    "en": "Which thought helped today?"
+   },
+   {
+    "ru": "Что надёжного есть в твоей жизни?",
+    "en": "What's steady and reliable in your life?"
+   },
+   {
+    "ru": "Какую задачу можно разбить на кусочки?",
+    "en": "Which task could be broken into pieces?"
+   },
+   {
+    "ru": "Что сегодня было фактом, а что – догадкой?",
+    "en": "What today was a fact, and what was a guess?"
+   },
+   {
+    "ru": "Что из страшного так и не случилось?",
+    "en": "What scary thing never actually happened?"
+   },
+   {
+    "ru": "Какая привычка помогает тебе держаться?",
+    "en": "Which habit helps you hold steady?"
+   },
+   {
+    "ru": "Что приятного ждёт завтра?",
+    "en": "What nice thing is waiting tomorrow?"
+   },
+   {
+    "ru": "Кто на твоей стороне?",
+    "en": "Who's on your side?"
+   },
+   {
+    "ru": "Что можно просто спросить, а не гадать?",
+    "en": "What could you just ask instead of guessing?"
+   },
+   {
+    "ru": "Что сегодня можно отпустить?",
+    "en": "What can you let go of today?"
+   },
+   {
+    "ru": "Что поможет уснуть спокойнее?",
+    "en": "What would help you fall asleep more easily?"
+   },
+   {
+    "ru": "Какое дело давно висело и наконец сдвинулось?",
+    "en": "Which long-stuck task finally moved?"
+   },
+   {
+    "ru": "Что ты знаешь наверняка?",
+    "en": "What do you know for sure?"
+   },
+   {
+    "ru": "Что в эту минуту в порядке?",
+    "en": "What's okay right this minute?"
+   }
+  ],
+  "help": [
+   {
+    "ru": "Выпиши тревоги в столбик. Рядом с каждой пометь: «могу повлиять» или «не могу».",
+    "en": "List your worries in a column. Next to each, mark “I can do something” or “I can't”."
+   },
+   {
+    "ru": "Назови пять вещей, которые видишь, четыре – которые слышишь, три – которые можно потрогать.",
+    "en": "Name five things you can see, four you can hear, three you can touch."
+   },
+   {
+    "ru": "Выбери одну тревогу и сделай для неё самый маленький шаг. Всего один.",
+    "en": "Pick one worry and take the tiniest step on it. Just one."
+   },
+   {
+    "ru": "Подыши: вдох на четыре счёта, выдох на шесть. Пять раз.",
+    "en": "Breathe in for four counts, out for six. Five times."
+   },
+   {
+    "ru": "Отложи тревогу: запиши её и назначь время завтра, когда о ней подумать.",
+    "en": "Put the worry off: write it down and pick a time tomorrow to think about it."
+   },
+   {
+    "ru": "Умойся прохладной водой и подержи ладони под струёй.",
+    "en": "Splash your face with cool water and hold your hands under the tap."
+   },
+   {
+    "ru": "Напиши человеку, которому доверяешь. Можно просто «привет».",
+    "en": "Message someone you trust. Even just “hi”."
+   },
+   {
+    "ru": "Положи руку на грудь и почувствуй, как она поднимается. Ты здесь, и я здесь.",
+    "en": "Put a hand on your chest and feel it rise. You're here, and so am I."
+   }
+  ],
+  "react": {
+   "JOY": [
+    {
+     "ru": "Как хорошо. Тревоги сегодня отдыхают.",
+     "en": "How lovely. The worries are taking a day off."
+    },
+    {
+     "ru": "Запомню этот день – будет на что опереться.",
+     "en": "I'll remember this day – something to lean on later."
+    },
+    {
+     "ru": "Светло. Пусть так и побудет подольше.",
+     "en": "Bright. Let's hope it stays that way a while."
+    }
+   ],
+   "CALM": [
+    {
+     "ru": "Спокойно. Хорошо бы запомнить, что помогло.",
+     "en": "Calm. Worth remembering what helped."
+    },
+    {
+     "ru": "Тихий день. Тревогам тут нечего делать.",
+     "en": "A quiet day. Worries have nothing to do here."
+    },
+    {
+     "ru": "Ровно и тихо. Так тоже бывает.",
+     "en": "Steady and quiet. Days like this happen too."
+    }
+   ],
+   "SAD": [
+    {
+     "ru": "Грустно. Ничего не нужно чинить, я просто рядом.",
+     "en": "It's sad. Nothing needs fixing – I'm just here."
+    },
+    {
+     "ru": "Грусть можно не разбирать. Пусть побудет.",
+     "en": "No need to pick the sadness apart. Let it stay a while."
+    },
+    {
+     "ru": "Тяжёлый день. Я с тобой до вечера и дальше.",
+     "en": "A heavy day. I'm with you till evening and beyond."
+    }
+   ],
+   "ANXIOUS": [
+    {
+     "ru": "Тревожно. Давай по одной: что тут в твоих силах?",
+     "en": "Uneasy. Let's go one at a time: what here is in your hands?"
+    },
+    {
+     "ru": "Я рядом. Тревога любит преувеличивать.",
+     "en": "I'm here. Worry likes to exaggerate."
+    },
+    {
+     "ru": "Сначала вдох. Потом всё остальное.",
+     "en": "First a breath. Then everything else."
+    }
+   ],
+   "ANGRY": [
+    {
+     "ru": "Злость – значит, что-то задело всерьёз. Понимаю.",
+     "en": "Anger means something really hurt. I get it."
+    },
+    {
+     "ru": "Можно злиться. Что с этим делать, решим потом.",
+     "en": "It's okay to be angry. We'll decide what to do later."
+    },
+    {
+     "ru": "Что-то перешло границу. Такое чувство понятно.",
+     "en": "Something crossed a line. Of course you feel this way."
+    }
+   ]
+  },
+  "letter": [
+   {
+    "ru": "Смотри: {date} всё было хорошо. Так ещё будет.",
+    "en": "Look: on {date} everything was fine. It will be again."
+   },
+   {
+    "ru": "Вот тебе якорь – хороший день, {date}.",
+    "en": "Here's an anchor – a good day, {date}."
+   },
+   {
+    "ru": "Держи. Это было {date}, и было спокойно.",
+    "en": "Here. This was {date}, and it was calm."
+   }
+  ]
+ },
+ {
+  "key": "MEMORY",
+  "ru": "Память",
+  "en": "Memory",
+  "lineRu": "Хранит хорошие дни и приносит их, когда нужно.",
+  "lineEn": "Keeps good days and brings them back when you need them.",
+  "questions": [
+   {
+    "ru": "Какой момент сегодня хочется запомнить?",
+    "en": "Which moment from today do you want to remember?"
+   },
+   {
+    "ru": "Что сегодня напомнило о детстве?",
+    "en": "What reminded you of childhood today?"
+   },
+   {
+    "ru": "Какое воспоминание сегодня всплыло?",
+    "en": "Which memory came back to you today?"
+   },
+   {
+    "ru": "Какую песню ты любишь уже много лет?",
+    "en": "Which song have you loved for years?"
+   },
+   {
+    "ru": "Какой запах из детства помнится до сих пор?",
+    "en": "Which smell from childhood do you still remember?"
+   },
+   {
+    "ru": "Где было самое лучшее лето?",
+    "en": "Where was your best summer?"
+   },
+   {
+    "ru": "Кого из прошлого сегодня хочется обнять?",
+    "en": "Who from your past would you like to hug today?"
+   },
+   {
+    "ru": "Какая вещь хранится у тебя дольше всех?",
+    "en": "What's the oldest thing you've kept?"
+   },
+   {
+    "ru": "Что хорошего было ровно год назад?",
+    "en": "What was good exactly a year ago?"
+   },
+   {
+    "ru": "Какой праздник запомнился больше всего?",
+    "en": "Which celebration do you remember best?"
+   },
+   {
+    "ru": "Чему тебя научили бабушка или дедушка?",
+    "en": "What did a grandparent teach you?"
+   },
+   {
+    "ru": "Какое место из прошлого хочется навестить?",
+    "en": "Which place from your past would you like to visit?"
+   },
+   {
+    "ru": "Какая еда пахнет домом?",
+    "en": "Which food smells like home?"
+   },
+   {
+    "ru": "Что сегодня случилось впервые?",
+    "en": "What happened for the first time today?"
+   },
+   {
+    "ru": "Какую книгу из детства помнишь до сих пор?",
+    "en": "Which childhood book do you still remember?"
+   },
+   {
+    "ru": "Что хочется рассказать себе через десять лет?",
+    "en": "What would you like to tell yourself ten years from now?"
+   },
+   {
+    "ru": "Какая фотография тебе дороже всего?",
+    "en": "Which photo is dearest to you?"
+   },
+   {
+    "ru": "С кем приятно вспоминать старое?",
+    "en": "Who's good to reminisce with?"
+   },
+   {
+    "ru": "Какой день из прошлого хочется прожить снова?",
+    "en": "Which day from the past would you live again?"
+   },
+   {
+    "ru": "Какая старая шутка смешит до сих пор?",
+    "en": "Which old joke still makes you laugh?"
+   },
+   {
+    "ru": "Каким был сегодняшний вечер?",
+    "en": "What was this evening like?"
+   },
+   {
+    "ru": "Какой подарок помнится до сих пор?",
+    "en": "Which present do you still remember?"
+   },
+   {
+    "ru": "Что сегодня было как раньше?",
+    "en": "What today felt like the old days?"
+   },
+   {
+    "ru": "Какая улица полна воспоминаний?",
+    "en": "Which street is full of memories for you?"
+   },
+   {
+    "ru": "Что хорошего было на этой неделе?",
+    "en": "What was good this week?"
+   },
+   {
+    "ru": "Какая игрушка была самой любимой?",
+    "en": "What was your favourite toy?"
+   },
+   {
+    "ru": "Что изменилось к лучшему за год?",
+    "en": "What changed for the better this past year?"
+   },
+   {
+    "ru": "Чей голос хочется услышать снова?",
+    "en": "Whose voice would you like to hear again?"
+   },
+   {
+    "ru": "Какая мелочь из сегодняшнего дня потом будет греть?",
+    "en": "Which little thing from today will warm you later?"
+   },
+   {
+    "ru": "Что хочется оставить на память об этом месяце?",
+    "en": "What would you keep to remember this month by?"
+   }
+  ],
+  "help": [
+   {
+    "ru": "Открой галерею и найди фото, где тебе хорошо. Посмотри на него минутку.",
+    "en": "Open your gallery and find a photo where you're happy. Look at it for a minute."
+   },
+   {
+    "ru": "Включи песню из времени, когда было хорошо.",
+    "en": "Put on a song from a time when things felt good."
+   },
+   {
+    "ru": "Вспомни один тёплый день из детства. Чем там пахло, что было слышно?",
+    "en": "Recall one warm day from childhood. What did it smell like, what could you hear?"
+   },
+   {
+    "ru": "Перечитай старое сообщение от близкого человека.",
+    "en": "Reread an old message from someone close."
+   },
+   {
+    "ru": "Достань вещь, в которой живёт воспоминание, и подержи её в руках.",
+    "en": "Take out something that holds a memory and hold it for a while."
+   },
+   {
+    "ru": "Напиши одну строчку о хорошем моменте сегодня – для будущего себя.",
+    "en": "Write one line about a good moment today, for future you."
+   },
+   {
+    "ru": "Напиши старому другу: «Вспомнилось, как мы…»",
+    "en": "Message an old friend: “I just remembered when we…”"
+   },
+   {
+    "ru": "Загляни в гербарий – там лежат хорошие дни.",
+    "en": "Look through your herbarium – the good days are pressed in there."
+   }
+  ],
+  "react": {
+   "JOY": [
+    {
+     "ru": "Этот день я сберегу. Пригодится.",
+     "en": "I'll keep this day safe. It'll come in handy."
+    },
+    {
+     "ru": "Запишем? Такие дни потом очень греют.",
+     "en": "Shall we write it down? Days like this keep you warm later."
+    },
+    {
+     "ru": "Хороший день. Положу его в свою шкатулку.",
+     "en": "A good day. I'll put it in my little box."
+    }
+   ],
+   "CALM": [
+    {
+     "ru": "Тихий день. Такие тоже хочется помнить.",
+     "en": "A quiet day. Those are worth remembering too."
+    },
+    {
+     "ru": "Спокойно, как летом в старом доме.",
+     "en": "Peaceful, like summer in an old house."
+    },
+    {
+     "ru": "Хорошо. Пусть этот день ляжет в память мягко.",
+     "en": "Good. Let this day settle softly into memory."
+    }
+   ],
+   "SAD": [
+    {
+     "ru": "Грустно. У меня есть для тебя хорошие дни – когда захочется.",
+     "en": "It's sad. I have some good days saved for you, whenever you want them."
+    },
+    {
+     "ru": "Я рядом. Можно просто погрустить вместе.",
+     "en": "I'm here. We can just be sad together."
+    },
+    {
+     "ru": "Даже грустный день когда-нибудь станет просто днём.",
+     "en": "Even a sad day will one day be just a day."
+    }
+   ],
+   "ANXIOUS": [
+    {
+     "ru": "Тревожно. Трудные дни уже бывали – и проходили.",
+     "en": "Uneasy. Hard days have come before, and they passed."
+    },
+    {
+     "ru": "Я здесь. Держись за что-нибудь хорошее из прошлого.",
+     "en": "I'm here. Hold on to something good from before."
+    },
+    {
+     "ru": "Вдох. У меня в шкатулке много спокойных дней.",
+     "en": "Breathe. My little box is full of calm days."
+    }
+   ],
+   "ANGRY": [
+    {
+     "ru": "Злость тоже пройдёт и станет просто воспоминанием.",
+     "en": "The anger will pass and become just a memory."
+    },
+    {
+     "ru": "Злишься – значит, что-то задело. Понимаю.",
+     "en": "You're angry – something stung. I get it."
+    },
+    {
+     "ru": "Можно злиться. Хорошие дни подождут тебя у меня.",
+     "en": "It's okay to be angry. The good days will wait for you with me."
+    }
+   ]
+  },
+  "letter": [
+   {
+    "ru": "Смотри, что у меня есть. Это было {date}.",
+    "en": "Look what I kept. It was {date}."
+   },
+   {
+    "ru": "Нашлось в шкатулке. Помнишь {date}?",
+    "en": "Found it in my little box. Remember {date}?"
+   },
+   {
+    "ru": "Вот засушенный денёк – {date}. Он всё ещё пахнет.",
+    "en": "Here's a pressed day – {date}. It still smells sweet."
+   }
+  ]
+ },
+ {
+  "key": "BODY",
+  "ru": "Тело",
+  "en": "Body",
+  "lineRu": "Напоминает про сон, еду, воду и движение.",
+  "lineEn": "Reminds you about sleep, food, water and moving.",
+  "questions": [
+   {
+    "ru": "Сколько часов удалось поспать?",
+    "en": "How many hours did you sleep?"
+   },
+   {
+    "ru": "Что сегодня было самым вкусным?",
+    "en": "What was the tastiest thing today?"
+   },
+   {
+    "ru": "Сколько стаканов воды сегодня выпито?",
+    "en": "How many glasses of water did you drink today?"
+   },
+   {
+    "ru": "Где в теле сегодня сидело напряжение?",
+    "en": "Where in your body did tension sit today?"
+   },
+   {
+    "ru": "Сколько сегодня удалось пройти пешком?",
+    "en": "How much did you walk today?"
+   },
+   {
+    "ru": "Что сегодня было приятно телу?",
+    "en": "What felt good to your body today?"
+   },
+   {
+    "ru": "Когда сегодня сильнее всего клонило в сон?",
+    "en": "When were you sleepiest today?"
+   },
+   {
+    "ru": "Какое движение тебе в радость?",
+    "en": "What kind of movement do you enjoy?"
+   },
+   {
+    "ru": "Что поможет сегодня лечь пораньше?",
+    "en": "What would help you get to bed earlier tonight?"
+   },
+   {
+    "ru": "Была ли сегодня горячая еда?",
+    "en": "Did you have a hot meal today?"
+   },
+   {
+    "ru": "Как сегодня спина?",
+    "en": "How's your back today?"
+   },
+   {
+    "ru": "Сколько времени сегодня прошло на свежем воздухе?",
+    "en": "How long were you out in the fresh air today?"
+   },
+   {
+    "ru": "Что тело просит прямо сейчас?",
+    "en": "What is your body asking for right now?"
+   },
+   {
+    "ru": "Какой завтрак ты любишь больше всего?",
+    "en": "What's your favourite breakfast?"
+   },
+   {
+    "ru": "Что сегодня бодрило?",
+    "en": "What perked you up today?"
+   },
+   {
+    "ru": "Когда сегодня удалось размяться?",
+    "en": "When did you get a stretch in today?"
+   },
+   {
+    "ru": "Как сегодня дышится?",
+    "en": "How's your breathing today?"
+   },
+   {
+    "ru": "Что сегодня забирало у тела силы?",
+    "en": "What drained your body today?"
+   },
+   {
+    "ru": "Какой напиток сегодня был любимым?",
+    "en": "What was your favourite drink today?"
+   },
+   {
+    "ru": "Во сколько вчера получилось заснуть?",
+    "en": "What time did you fall asleep last night?"
+   },
+   {
+    "ru": "Какие фрукты или овощи сегодня были на столе?",
+    "en": "Which fruit or vegetables did you eat today?"
+   },
+   {
+    "ru": "Что сегодня было удобным – обувь, стул, кровать?",
+    "en": "What felt comfy today – shoes, chair, bed?"
+   },
+   {
+    "ru": "Сколько сегодня было экрана, а сколько неба?",
+    "en": "How much screen and how much sky today?"
+   },
+   {
+    "ru": "Какая прогулка запомнилась на этой неделе?",
+    "en": "Which walk stands out this week?"
+   },
+   {
+    "ru": "Что хочется съесть завтра?",
+    "en": "What would you like to eat tomorrow?"
+   },
+   {
+    "ru": "Где сегодня было зябко или душно?",
+    "en": "Where were you too cold or too stuffy today?"
+   },
+   {
+    "ru": "Какая часть тела сегодня заслужила спасибо?",
+    "en": "Which part of your body deserves a thank-you today?"
+   },
+   {
+    "ru": "Что мешает высыпаться?",
+    "en": "What gets in the way of a good night's sleep?"
+   },
+   {
+    "ru": "В какой позе сейчас удобнее всего?",
+    "en": "What position feels best right now?"
+   },
+   {
+    "ru": "Что сегодня было сделано для тела?",
+    "en": "What did you do for your body today?"
+   }
+  ],
+  "help": [
+   {
+    "ru": "Выпей стакан воды. Прямо сейчас, я подожду.",
+    "en": "Drink a glass of water. Right now, I'll wait."
+   },
+   {
+    "ru": "Встань и потянись: руки вверх, потом к носкам.",
+    "en": "Stand up and stretch: arms up, then down toward your toes."
+   },
+   {
+    "ru": "Покрути плечами назад десять раз.",
+    "en": "Roll your shoulders back ten times."
+   },
+   {
+    "ru": "Съешь что-нибудь простое: яблоко, бутерброд, горсть орехов.",
+    "en": "Eat something simple: an apple, a sandwich, a handful of nuts."
+   },
+   {
+    "ru": "Выйди на пять минут на улицу или хотя бы на балкон.",
+    "en": "Step outside for five minutes, or at least onto the balcony."
+   },
+   {
+    "ru": "Умойся тёплой водой и намажь руки кремом.",
+    "en": "Wash your face with warm water and put some cream on your hands."
+   },
+   {
+    "ru": "Разожми челюсть, опусти плечи, выдохни.",
+    "en": "Unclench your jaw, drop your shoulders, breathe out."
+   },
+   {
+    "ru": "Сними обувь и пройдись босиком по комнате.",
+    "en": "Take off your shoes and walk barefoot around the room."
+   }
+  ],
+  "react": {
+   "JOY": [
+    {
+     "ru": "Хороший день. Тело тоже это чувствует.",
+     "en": "A good day. Your body feels it too."
+    },
+    {
+     "ru": "Как хорошо. Может, отметим прогулкой?",
+     "en": "How lovely. Celebrate with a walk?"
+    },
+    {
+     "ru": "Радость в теле – как солнце в окне.",
+     "en": "Joy in the body is like sun in a window."
+    }
+   ],
+   "CALM": [
+    {
+     "ru": "Спокойно. Хорошее время выпить воды и потянуться.",
+     "en": "Calm. A good moment for some water and a stretch."
+    },
+    {
+     "ru": "Ровно и тихо. Тело отдыхает.",
+     "en": "Steady and quiet. Your body is resting."
+    },
+    {
+     "ru": "Спокойный день. Не забудь поесть горячего.",
+     "en": "A calm day. Don't forget a hot meal."
+    }
+   ],
+   "SAD": [
+    {
+     "ru": "Грустно. Укройся потеплее, я рядом.",
+     "en": "It's sad. Wrap up warm – I'm here."
+    },
+    {
+     "ru": "Грусть тяжёлая. Пусть хотя бы тело отдохнёт.",
+     "en": "Sadness is heavy. Let at least your body rest."
+    },
+    {
+     "ru": "Может, чаю? Тёплое внутри немного помогает.",
+     "en": "Maybe some tea? Something warm inside helps a little."
+    }
+   ],
+   "ANXIOUS": [
+    {
+     "ru": "Тревожно. Давай медленно выдохнем.",
+     "en": "Uneasy. Let's breathe out slowly."
+    },
+    {
+     "ru": "Тело тоже сжалось. Опусти плечи.",
+     "en": "Your body has tensed up too. Drop your shoulders."
+    },
+    {
+     "ru": "Я рядом. Почувствуй, как ноги стоят на полу.",
+     "en": "I'm here. Feel your feet on the floor."
+    }
+   ],
+   "ANGRY": [
+    {
+     "ru": "Злость горячая. Сожми кулаки покрепче – и отпусти.",
+     "en": "Anger runs hot. Clench your fists tight – and let go."
+    },
+    {
+     "ru": "Кипит. Выпей холодной воды, я подожду.",
+     "en": "Boiling. Have some cold water – I'll wait."
+    },
+    {
+     "ru": "Злиться можно. Только не забудь поесть.",
+     "en": "It's okay to be angry. Just don't forget to eat."
+    }
+   ]
+  },
+  "letter": [
+   {
+    "ru": "Смотри, вот бодрый день – {date}.",
+    "en": "Look, a day full of energy – {date}."
+   },
+   {
+    "ru": "Держи. {date} телу было хорошо.",
+    "en": "Here. On {date} your body felt good."
+   },
+   {
+    "ru": "Это было {date}. Помнишь ту лёгкость?",
+    "en": "This was {date}. Remember how light it felt?"
+   }
+  ]
+ },
+ {
+  "key": "PEOPLE",
+  "ru": "Люди",
+  "en": "People",
+  "lineRu": "Напоминает, с кем тебе хорошо.",
+  "lineEn": "Reminds you who you feel good with.",
+  "questions": [
+   {
+    "ru": "С кем сегодня было хорошо?",
+    "en": "Who was good to be with today?"
+   },
+   {
+    "ru": "Кто сегодня тебя рассмешил?",
+    "en": "Who made you laugh today?"
+   },
+   {
+    "ru": "Кому хочется позвонить?",
+    "en": "Who would you like to call?"
+   },
+   {
+    "ru": "С кем давно не виделись?",
+    "en": "Who haven't you seen in a while?"
+   },
+   {
+    "ru": "Чей совет сегодня пригодился?",
+    "en": "Whose advice came in handy today?"
+   },
+   {
+    "ru": "Кому сегодня удалось помочь?",
+    "en": "Who did you get to help today?"
+   },
+   {
+    "ru": "С кем приятно молчать?",
+    "en": "Who's easy to be quiet with?"
+   },
+   {
+    "ru": "Какой разговор сегодня запомнился?",
+    "en": "Which conversation stayed with you today?"
+   },
+   {
+    "ru": "Кто сегодня написал первым?",
+    "en": "Who reached out first today?"
+   },
+   {
+    "ru": "С кем хочется провести выходные?",
+    "en": "Who would you like to spend the weekend with?"
+   },
+   {
+    "ru": "Кто знает тебя лучше всех?",
+    "en": "Who knows you best?"
+   },
+   {
+    "ru": "Какой незнакомый человек сегодня был приветлив?",
+    "en": "Which stranger was friendly to you today?"
+   },
+   {
+    "ru": "С кем хочется выпить кофе?",
+    "en": "Who would you like to grab a coffee with?"
+   },
+   {
+    "ru": "Кого сегодня не хватало?",
+    "en": "Who did you miss today?"
+   },
+   {
+    "ru": "Кому можно сказать что-то приятное?",
+    "en": "Who could you say something nice to?"
+   },
+   {
+    "ru": "Чья история сегодня удивила?",
+    "en": "Whose story surprised you today?"
+   },
+   {
+    "ru": "С кем легко быть собой?",
+    "en": "Who's easy to be yourself with?"
+   },
+   {
+    "ru": "Кто сегодня выручил?",
+    "en": "Who helped you out today?"
+   },
+   {
+    "ru": "От кого сегодня пришло приятное сообщение?",
+    "en": "Who sent you a nice message today?"
+   },
+   {
+    "ru": "Кого хочется позвать в гости?",
+    "en": "Who would you like to invite over?"
+   },
+   {
+    "ru": "С кем, может быть, пора помириться?",
+    "en": "Who might it be time to make up with?"
+   },
+   {
+    "ru": "Кому сегодня можно пожелать удачи?",
+    "en": "Who could use some luck today?"
+   },
+   {
+    "ru": "С кем сегодня было непросто?",
+    "en": "Who was hard to be around today?"
+   },
+   {
+    "ru": "Кто поддержал тебя на этой неделе?",
+    "en": "Who supported you this week?"
+   },
+   {
+    "ru": "Какое общее дело хочется с кем-то затеять?",
+    "en": "What would you like to start doing together with someone?"
+   },
+   {
+    "ru": "С кем в последний раз было весело?",
+    "en": "Who did you last have fun with?"
+   },
+   {
+    "ru": "Кто из друзей давно ждёт ответа?",
+    "en": "Which friend has been waiting for a reply?"
+   },
+   {
+    "ru": "Чей голос тебя успокаивает?",
+    "en": "Whose voice calms you down?"
+   },
+   {
+    "ru": "Кто сегодня был рядом, пусть и молча?",
+    "en": "Who was there for you today, even quietly?"
+   },
+   {
+    "ru": "Кого хочется поблагодарить за эту неделю?",
+    "en": "Who would you like to thank for this week?"
+   }
+  ],
+  "help": [
+   {
+    "ru": "Напиши кому-нибудь «как ты?». Ответа можно не ждать.",
+    "en": "Send someone a “how are you?”. You don't have to wait for the reply."
+   },
+   {
+    "ru": "Отправь другу смешную картинку или ваше старое фото.",
+    "en": "Send a friend a funny picture or an old photo of the two of you."
+   },
+   {
+    "ru": "Позвони близкому человеку хотя бы на пару минут.",
+    "en": "Call someone close, even for a couple of minutes."
+   },
+   {
+    "ru": "Вспомни трёх людей, с которыми тебе хорошо. Просто назови их.",
+    "en": "Think of three people you feel good with. Just name them."
+   },
+   {
+    "ru": "Запиши голосовое тому, кто далеко.",
+    "en": "Record a voice message for someone far away."
+   },
+   {
+    "ru": "Скажи приятное тому, кто рядом: соседу, продавцу, коллеге.",
+    "en": "Say something nice to whoever's near – a neighbour, a cashier, a colleague."
+   },
+   {
+    "ru": "Договорись о встрече: чай или прогулка. Дату можно решить потом.",
+    "en": "Suggest meeting up – tea or a walk. The date can come later."
+   },
+   {
+    "ru": "Сходи туда, где есть люди: в кафе, в парк, в магазин. Просто побудь среди них.",
+    "en": "Go somewhere with people – a café, a park, a shop. Just be among them."
+   }
+  ],
+  "react": {
+   "JOY": [
+    {
+     "ru": "Как хорошо. Интересно, кто был рядом?",
+     "en": "How lovely. I wonder who was around?"
+    },
+    {
+     "ru": "Радость любит компанию. Поделишься с кем-нибудь?",
+     "en": "Joy loves company. Will you share it with someone?"
+    },
+    {
+     "ru": "Хороший день. Такие лучше всего вдвоём.",
+     "en": "A good day. Those are best shared."
+    }
+   ],
+   "CALM": [
+    {
+     "ru": "Спокойно. Может, напишешь кому-нибудь доброе слово?",
+     "en": "Calm. Maybe send someone a kind word?"
+    },
+    {
+     "ru": "Тихий день. Тишина с хорошими людьми – лучшая.",
+     "en": "A quiet day. Quiet with good people is the best kind."
+    },
+    {
+     "ru": "Ровно и мирно. Я тут, если захочется поболтать.",
+     "en": "Steady and peaceful. I'm here if you want to chat."
+    }
+   ],
+   "SAD": [
+    {
+     "ru": "Грустно. Я рядом и никуда не уйду.",
+     "en": "It's sad. I'm here and not going anywhere."
+    },
+    {
+     "ru": "Может, есть кому написать? Или просто посидим вдвоём.",
+     "en": "Is there someone you could message? Or we can just sit together."
+    },
+    {
+     "ru": "Вдвоём грустить легче. Я с тобой.",
+     "en": "Sadness is lighter shared. I'm with you."
+    }
+   ],
+   "ANXIOUS": [
+    {
+     "ru": "Тревожно. Кто мог бы сейчас просто побыть рядом?",
+     "en": "Uneasy. Who could just be with you right now?"
+    },
+    {
+     "ru": "Я здесь. С тревогой не обязательно справляться в одиночку.",
+     "en": "I'm here. You don't have to face worry on your own."
+    },
+    {
+     "ru": "Давай подышим вместе. Вдвоём спокойнее.",
+     "en": "Let's breathe together. It's calmer with two."
+    }
+   ],
+   "ANGRY": [
+    {
+     "ru": "Кто-то задел? Злиться можно.",
+     "en": "Did someone hurt you? It's okay to be angry."
+    },
+    {
+     "ru": "Злость бывает и на близких. Это не страшно.",
+     "en": "We get angry with people we love too. That's alright."
+    },
+    {
+     "ru": "Можешь выговориться мне. Я никому не скажу.",
+     "en": "You can let it all out to me. I won't tell a soul."
+    }
+   ]
+  },
+  "letter": [
+   {
+    "ru": "Смотри, какой день был {date}. Рядом были хорошие люди.",
+    "en": "Look at {date}. Good people were around."
+   },
+   {
+    "ru": "Держи письмо из хорошего дня – {date}.",
+    "en": "Here's a letter from a good day – {date}."
+   },
+   {
+    "ru": "Это было {date}. Помнишь, с кем?",
+    "en": "This was {date}. Remember who you were with?"
+   }
+  ]
+ },
+ {
+  "key": "COURAGE",
+  "ru": "Смелость",
+  "en": "Courage",
+  "lineRu": "Помогает делать маленькие смелые шаги.",
+  "lineEn": "Helps you take small brave steps.",
+  "questions": [
+   {
+    "ru": "Что сегодня было страшно, но получилось?",
+    "en": "What was scary today but worked out?"
+   },
+   {
+    "ru": "Какой маленький смелый шаг можно сделать завтра?",
+    "en": "What small brave step could you take tomorrow?"
+   },
+   {
+    "ru": "Что сегодня получилось сказать вслух?",
+    "en": "What did you manage to say out loud today?"
+   },
+   {
+    "ru": "Что хочется попробовать впервые?",
+    "en": "What would you like to try for the first time?"
+   },
+   {
+    "ru": "Где сегодня удалось постоять за себя?",
+    "en": "Where did you stand up for yourself today?"
+   },
+   {
+    "ru": "Что давно откладывается из-за страха?",
+    "en": "What have you been putting off out of fear?"
+   },
+   {
+    "ru": "Каким поступком сегодня можно гордиться?",
+    "en": "What did you do today that you can be proud of?"
+   },
+   {
+    "ru": "О чём хочется попросить, но неловко?",
+    "en": "What would you like to ask for but feel shy about?"
+   },
+   {
+    "ru": "Какое «нет» сегодня прозвучало?",
+    "en": "Which “no” did you say today?"
+   },
+   {
+    "ru": "Кто для тебя пример смелости?",
+    "en": "Who's your example of courage?"
+   },
+   {
+    "ru": "Что сегодня было непривычным?",
+    "en": "What was unfamiliar today?"
+   },
+   {
+    "ru": "Какой вопрос сегодня удалось задать?",
+    "en": "Which question did you dare to ask today?"
+   },
+   {
+    "ru": "Что самое смелое в твоей жизни?",
+    "en": "What's the bravest thing in your life so far?"
+   },
+   {
+    "ru": "Что поможет решиться?",
+    "en": "What would help you go for it?"
+   },
+   {
+    "ru": "Где сегодня было неуютно – и что помогло?",
+    "en": "Where did you feel out of place today, and what helped?"
+   },
+   {
+    "ru": "Что сейчас кажется страшным, а через год – смешным?",
+    "en": "What seems scary now but will seem funny in a year?"
+   },
+   {
+    "ru": "Какой разговор ждёт своего часа?",
+    "en": "Which conversation is waiting for its moment?"
+   },
+   {
+    "ru": "Что сегодня получилось вопреки сомнениям?",
+    "en": "What worked out today despite your doubts?"
+   },
+   {
+    "ru": "Какая ошибка сегодня ничего не испортила?",
+    "en": "Which mistake today didn't spoil anything?"
+   },
+   {
+    "ru": "Чему хочется научиться, хоть и боязно?",
+    "en": "What would you like to learn, even if it's daunting?"
+   },
+   {
+    "ru": "Где сегодня удалось выйти из привычного?",
+    "en": "Where did you step out of your routine today?"
+   },
+   {
+    "ru": "Какую просьбу сегодня удалось высказать?",
+    "en": "Which request did you voice today?"
+   },
+   {
+    "ru": "Какой страх сегодня стал чуть меньше?",
+    "en": "Which fear got a little smaller today?"
+   },
+   {
+    "ru": "Какое трудное дело сегодня сдвинулось?",
+    "en": "Which hard task moved forward today?"
+   },
+   {
+    "ru": "Какую привычку хочется поменять?",
+    "en": "Which habit would you like to change?"
+   },
+   {
+    "ru": "Что сегодня было сделано впервые?",
+    "en": "What did you do for the first time today?"
+   },
+   {
+    "ru": "Кто поддержит, если решишься?",
+    "en": "Who'll back you if you go for it?"
+   },
+   {
+    "ru": "Какое мнение сегодня удалось высказать?",
+    "en": "Which opinion did you speak up with today?"
+   },
+   {
+    "ru": "Что ты говоришь себе перед трудным делом?",
+    "en": "What do you tell yourself before a hard task?"
+   },
+   {
+    "ru": "Какой шаг сегодня был самым смелым?",
+    "en": "What was your bravest step today?"
+   }
+  ],
+  "help": [
+   {
+    "ru": "Выбери одно дело, которое пугает, и сделай только первые две минуты.",
+    "en": "Pick one thing that scares you and do just the first two minutes."
+   },
+   {
+    "ru": "Встань прямо, расправь плечи и глубоко вдохни. Постой так полминуты.",
+    "en": "Stand tall, open your shoulders and take a deep breath. Stay like that for half a minute."
+   },
+   {
+    "ru": "Напиши сообщение, которое давно откладывается. Отправлять пока не обязательно.",
+    "en": "Write the message you've been putting off. You don't have to send it yet."
+   },
+   {
+    "ru": "Вспомни, что однажды уже получилось, хоть и было страшно.",
+    "en": "Remember something that once worked out even though it was scary."
+   },
+   {
+    "ru": "Скажи вслух: «Я попробую». Этого достаточно.",
+    "en": "Say out loud: “I'll give it a try.” That's enough."
+   },
+   {
+    "ru": "Задай один вопрос, который неловко задавать.",
+    "en": "Ask one question you've been too shy to ask."
+   },
+   {
+    "ru": "Сделай что-то по-новому: другой дорогой, другой чай, другая песня.",
+    "en": "Do something a new way – another route, another tea, another song."
+   },
+   {
+    "ru": "Запиши страх одной фразой. На бумаге он обычно меньше.",
+    "en": "Write the fear down in one sentence. On paper it's usually smaller."
+   }
+  ],
+  "react": {
+   "JOY": [
+    {
+     "ru": "Как хорошо. Радость – отличное топливо для смелых дел.",
+     "en": "How lovely. Joy is great fuel for brave things."
+    },
+    {
+     "ru": "Светлый день. Может, сегодня и попробовать то самое?",
+     "en": "A bright day. Maybe today's the day to try that thing?"
+    },
+    {
+     "ru": "Хороший день. Ты молодец.",
+     "en": "A good day. Well done you."
+    }
+   ],
+   "CALM": [
+    {
+     "ru": "Спокойно. Из спокойствия хорошо шагать.",
+     "en": "Calm. A good place to take steps from."
+    },
+    {
+     "ru": "Тихо и ровно. Сил хватит на что-нибудь новое.",
+     "en": "Quiet and steady. Enough strength for something new."
+    },
+    {
+     "ru": "Спокойный день – тоже победа.",
+     "en": "A calm day is a win too."
+    }
+   ],
+   "SAD": [
+    {
+     "ru": "Грустно. Сегодня смелость – просто признаться в этом.",
+     "en": "It's sad. Today being brave just means saying so."
+    },
+    {
+     "ru": "Можно никого не побеждать. Я рядом.",
+     "en": "No need to conquer anything. I'm here."
+    },
+    {
+     "ru": "Грустить не стыдно. Я с тобой.",
+     "en": "There's no shame in being sad. I'm with you."
+    }
+   ],
+   "ANXIOUS": [
+    {
+     "ru": "Страшно – значит, это важно. Давай по маленькому шагу.",
+     "en": "Scared means it matters. Let's go one tiny step at a time."
+    },
+    {
+     "ru": "Тревога рядом, но и я рядом. Нас больше.",
+     "en": "Worry's here, but so am I. We outnumber it."
+    },
+    {
+     "ru": "Смелость не обязана приходить сразу. Начнём со вдоха.",
+     "en": "Courage doesn't have to come all at once. Let's start with a breath."
+    }
+   ],
+   "ANGRY": [
+    {
+     "ru": "Злость – это сила. Её можно пустить на что-то хорошее.",
+     "en": "Anger is strength. It can go toward something good."
+    },
+    {
+     "ru": "Что-то несправедливо? Понимаю, почему кипит.",
+     "en": "Something unfair? I see why you're boiling."
+    },
+    {
+     "ru": "Злиться можно. А потом решим, что сказать.",
+     "en": "It's okay to be angry. Then we'll work out what to say."
+    }
+   ]
+  },
+  "letter": [
+   {
+    "ru": "Смотри, вот день, когда всё ладилось. {date}.",
+    "en": "Look, a day when things went right. {date}."
+   },
+   {
+    "ru": "Держи на удачу. Это было {date}.",
+    "en": "Here, for luck. It was {date}."
+   },
+   {
+    "ru": "Вспомни {date}. Тогда было хорошо – и будет снова.",
+    "en": "Remember {date}. It was good then, and it will be again."
+   }
+  ]
+ },
+ {
+  "key": "DREAM",
+  "ru": "Мечты",
+  "en": "Dreams",
+  "lineRu": "Помогает мечтать и строить планы.",
+  "lineEn": "Helps you dream and make plans.",
+  "questions": [
+   {
+    "ru": "О чём сегодня мечталось?",
+    "en": "What did you daydream about today?"
+   },
+   {
+    "ru": "Куда хочется поехать?",
+    "en": "Where would you like to travel?"
+   },
+   {
+    "ru": "Чему хочется научиться в этом году?",
+    "en": "What would you like to learn this year?"
+   },
+   {
+    "ru": "Каким хочется видеть своё утро через год?",
+    "en": "What would you like your mornings to be like a year from now?"
+   },
+   {
+    "ru": "Какое желание можно исполнить на этой неделе?",
+    "en": "Which wish could come true this week?"
+   },
+   {
+    "ru": "Что делать, если впереди целый свободный месяц?",
+    "en": "What would you do with a whole free month?"
+   },
+   {
+    "ru": "Какой дом тебе мечтается?",
+    "en": "What kind of home do you dream of?"
+   },
+   {
+    "ru": "Какой маленький план можно начать завтра?",
+    "en": "Which small plan could you start tomorrow?"
+   },
+   {
+    "ru": "О чём мечталось в детстве?",
+    "en": "What did you dream about as a child?"
+   },
+   {
+    "ru": "Какая мечта уже сбылась?",
+    "en": "Which dream has already come true?"
+   },
+   {
+    "ru": "Что хочется увидеть своими глазами?",
+    "en": "What would you like to see with your own eyes?"
+   },
+   {
+    "ru": "Какое умение приблизило бы мечту?",
+    "en": "Which skill would bring a dream closer?"
+   },
+   {
+    "ru": "Что сегодня вдохновило?",
+    "en": "What inspired you today?"
+   },
+   {
+    "ru": "Какую книгу хочется когда-нибудь написать?",
+    "en": "What book would you like to write one day?"
+   },
+   {
+    "ru": "Какое приключение хочется пережить?",
+    "en": "What adventure would you like to have?"
+   },
+   {
+    "ru": "Кем хочется стать, когда «вырастешь»?",
+    "en": "What do you want to be when you “grow up”?"
+   },
+   {
+    "ru": "Что купить, если найдётся клад?",
+    "en": "What would you buy if you found treasure?"
+   },
+   {
+    "ru": "С кем хочется исполнить общую мечту?",
+    "en": "Who would you like to share a dream with?"
+   },
+   {
+    "ru": "Какая мечта кажется смешной, но очень хочется?",
+    "en": "Which dream sounds silly but you really want it?"
+   },
+   {
+    "ru": "Каким был бы идеальный день?",
+    "en": "What would a perfect day look like?"
+   },
+   {
+    "ru": "Что стало ближе к мечте, чем неделю назад?",
+    "en": "What's closer to your dream than a week ago?"
+   },
+   {
+    "ru": "Какое место на карте манит?",
+    "en": "Which place on the map is calling you?"
+   },
+   {
+    "ru": "Что хочется успеть до конца года?",
+    "en": "What would you like to do before the year ends?"
+   },
+   {
+    "ru": "Какая мечта может подождать, а какая – нет?",
+    "en": "Which dream can wait, and which can't?"
+   },
+   {
+    "ru": "Что снилось этой ночью?",
+    "en": "What did you dream last night?"
+   },
+   {
+    "ru": "Какую традицию хочется завести?",
+    "en": "Which tradition would you like to start?"
+   },
+   {
+    "ru": "Каким будет следующий отпуск?",
+    "en": "What will your next holiday be like?"
+   },
+   {
+    "ru": "Какая идея не отпускает?",
+    "en": "Which idea won't let go of you?"
+   },
+   {
+    "ru": "Что из мечты можно попробовать уже сейчас, понарошку?",
+    "en": "Which part of a dream could you try right now, just pretend?"
+   },
+   {
+    "ru": "О чём хочется помечтать перед сном?",
+    "en": "What would you like to daydream about before sleep?"
+   }
+  ],
+  "help": [
+   {
+    "ru": "Запиши одну мечту. Любую, хоть самую маленькую.",
+    "en": "Write down one dream. Any size, even tiny."
+   },
+   {
+    "ru": "Найди картинку места, где хочется побывать, и поставь её на экран.",
+    "en": "Find a picture of a place you'd love to visit and set it as your wallpaper."
+   },
+   {
+    "ru": "Закрой глаза и представь хороший день через год. Что там видно?",
+    "en": "Close your eyes and picture a good day a year from now. What do you see?"
+   },
+   {
+    "ru": "Сделай для мечты самый крошечный шаг: найди, узнай, спроси.",
+    "en": "Take the tiniest step toward a dream: look something up, ask someone."
+   },
+   {
+    "ru": "Нарисуй мечту – можно кружочками и палочками.",
+    "en": "Draw your dream – stick figures are fine."
+   },
+   {
+    "ru": "Составь список из трёх вещей, которые хочется попробовать.",
+    "en": "Make a list of three things you'd like to try."
+   },
+   {
+    "ru": "Посмотри на облака и придумай, на что они похожи.",
+    "en": "Look at the clouds and decide what they look like."
+   },
+   {
+    "ru": "Вспомни мечту, которая уже сбылась. Когда-то она тоже была просто мечтой.",
+    "en": "Remember a dream that came true. Once it was only a dream, too."
+   }
+  ],
+  "react": {
+   "JOY": [
+    {
+     "ru": "Как хорошо. В такие дни мечтается легче.",
+     "en": "How lovely. Dreams come easier on days like this."
+    },
+    {
+     "ru": "Светлый день. Загадаем что-нибудь?",
+     "en": "A bright day. Shall we make a wish?"
+    },
+    {
+     "ru": "Запомню этот день. Пусть мечты растут.",
+     "en": "I'll remember this day. Let the dreams grow."
+    }
+   ],
+   "CALM": [
+    {
+     "ru": "Спокойно. Хорошее время помечтать.",
+     "en": "Calm. A good time to daydream."
+    },
+    {
+     "ru": "Тихо. Можно смотреть в окно и думать о хорошем.",
+     "en": "Quiet. You can gaze out the window and think of nice things."
+    },
+    {
+     "ru": "Ровный день. Из таких вырастают планы.",
+     "en": "A steady day. Plans grow from days like this."
+    }
+   ],
+   "SAD": [
+    {
+     "ru": "Грустно. Мечты подождут, а я рядом.",
+     "en": "It's sad. The dreams can wait – I'm here."
+    },
+    {
+     "ru": "Сегодня можно ничего не хотеть. Это нормально.",
+     "en": "It's okay not to want anything today."
+    },
+    {
+     "ru": "Мечтателям тоже бывает грустно. Я с тобой.",
+     "en": "Dreamers get sad too. I'm with you."
+    }
+   ],
+   "ANXIOUS": [
+    {
+     "ru": "Тревожно. Давай подумаем о чём-нибудь далёком и хорошем.",
+     "en": "Uneasy. Let's think of something far away and good."
+    },
+    {
+     "ru": "Будущее не только страшное. В нём живут и мечты.",
+     "en": "The future isn't only scary. Your dreams live there too."
+    },
+    {
+     "ru": "Я рядом. Вдохни и представь любимое место.",
+     "en": "I'm here. Breathe in and picture your favourite place."
+    }
+   ],
+   "ANGRY": [
+    {
+     "ru": "Злость часто значит, что чего-то очень хочется. Чего?",
+     "en": "Anger often means you want something badly. What is it?"
+    },
+    {
+     "ru": "Кипит. Ничего, мечты от этого не пропадут.",
+     "en": "Boiling. That's alright – your dreams won't go anywhere."
+    },
+    {
+     "ru": "Понимаю. Иногда мир мешает мечтать.",
+     "en": "I get it. Sometimes the world gets in the way of dreaming."
+    }
+   ]
+  },
+  "letter": [
+   {
+    "ru": "Смотри, о чём мечталось {date}.",
+    "en": "Look what you were dreaming about on {date}."
+   },
+   {
+    "ru": "Вот звёздочка на память. Это было {date}.",
+    "en": "Here's a little star to keep. It was {date}."
+   },
+   {
+    "ru": "Это было {date}. Тогда всё казалось возможным.",
+    "en": "This was {date}. Everything seemed possible then."
+   }
+  ]
+ },
+ {
+  "key": "STEAM",
+  "ru": "Пар",
+  "en": "Steam",
+  "lineRu": "Помогает выпустить злость, никому не навредив.",
+  "lineEn": "Helps you let anger out without hurting anyone.",
+  "questions": [
+   {
+    "ru": "Что сегодня разозлило?",
+    "en": "What made you angry today?"
+   },
+   {
+    "ru": "Что сегодня раздражало больше всего?",
+    "en": "What annoyed you most today?"
+   },
+   {
+    "ru": "Где хочется выпустить пар?",
+    "en": "Where would you like to let off steam?"
+   },
+   {
+    "ru": "Что помогает тебе остыть?",
+    "en": "What helps you cool down?"
+   },
+   {
+    "ru": "О чём хочется поворчать?",
+    "en": "What do you want to grumble about?"
+   },
+   {
+    "ru": "Что сегодня было несправедливо?",
+    "en": "What was unfair today?"
+   },
+   {
+    "ru": "Где сегодня перешли твою границу?",
+    "en": "Where did someone cross your line today?"
+   },
+   {
+    "ru": "Что хочется сказать, если бы без последствий?",
+    "en": "What would you say if there were no consequences?"
+   },
+   {
+    "ru": "Какая мелочь сегодня вывела из себя?",
+    "en": "What little thing drove you up the wall today?"
+   },
+   {
+    "ru": "Где сегодня пришлось сдерживаться?",
+    "en": "Where did you have to hold back today?"
+   },
+   {
+    "ru": "Что поможет завтра злиться поменьше?",
+    "en": "What would help you be a little less angry tomorrow?"
+   },
+   {
+    "ru": "Какой спорт подошёл бы твоей злости?",
+    "en": "Which sport would suit your anger?"
+   },
+   {
+    "ru": "Кому хочется высказать всё начистоту?",
+    "en": "Who would you like to tell exactly what you think?"
+   },
+   {
+    "ru": "Что сегодня шло не по плану?",
+    "en": "What didn't go to plan today?"
+   },
+   {
+    "ru": "На что сегодня ушло больше всего нервов?",
+    "en": "What cost you the most nerves today?"
+   },
+   {
+    "ru": "Какая песня подходит под злость?",
+    "en": "Which song fits your anger?"
+   },
+   {
+    "ru": "Что сегодня стало последней каплей?",
+    "en": "What was the last straw today?"
+   },
+   {
+    "ru": "Что надоело больше всего?",
+    "en": "What are you most fed up with?"
+   },
+   {
+    "ru": "Сегодняшняя злость – на что-то или на кого-то?",
+    "en": "Is today's anger about something or someone?"
+   },
+   {
+    "ru": "Что хочется изменить, чтобы меньше злиться?",
+    "en": "What would you change so you get angry less?"
+   },
+   {
+    "ru": "Где в теле сидит злость?",
+    "en": "Where in your body does the anger sit?"
+   },
+   {
+    "ru": "Где сегодня удалось не вспылить?",
+    "en": "Where did you manage not to snap today?"
+   },
+   {
+    "ru": "Каким словом назвать сегодняшнее раздражение?",
+    "en": "What word would you give today's irritation?"
+   },
+   {
+    "ru": "Что смешного можно найти в сегодняшней досаде?",
+    "en": "What's funny about today's annoyance?"
+   },
+   {
+    "ru": "Чего сегодня не хватило?",
+    "en": "What were you missing today?"
+   },
+   {
+    "ru": "На сколько баллов из десяти сегодня злость?",
+    "en": "Out of ten, how angry are you today?"
+   },
+   {
+    "ru": "Что сегодня бесило, а теперь уже не очень?",
+    "en": "What drove you mad today but doesn't so much now?"
+   },
+   {
+    "ru": "Какое дурацкое правило хочется отменить?",
+    "en": "Which silly rule would you scrap?"
+   },
+   {
+    "ru": "После чего злость обычно проходит?",
+    "en": "What usually makes your anger pass?"
+   },
+   {
+    "ru": "Что хочется разбить, порвать или выкинуть – понарошку?",
+    "en": "What would you like to smash, rip or throw – just pretend?"
+   }
+  ],
+  "help": [
+   {
+    "ru": "Порви старую газету или ненужную бумагу на мелкие кусочки.",
+    "en": "Tear an old newspaper or some scrap paper into tiny pieces."
+   },
+   {
+    "ru": "Сожми кулаки изо всех сил на десять секунд, потом отпусти. Три раза.",
+    "en": "Clench your fists as hard as you can for ten seconds, then let go. Three times."
+   },
+   {
+    "ru": "Покричи в подушку. Я спрячусь за листиком и не буду слушать.",
+    "en": "Shout into a pillow. I'll hide behind a leaf and won't listen."
+   },
+   {
+    "ru": "Попрыгай на месте или быстро пройдись по лестнице вверх-вниз.",
+    "en": "Jump on the spot or walk up and down the stairs quickly."
+   },
+   {
+    "ru": "Напиши злое письмо. Не отправляй – потом удалим вместе.",
+    "en": "Write an angry letter. Don't send it – we'll delete it together later."
+   },
+   {
+    "ru": "Умойся холодной водой или подержи в руке кубик льда.",
+    "en": "Splash cold water on your face or hold an ice cube."
+   },
+   {
+    "ru": "Выдыхай ртом долго-долго, как будто сдуваешь пар с чашки. Пять раз.",
+    "en": "Breathe out through your mouth, long and slow, like blowing steam off a cup. Five times."
+   },
+   {
+    "ru": "Потопай ногами под громкую песню.",
+    "en": "Stomp your feet to a loud song."
+   }
+  ],
+  "react": {
+   "JOY": [
+    {
+     "ru": "Как хорошо. Сегодня пар выпускать не нужно.",
+     "en": "How lovely. No steam to let off today."
+    },
+    {
+     "ru": "Светлый день. Чайник отдыхает.",
+     "en": "A bright day. The kettle's resting."
+    },
+    {
+     "ru": "Хороший день. У злости сегодня выходной.",
+     "en": "A good day. Anger has the day off."
+    }
+   ],
+   "CALM": [
+    {
+     "ru": "Спокойно. Крышка на месте, всё тихо.",
+     "en": "Calm. The lid's on, all quiet."
+    },
+    {
+     "ru": "Тихий день. Как приятно, когда ничего не кипит.",
+     "en": "A quiet day. It's nice when nothing's boiling."
+    },
+    {
+     "ru": "Ровно. Запомни, что помогло – пригодится.",
+     "en": "Steady. Remember what helped – it'll come in handy."
+    }
+   ],
+   "SAD": [
+    {
+     "ru": "Грустно. Погрусти, я посижу рядом.",
+     "en": "It's sad. Go ahead – I'll sit with you."
+    },
+    {
+     "ru": "Под грустью иногда прячется злость. А иногда нет. Всё можно.",
+     "en": "Sometimes there's anger hiding under sadness. Sometimes not. Either is fine."
+    },
+    {
+     "ru": "Тяжело. Я тут, тихонько.",
+     "en": "It's hard. I'm here, quietly."
+    }
+   ],
+   "ANXIOUS": [
+    {
+     "ru": "Тревожно. Давай выдохнем вместе, долго-долго.",
+     "en": "Uneasy. Let's breathe out together, long and slow."
+    },
+    {
+     "ru": "Внутри всё дрожит? Потопай ногами – станет устойчивее.",
+     "en": "Shaky inside? Stomp your feet – you'll feel steadier."
+    },
+    {
+     "ru": "Я рядом. Тревогу тоже можно выпустить, как пар.",
+     "en": "I'm here. Worry can be let out like steam too."
+    }
+   ],
+   "ANGRY": [
+    {
+     "ru": "Злиться нормально. Давай выпустим пар так, чтобы никому не было больно.",
+     "en": "Anger is normal. Let's let the steam out where it hurts no one."
+    },
+    {
+     "ru": "Кипит? Ничего, у меня есть прихватки.",
+     "en": "Boiling? That's okay, I've got my oven mitts."
+    },
+    {
+     "ru": "Злость имеет право быть. Порвём бумажку?",
+     "en": "Your anger has every right to be here. Shall we rip some paper?"
+    }
+   ]
+  },
+  "letter": [
+   {
+    "ru": "Смотри, какой мирный был день – {date}.",
+    "en": "Look how peaceful {date} was."
+   },
+   {
+    "ru": "Держи, остынь немножко. Это было {date}, и было хорошо.",
+    "en": "Here, cool off a little. This was {date}, and it was good."
+   },
+   {
+    "ru": "Вот тихий денёк на память – {date}.",
+    "en": "Here's a quiet little day to keep – {date}."
+   }
+  ]
+ },
+ {
+  "key": "QUIET",
+  "ru": "Тишина",
+  "en": "Quiet",
+  "lineRu": "Учит замедляться и слушать тишину.",
+  "lineEn": "Teaches you to slow down and listen to the quiet.",
+  "questions": [
+   {
+    "ru": "Какой момент сегодня был самым тихим?",
+    "en": "What was the quietest moment today?"
+   },
+   {
+    "ru": "Что сегодня было слышно, если прислушаться?",
+    "en": "What could you hear today if you listened closely?"
+   },
+   {
+    "ru": "Когда сегодня удалось замедлиться?",
+    "en": "When did you slow down today?"
+   },
+   {
+    "ru": "Где тебе тише всего?",
+    "en": "Where do you find the most quiet?"
+   },
+   {
+    "ru": "Что тебе нравится делать медленно?",
+    "en": "What do you like doing slowly?"
+   },
+   {
+    "ru": "Какой звук тебя успокаивает?",
+    "en": "Which sound calms you?"
+   },
+   {
+    "ru": "Сколько минут сегодня прошло без телефона?",
+    "en": "How many minutes were you phone-free today?"
+   },
+   {
+    "ru": "Что сегодня можно оставить несказанным?",
+    "en": "What can be left unsaid today?"
+   },
+   {
+    "ru": "Какое место в доме самое спокойное?",
+    "en": "Which spot at home is the calmest?"
+   },
+   {
+    "ru": "Что сегодня было просто шумом?",
+    "en": "What was just noise today?"
+   },
+   {
+    "ru": "Что видно из окна прямо сейчас?",
+    "en": "What can you see from your window right now?"
+   },
+   {
+    "ru": "Что замечаешь, если долго смотреть на одну вещь?",
+    "en": "What do you notice when you look at one thing for a long time?"
+   },
+   {
+    "ru": "Как сейчас дышится – быстро или медленно?",
+    "en": "Is your breathing fast or slow right now?"
+   },
+   {
+    "ru": "Какой свет сегодня был красивым?",
+    "en": "What light was beautiful today?"
+   },
+   {
+    "ru": "Какой ритуал помогает тебе притормозить?",
+    "en": "Which ritual helps you slow down?"
+   },
+   {
+    "ru": "Чем пахнет в комнате прямо сейчас?",
+    "en": "What does the room smell like right now?"
+   },
+   {
+    "ru": "Без чего можно обойтись сегодня вечером?",
+    "en": "What can you do without tonight?"
+   },
+   {
+    "ru": "Когда в последний раз было по-настоящему тихо?",
+    "en": "When was it last truly quiet?"
+   },
+   {
+    "ru": "Что хочется послушать перед сном?",
+    "en": "What would you like to listen to before bed?"
+   },
+   {
+    "ru": "Что сегодня было сделано не спеша?",
+    "en": "What did you do without hurrying today?"
+   },
+   {
+    "ru": "Какая сейчас погода за окном?",
+    "en": "What's the weather doing outside right now?"
+   },
+   {
+    "ru": "Какое занятие сегодня успокоило руки?",
+    "en": "What activity soothed your hands today?"
+   },
+   {
+    "ru": "Где сегодня хотелось оказаться, чтобы стало тихо?",
+    "en": "Where did you wish you could be today, just for some peace?"
+   },
+   {
+    "ru": "Что сегодня можно было делать помедленнее?",
+    "en": "What could you have done more slowly today?"
+   },
+   {
+    "ru": "Какой звук сегодня мешал?",
+    "en": "Which sound bothered you today?"
+   },
+   {
+    "ru": "Что тебе помогает уснуть?",
+    "en": "What helps you fall asleep?"
+   },
+   {
+    "ru": "Какое слово сейчас хочется сказать шёпотом?",
+    "en": "What word would you whisper right now?"
+   },
+   {
+    "ru": "Что за окном движется медленнее всего?",
+    "en": "What outside is moving the slowest?"
+   },
+   {
+    "ru": "Сколько вдохов в минуту получается, если посчитать?",
+    "en": "How many breaths a minute, if you count?"
+   },
+   {
+    "ru": "Чем сегодня закончится вечер?",
+    "en": "How will this evening end?"
+   }
+  ],
+  "help": [
+   {
+    "ru": "Сядь поудобнее и послушай тишину одну минуту. Что слышно?",
+    "en": "Sit comfortably and listen to the quiet for one minute. What can you hear?"
+   },
+   {
+    "ru": "Вдох на четыре счёта, пауза на четыре, выдох на четыре. Пять кругов.",
+    "en": "Breathe in for four, hold for four, out for four. Five rounds."
+   },
+   {
+    "ru": "Выключи звук на телефоне на пять минут.",
+    "en": "Silence your phone for five minutes."
+   },
+   {
+    "ru": "Возьми чашку тёплого и держи её обеими руками, пока пьёшь.",
+    "en": "Hold a warm cup in both hands while you drink."
+   },
+   {
+    "ru": "Посмотри на огонёк свечи или на облака три минуты.",
+    "en": "Watch a candle flame or the clouds for three minutes."
+   },
+   {
+    "ru": "Сделай одно привычное дело вдвое медленнее.",
+    "en": "Do one ordinary thing twice as slowly."
+   },
+   {
+    "ru": "Закрой глаза и сосчитай звуки вокруг.",
+    "en": "Close your eyes and count the sounds around you."
+   },
+   {
+    "ru": "Приглуши свет и посиди немного в полумраке.",
+    "en": "Dim the lights and sit in the half-dark for a bit."
+   }
+  ],
+  "react": {
+   "JOY": [
+    {
+     "ru": "Как хорошо. Посидим тихонько, порадуемся?",
+     "en": "How lovely. Shall we sit quietly and enjoy it?"
+    },
+    {
+     "ru": "Радость бывает и тихой. Такая самая тёплая.",
+     "en": "Joy can be quiet too. That kind is the warmest."
+    },
+    {
+     "ru": "Светло на душе. Послушай, как это звучит.",
+     "en": "Light inside. Listen to how it sounds."
+    }
+   ],
+   "CALM": [
+    {
+     "ru": "Тихо. Самое моё время.",
+     "en": "Quiet. My favourite time."
+    },
+    {
+     "ru": "Спокойно. Давай просто помолчим.",
+     "en": "Calm. Let's just be quiet together."
+    },
+    {
+     "ru": "Хорошо. Слышишь, как тихо?",
+     "en": "Nice. Hear how quiet it is?"
+    }
+   ],
+   "SAD": [
+    {
+     "ru": "Грустно. Можно помолчать вместе.",
+     "en": "It's sad. We can be quiet together."
+    },
+    {
+     "ru": "Я рядом. Слова не нужны.",
+     "en": "I'm here. No words needed."
+    },
+    {
+     "ru": "Грусть любит тишину. Пусть побудет.",
+     "en": "Sadness likes quiet. Let it stay a while."
+    }
+   ],
+   "ANXIOUS": [
+    {
+     "ru": "Тревожно. Давай замедлимся. Вдох… и долгий выдох.",
+     "en": "Uneasy. Let's slow down. In… and a long breath out."
+    },
+    {
+     "ru": "Слишком шумно внутри? Я посижу тихо рядом.",
+     "en": "Too noisy inside? I'll sit quietly beside you."
+    },
+    {
+     "ru": "Спешить некуда. Сейчас – это только сейчас.",
+     "en": "No need to rush. Now is just now."
+    }
+   ],
+   "ANGRY": [
+    {
+     "ru": "Кипит. Давай уйдём в тишину на минутку.",
+     "en": "Boiling. Let's step into the quiet for a minute."
+    },
+    {
+     "ru": "Злость шумная. Пусть отзвучит.",
+     "en": "Anger is loud. Let it ring out."
+    },
+    {
+     "ru": "Злиться можно. Я подожду в тишине.",
+     "en": "It's okay to be angry. I'll wait in the quiet."
+    }
+   ]
+  },
+  "letter": [
+   {
+    "ru": "Слушай, вот тихий день – {date}.",
+    "en": "Listen, here's a quiet day – {date}."
+   },
+   {
+    "ru": "Это было {date}. Помнишь, как было спокойно?",
+    "en": "This was {date}. Remember how calm it was?"
+   },
+   {
+    "ru": "Держи, только тихонько. {date}.",
+    "en": "Here, gently now. {date}."
+   }
+  ]
+ },
+ {
+  "key": "PLAY",
+  "ru": "Игра",
+  "en": "Play",
+  "lineRu": "Зовёт играть и дурачиться.",
+  "lineEn": "Invites you to play and be silly.",
+  "questions": [
+   {
+    "ru": "Что сегодня было весёлым?",
+    "en": "What was fun today?"
+   },
+   {
+    "ru": "Во что хочется поиграть?",
+    "en": "What would you like to play?"
+   },
+   {
+    "ru": "Над чем сегодня удалось посмеяться?",
+    "en": "What did you get to laugh at today?"
+   },
+   {
+    "ru": "Какая игра из детства была любимой?",
+    "en": "What was your favourite childhood game?"
+   },
+   {
+    "ru": "Какую глупость хочется сделать?",
+    "en": "What silly thing do you want to do?"
+   },
+   {
+    "ru": "Какой ты сегодня цветок?",
+    "en": "What flower are you today?"
+   },
+   {
+    "ru": "Если бы день был мороженым – какой у него вкус?",
+    "en": "If today were ice cream, what flavour would it be?"
+   },
+   {
+    "ru": "Какой мультик хочется пересмотреть?",
+    "en": "Which cartoon would you rewatch?"
+   },
+   {
+    "ru": "Что сегодня можно превратить в игру?",
+    "en": "What could you turn into a game today?"
+   },
+   {
+    "ru": "Какой суперсилы сегодня не хватило?",
+    "en": "Which superpower would have helped today?"
+   },
+   {
+    "ru": "Какую песню хочется спеть во весь голос?",
+    "en": "What song would you belt out?"
+   },
+   {
+    "ru": "Под какую музыку хочется потанцевать?",
+    "en": "What music makes you want to dance?"
+   },
+   {
+    "ru": "Какая шутка сегодня удалась?",
+    "en": "Which joke landed today?"
+   },
+   {
+    "ru": "Какого цвета был сегодняшний день?",
+    "en": "What colour was today?"
+   },
+   {
+    "ru": "Какие три вещи взять на необитаемый остров?",
+    "en": "Which three things would you take to a desert island?"
+   },
+   {
+    "ru": "Какая настольная игра тебе по душе?",
+    "en": "Which board game do you like?"
+   },
+   {
+    "ru": "Кем хочется стать на один день?",
+    "en": "Who would you like to be for a day?"
+   },
+   {
+    "ru": "Что смешного случилось на этой неделе?",
+    "en": "What funny thing happened this week?"
+   },
+   {
+    "ru": "Какое прозвище подошло бы тебе сегодня?",
+    "en": "What nickname fits you today?"
+   },
+   {
+    "ru": "Какое самое смешное слово ты знаешь?",
+    "en": "What's the funniest word you know?"
+   },
+   {
+    "ru": "В чём хочется посоревноваться наперегонки?",
+    "en": "What would you like to race someone at?"
+   },
+   {
+    "ru": "Какая игрушка пригодилась бы прямо сейчас?",
+    "en": "What toy would you like right now?"
+   },
+   {
+    "ru": "Какой у тебя тайный талант?",
+    "en": "What's your secret talent?"
+   },
+   {
+    "ru": "В какую погоду играется лучше всего?",
+    "en": "What weather is best for playing?"
+   },
+   {
+    "ru": "С кем хочется подурачиться?",
+    "en": "Who would you like to be silly with?"
+   },
+   {
+    "ru": "Если бы сегодня был праздник – то какой?",
+    "en": "If today were a holiday, what would it be?"
+   },
+   {
+    "ru": "Что сегодня было похоже на приключение?",
+    "en": "What felt like an adventure today?"
+   },
+   {
+    "ru": "Что хочется сделать просто так, без пользы?",
+    "en": "What would you like to do just because, for no reason?"
+   },
+   {
+    "ru": "Если бы у тебя был хвост – какой?",
+    "en": "If you had a tail, what kind would it be?"
+   },
+   {
+    "ru": "Какой сюрприз хочется кому-нибудь устроить?",
+    "en": "What surprise would you like to plan for someone?"
+   }
+  ],
+  "help": [
+   {
+    "ru": "Включи любимую песню и потанцуй. Никто не смотрит, кроме меня.",
+    "en": "Put on your favourite song and dance. Nobody's watching but me."
+   },
+   {
+    "ru": "Скорчи самую смешную рожицу в зеркало.",
+    "en": "Pull your silliest face in the mirror."
+   },
+   {
+    "ru": "Нарисуй что-нибудь не той рукой.",
+    "en": "Draw something with your other hand."
+   },
+   {
+    "ru": "Подбрось свёрнутые носки и поймай десять раз подряд.",
+    "en": "Toss a pair of rolled-up socks and catch them ten times in a row."
+   },
+   {
+    "ru": "Придумай смешное имя для чайника.",
+    "en": "Make up a funny name for your kettle."
+   },
+   {
+    "ru": "Построй башенку из того, что лежит на столе.",
+    "en": "Build a little tower from whatever's on your desk."
+   },
+   {
+    "ru": "Поиграй в «пол – это лава» по дороге на кухню.",
+    "en": "Play “the floor is lava” on your way to the kitchen."
+   },
+   {
+    "ru": "Посмотри одно короткое смешное видео. Одно, не больше.",
+    "en": "Watch one short funny video. Just one."
+   }
+  ],
+  "react": {
+   "JOY": [
+    {
+     "ru": "Ура. Отпразднуем танцем?",
+     "en": "Hooray. Celebrate with a little dance?"
+    },
+    {
+     "ru": "Весело. Вот бы так каждый день.",
+     "en": "Fun. If only every day were like this."
+    },
+    {
+     "ru": "Отличный день для глупостей.",
+     "en": "A great day for silliness."
+    }
+   ],
+   "CALM": [
+    {
+     "ru": "Спокойно. Может, сыграем во что-нибудь тихое?",
+     "en": "Calm. Maybe play something quiet?"
+    },
+    {
+     "ru": "Тихий день. Хочешь, загадаю загадку?",
+     "en": "A quiet day. Want me to ask you a riddle?"
+    },
+    {
+     "ru": "Ровно. Самое время разложить пасьянс.",
+     "en": "Steady. Just the time for a game of patience."
+    }
+   ],
+   "SAD": [
+    {
+     "ru": "Грустно. Сегодня можно не играть. Я рядом.",
+     "en": "It's sad. No games needed today. I'm here."
+    },
+    {
+     "ru": "Можно просто лежать и грустить. Я прилягу рядом.",
+     "en": "You can just lie there and be sad. I'll lie down next to you."
+    },
+    {
+     "ru": "Грусть – не игра, понимаю. Посижу тихо.",
+     "en": "Sadness isn't a game, I know. I'll sit quietly."
+    }
+   ],
+   "ANXIOUS": [
+    {
+     "ru": "Тревожно. Отвлечёмся на что-нибудь простое?",
+     "en": "Uneasy. Shall we take your mind off it with something simple?"
+    },
+    {
+     "ru": "Я рядом. Может, порисуем каракули?",
+     "en": "I'm here. Maybe some doodling?"
+    },
+    {
+     "ru": "Давай сосчитаем все синие вещи в комнате?",
+     "en": "Shall we count all the blue things in the room?"
+    }
+   ],
+   "ANGRY": [
+    {
+     "ru": "Злость. Давай потопаем, как слоны?",
+     "en": "Anger. Shall we stomp like elephants?"
+    },
+    {
+     "ru": "Кипит? Скомкай бумажку и закинь в корзину.",
+     "en": "Boiling? Crumple some paper and shoot it into the bin."
+    },
+    {
+     "ru": "Злиться можно. Поиграем потом, когда отпустит.",
+     "en": "It's okay to be angry. We'll play later when it eases."
+    }
+   ]
+  },
+  "letter": [
+   {
+    "ru": "Смотри, как весело было {date}.",
+    "en": "Look how much fun {date} was."
+   },
+   {
+    "ru": "Нашлось в коробке с игрушками. Это было {date}.",
+    "en": "Found it in the toy box. It was {date}."
+   },
+   {
+    "ru": "Вот смешинка на память – {date}.",
+    "en": "Here's a giggle to keep – {date}."
+   }
+  ]
+ },
+ {
+  "key": "MAKE",
+  "ru": "Творчество",
+  "en": "Making",
+  "lineRu": "Зовёт что-нибудь сделать – руками или головой.",
+  "lineEn": "Invites you to make things, with your hands or your head.",
+  "questions": [
+   {
+    "ru": "Что сегодня получилось сделать своими руками?",
+    "en": "What did you make with your hands today?"
+   },
+   {
+    "ru": "Что хочется смастерить?",
+    "en": "What would you like to make?"
+   },
+   {
+    "ru": "Какая идея сегодня пришла в голову?",
+    "en": "What idea came to you today?"
+   },
+   {
+    "ru": "Какой цвет сегодня нравится больше всего?",
+    "en": "Which colour do you like best today?"
+   },
+   {
+    "ru": "Что хочется нарисовать?",
+    "en": "What would you like to draw?"
+   },
+   {
+    "ru": "Какое блюдо хочется приготовить?",
+    "en": "What dish would you like to cook?"
+   },
+   {
+    "ru": "Чему хочется научить свои руки?",
+    "en": "What would you like your hands to learn?"
+   },
+   {
+    "ru": "Какое дело ждёт, когда до него дойдут руки?",
+    "en": "Which project is waiting for you to get round to it?"
+   },
+   {
+    "ru": "Что можно починить?",
+    "en": "What could you fix?"
+   },
+   {
+    "ru": "Какой материал приятно держать в руках?",
+    "en": "Which material feels nice in your hands?"
+   },
+   {
+    "ru": "Что вдохновляет тебя больше всего?",
+    "en": "What inspires you most?"
+   },
+   {
+    "ru": "Какое стихотворение или песня сегодня в голове?",
+    "en": "Which poem or song is stuck in your head today?"
+   },
+   {
+    "ru": "Что хочется переделать по-своему?",
+    "en": "What would you like to redo your own way?"
+   },
+   {
+    "ru": "Какой вещью, сделанной своими руками, можно гордиться?",
+    "en": "Which thing you made yourself are you proud of?"
+   },
+   {
+    "ru": "Что можно сделать из того, что под рукой?",
+    "en": "What could you make from whatever's at hand?"
+   },
+   {
+    "ru": "Какой кадр хочется снять?",
+    "en": "What photo would you like to take?"
+   },
+   {
+    "ru": "Какой подарок хочется сделать кому-нибудь своими руками?",
+    "en": "What gift would you like to make for someone?"
+   },
+   {
+    "ru": "Что сегодня вышло красиво, хоть и быстро?",
+    "en": "What came out beautifully today, even if quickly?"
+   },
+   {
+    "ru": "Чьё мастерство тебя восхищает?",
+    "en": "Whose craft do you admire?"
+   },
+   {
+    "ru": "Что получится, если смешать два твоих увлечения?",
+    "en": "What would happen if you mixed two of your hobbies?"
+   },
+   {
+    "ru": "Какой узор тебе нравится?",
+    "en": "Which pattern do you like?"
+   },
+   {
+    "ru": "Что хочется украсить?",
+    "en": "What would you like to decorate?"
+   },
+   {
+    "ru": "Над чем сегодня было интересно работать?",
+    "en": "What was interesting to work on today?"
+   },
+   {
+    "ru": "Что хочется сочинить – историю, песню, рецепт?",
+    "en": "What would you like to make up – a story, a song, a recipe?"
+   },
+   {
+    "ru": "Какая ошибка сегодня вышла удачной?",
+    "en": "Which mistake turned out well today?"
+   },
+   {
+    "ru": "Что можно сделать за пять минут?",
+    "en": "What could you make in five minutes?"
+   },
+   {
+    "ru": "На каком инструменте хочется научиться играть?",
+    "en": "Which instrument would you like to learn?"
+   },
+   {
+    "ru": "Где тебе лучше всего творится?",
+    "en": "Where do you make things best?"
+   },
+   {
+    "ru": "Что хочется закончить на этой неделе?",
+    "en": "What would you like to finish this week?"
+   },
+   {
+    "ru": "Чем пахнет твоё любимое занятие?",
+    "en": "What does your favourite hobby smell like?"
+   }
+  ],
+  "help": [
+   {
+    "ru": "Нарисуй на листке что угодно за две минуты. Не для красоты, а для удовольствия.",
+    "en": "Draw anything on a scrap of paper in two minutes. Not for beauty, just for fun."
+   },
+   {
+    "ru": "Сложи из бумаги кораблик или самолётик.",
+    "en": "Fold a paper boat or a paper plane."
+   },
+   {
+    "ru": "Сфотографируй что-нибудь обычное так, чтобы оно стало красивым.",
+    "en": "Photograph something ordinary so that it looks beautiful."
+   },
+   {
+    "ru": "Напиши четыре строчки о сегодняшнем дне. Рифма не обязательна.",
+    "en": "Write four lines about today. They don't have to rhyme."
+   },
+   {
+    "ru": "Разложи на столе пять предметов красивым узором.",
+    "en": "Arrange five objects on the table into a nice pattern."
+   },
+   {
+    "ru": "Пришей пуговицу, подклей уголок – почини одну мелочь.",
+    "en": "Sew on a button, glue a corner – fix one little thing."
+   },
+   {
+    "ru": "Напой мелодию, которую придумаешь прямо сейчас. Я никому не расскажу.",
+    "en": "Hum a tune you make up on the spot. I won't tell anyone."
+   },
+   {
+    "ru": "Порисуй каракули под музыку.",
+    "en": "Doodle along to some music."
+   }
+  ],
+  "react": {
+   "JOY": [
+    {
+     "ru": "Как хорошо. Из такого настроения что-нибудь да вырастет.",
+     "en": "How lovely. Something's bound to grow from a mood like this."
+    },
+    {
+     "ru": "Светлый день. Руки так и просят дела?",
+     "en": "A bright day. Are your hands itching to make something?"
+    },
+    {
+     "ru": "Радость – лучший материал.",
+     "en": "Joy is the best material."
+    }
+   ],
+   "CALM": [
+    {
+     "ru": "Спокойно. Хорошее время для неспешного дела.",
+     "en": "Calm. A good time for an unhurried project."
+    },
+    {
+     "ru": "Тихо. В такие дни хорошо удаются мелочи.",
+     "en": "Quiet. Little things turn out well on days like this."
+    },
+    {
+     "ru": "Ровный день. Может, пара штрихов к чему-нибудь?",
+     "en": "A steady day. Maybe a few strokes on something?"
+    }
+   ],
+   "SAD": [
+    {
+     "ru": "Грустно. Можно ничего не создавать. Я рядом.",
+     "en": "It's sad. No need to make anything. I'm here."
+    },
+    {
+     "ru": "Грусть иногда хочется нарисовать. А иногда нет – и это нормально.",
+     "en": "Sometimes sadness wants to be drawn. Sometimes not – that's fine too."
+    },
+    {
+     "ru": "Тяжёлый день. Посидим без дела.",
+     "en": "A heavy day. Let's sit with nothing to do."
+    }
+   ],
+   "ANXIOUS": [
+    {
+     "ru": "Тревожно. Занятые руки иногда успокаивают голову.",
+     "en": "Uneasy. Busy hands sometimes calm a busy head."
+    },
+    {
+     "ru": "Я рядом. Может, порисуем узоры?",
+     "en": "I'm here. Maybe draw some patterns?"
+    },
+    {
+     "ru": "Давай сделаем что-нибудь маленькое и простое.",
+     "en": "Let's make something small and simple."
+    }
+   ],
+   "ANGRY": [
+    {
+     "ru": "Злость – тоже сила. Её можно мять, лепить, рвать бумагу.",
+     "en": "Anger is energy too. Knead it, squash it, tear some paper."
+    },
+    {
+     "ru": "Кипит? Нарисуй это крупно и чёрным.",
+     "en": "Boiling? Draw it big and black."
+    },
+    {
+     "ru": "Злиться можно. Я подожду с карандашами.",
+     "en": "It's okay to be angry. I'll wait with the pencils."
+    }
+   ]
+  },
+  "letter": [
+   {
+    "ru": "Смотри, какой был день – {date}. Всё ладилось.",
+    "en": "Look at {date}. Everything was coming together."
+   },
+   {
+    "ru": "Нашлось в мастерской. Это было {date}.",
+    "en": "Found it in the workshop. It was {date}."
+   },
+   {
+    "ru": "Держи для вдохновения – {date}.",
+    "en": "Here's some inspiration – {date}."
+   }
+  ]
+ },
+ {
+  "key": "WONDER",
+  "ru": "Природа",
+  "en": "Nature",
+  "lineRu": "Учит замечать мир за окном.",
+  "lineEn": "Teaches you to notice the world outside.",
+  "questions": [
+   {
+    "ru": "Какое сегодня было небо?",
+    "en": "What was the sky like today?"
+   },
+   {
+    "ru": "Какую птицу сегодня было слышно?",
+    "en": "Which bird did you hear today?"
+   },
+   {
+    "ru": "Какое дерево сегодня запомнилось?",
+    "en": "Which tree caught your eye today?"
+   },
+   {
+    "ru": "Что необычного было сегодня на улице?",
+    "en": "What was unusual outside today?"
+   },
+   {
+    "ru": "Какая сегодня погода на вкус?",
+    "en": "What does today's weather taste like?"
+   },
+   {
+    "ru": "Что сейчас цветёт или желтеет рядом с тобой?",
+    "en": "What's blooming or turning yellow near you?"
+   },
+   {
+    "ru": "Каким был закат или рассвет?",
+    "en": "What was the sunset or sunrise like?"
+   },
+   {
+    "ru": "Где сегодня было больше всего зелени?",
+    "en": "Where did you see the most green today?"
+   },
+   {
+    "ru": "Чем пахло на улице?",
+    "en": "What did it smell like outside?"
+   },
+   {
+    "ru": "Какое животное сегодня встретилось?",
+    "en": "Which animal did you come across today?"
+   },
+   {
+    "ru": "Что сегодня было видно из окна?",
+    "en": "What could you see from your window today?"
+   },
+   {
+    "ru": "Какой камешек, лист или шишку хочется унести домой?",
+    "en": "Which pebble, leaf or cone would you take home?"
+   },
+   {
+    "ru": "Где ближайшая к тебе вода – река, пруд, ручей?",
+    "en": "Where's the nearest water to you – a river, a pond, a stream?"
+   },
+   {
+    "ru": "Какое время года тебе ближе всего?",
+    "en": "Which season feels most like you?"
+   },
+   {
+    "ru": "Какая сегодня луна?",
+    "en": "What's the moon like tonight?"
+   },
+   {
+    "ru": "Что сегодня было под ногами?",
+    "en": "What was under your feet today?"
+   },
+   {
+    "ru": "Какой сегодня был ветер?",
+    "en": "What was the wind like today?"
+   },
+   {
+    "ru": "Какое растение живёт у тебя дома?",
+    "en": "Which plant lives in your home?"
+   },
+   {
+    "ru": "Куда хочется выбраться на природу?",
+    "en": "Where would you like to get out into nature?"
+   },
+   {
+    "ru": "Какие облака сегодня проплывали?",
+    "en": "What kind of clouds drifted by today?"
+   },
+   {
+    "ru": "Что изменилось на улице за неделю?",
+    "en": "What changed outside this week?"
+   },
+   {
+    "ru": "Какой звук природы тебе милее всего?",
+    "en": "Which sound of nature do you love most?"
+   },
+   {
+    "ru": "Какая мелочь вокруг сегодня удивила?",
+    "en": "Which little thing around you surprised you today?"
+   },
+   {
+    "ru": "Что делают деревья за твоим окном?",
+    "en": "What are the trees outside your window doing?"
+   },
+   {
+    "ru": "Какой у тебя любимый путь для прогулки?",
+    "en": "What's your favourite walking route?"
+   },
+   {
+    "ru": "Видно ли сегодня звёзды?",
+    "en": "Can you see any stars tonight?"
+   },
+   {
+    "ru": "Что оставила погода – лужи, снег, пыль?",
+    "en": "What did the weather leave behind – puddles, snow, dust?"
+   },
+   {
+    "ru": "Какое место на природе помнится лучше всего?",
+    "en": "Which place in nature do you remember best?"
+   },
+   {
+    "ru": "Что сегодня тянулось к свету?",
+    "en": "What was reaching for the light today?"
+   },
+   {
+    "ru": "Какая букашка сегодня попалась на глаза?",
+    "en": "Which little bug did you spot today?"
+   }
+  ],
+  "help": [
+   {
+    "ru": "Выйди на улицу на пять минут и найди три разных листа.",
+    "en": "Go outside for five minutes and find three different leaves."
+   },
+   {
+    "ru": "Открой окно и подыши свежим воздухом.",
+    "en": "Open the window and breathe some fresh air."
+   },
+   {
+    "ru": "Посмотри на небо минуту. Просто смотри.",
+    "en": "Look at the sky for a minute. Just look."
+   },
+   {
+    "ru": "Полей домашние цветы и потрогай их листья.",
+    "en": "Water your house plants and touch their leaves."
+   },
+   {
+    "ru": "Послушай птиц или ветер – хотя бы через открытую форточку.",
+    "en": "Listen to the birds or the wind, even through an open window."
+   },
+   {
+    "ru": "Найди на улице что-то крошечное: жучка, мох, трещинку в камне.",
+    "en": "Find something tiny outside: a beetle, some moss, a crack in a stone."
+   },
+   {
+    "ru": "Подержи в руках что-нибудь природное: камешек, шишку, яблоко.",
+    "en": "Hold something from nature: a pebble, a pine cone, an apple."
+   },
+   {
+    "ru": "Сфотографируй небо. Завтра оно будет другим.",
+    "en": "Take a photo of the sky. Tomorrow it'll be different."
+   }
+  ],
+  "react": {
+   "JOY": [
+    {
+     "ru": "Как хорошо. Даже небо сегодня, кажется, радуется.",
+     "en": "How lovely. Even the sky seems happy today."
+    },
+    {
+     "ru": "Светлый день. Выйдем на минутку на воздух?",
+     "en": "A bright day. Step outside for a minute?"
+    },
+    {
+     "ru": "Хороший день, как солнечная поляна.",
+     "en": "A good day, like a sunny meadow."
+    }
+   ],
+   "CALM": [
+    {
+     "ru": "Спокойно, как озеро без ветра.",
+     "en": "Calm, like a lake with no wind."
+    },
+    {
+     "ru": "Тихо. Слышишь, как шуршат листья?",
+     "en": "Quiet. Hear the leaves rustling?"
+    },
+    {
+     "ru": "Ровный день. Деревья тоже никуда не спешат.",
+     "en": "A steady day. Trees aren't in a hurry either."
+    }
+   ],
+   "SAD": [
+    {
+     "ru": "Грустно. Даже в дождь деревья стоят. Я рядом.",
+     "en": "It's sad. Even in the rain the trees stand. I'm here."
+    },
+    {
+     "ru": "Пусть грустится, как осенью. Это тоже время года.",
+     "en": "Let the sadness be, like autumn. It's a season too."
+    },
+    {
+     "ru": "Тяжело. Посидим у окна вместе.",
+     "en": "It's hard. Let's sit by the window together."
+    }
+   ],
+   "ANXIOUS": [
+    {
+     "ru": "Тревожно. Посмотри на небо – оно большое и спокойное.",
+     "en": "Uneasy. Look at the sky – it's big and calm."
+    },
+    {
+     "ru": "Я рядом. Найди глазами что-нибудь зелёное.",
+     "en": "I'm here. Find something green to look at."
+    },
+    {
+     "ru": "Ветер пошумит и стихнет. Тревога тоже.",
+     "en": "The wind blows and then dies down. So does worry."
+    }
+   ],
+   "ANGRY": [
+    {
+     "ru": "Гроза бывает и у людей. Она проходит.",
+     "en": "People have thunderstorms too. They pass."
+    },
+    {
+     "ru": "Кипит. Выйди на воздух, если можно.",
+     "en": "Boiling. Step outside if you can."
+    },
+    {
+     "ru": "Злиться можно. Ветер тоже иногда злится.",
+     "en": "It's okay to be angry. The wind gets angry sometimes too."
+    }
+   ]
+  },
+  "letter": [
+   {
+    "ru": "Смотри, какой был день – {date}. Помнишь небо?",
+    "en": "Look at {date}. Remember the sky?"
+   },
+   {
+    "ru": "Вот листик из гербария – {date}.",
+    "en": "Here's a leaf from the herbarium – {date}."
+   },
+   {
+    "ru": "Держи. {date} на душе было солнечно.",
+    "en": "Here. On {date} it was sunny inside."
+   }
+  ]
+ },
+ {
+  "key": "KIND",
+  "ru": "Нежность к себе",
+  "en": "Self-kindness",
+  "lineRu": "Учит быть к себе помягче.",
+  "lineEn": "Teaches you to be gentler with yourself.",
+  "questions": [
+   {
+    "ru": "Что сегодня получилось, пусть даже немножко?",
+    "en": "What went right today, even a little?"
+   },
+   {
+    "ru": "Чем можно себя сегодня порадовать?",
+    "en": "How could you treat yourself today?"
+   },
+   {
+    "ru": "Что сегодня было сделано для себя?",
+    "en": "What did you do for yourself today?"
+   },
+   {
+    "ru": "За что себя можно сегодня похвалить?",
+    "en": "What can you praise yourself for today?"
+   },
+   {
+    "ru": "Что тебе в себе нравится?",
+    "en": "What do you like about yourself?"
+   },
+   {
+    "ru": "Какие слова тебе сейчас нужно услышать?",
+    "en": "What words do you need to hear right now?"
+   },
+   {
+    "ru": "Что можно себе простить?",
+    "en": "What can you forgive yourself for?"
+   },
+   {
+    "ru": "Какая вещь дарит тебе уют?",
+    "en": "Which thing makes you feel cosy?"
+   },
+   {
+    "ru": "Что сказать лучшему другу, окажись он на твоём месте?",
+    "en": "What would you tell a best friend in your shoes?"
+   },
+   {
+    "ru": "Какая забота о себе нравится тебе больше всего?",
+    "en": "What's your favourite way to look after yourself?"
+   },
+   {
+    "ru": "Что сегодня далось трудно – и всё же получилось?",
+    "en": "What was hard today but still got done?"
+   },
+   {
+    "ru": "Какой комплимент хочется сделать себе?",
+    "en": "What compliment would you pay yourself?"
+   },
+   {
+    "ru": "От каких требований к себе можно отказаться?",
+    "en": "Which demands on yourself could you drop?"
+   },
+   {
+    "ru": "Что в тебе осталось от ребёнка?",
+    "en": "What's still left of the child in you?"
+   },
+   {
+    "ru": "В какой одежде тебе сейчас приятнее всего?",
+    "en": "Which clothes feel nicest on you right now?"
+   },
+   {
+    "ru": "Что помогает тебе, когда грустно?",
+    "en": "What helps you when you're sad?"
+   },
+   {
+    "ru": "Что из сделанного за неделю стоит заметить?",
+    "en": "What from this week deserves to be noticed?"
+   },
+   {
+    "ru": "Каким тоном ты сегодня говоришь с собой?",
+    "en": "What tone are you using with yourself today?"
+   },
+   {
+    "ru": "Какое маленькое удовольствие можно устроить вечером?",
+    "en": "What small pleasure could you arrange for tonight?"
+   },
+   {
+    "ru": "Что можно сегодня не успеть – и ничего страшного?",
+    "en": "What can stay undone today, and that's okay?"
+   },
+   {
+    "ru": "Что в теле сегодня просит заботы?",
+    "en": "What part of your body needs some care today?"
+   },
+   {
+    "ru": "Какая твоя черта часто выручает?",
+    "en": "Which of your traits often saves the day?"
+   },
+   {
+    "ru": "Какое воспоминание о себе тебя греет?",
+    "en": "Which memory of yourself warms you?"
+   },
+   {
+    "ru": "Что хочется пообещать себе на завтра?",
+    "en": "What would you like to promise yourself for tomorrow?"
+   },
+   {
+    "ru": "Что у тебя сейчас лучше, чем год назад?",
+    "en": "What's better for you now than a year ago?"
+   },
+   {
+    "ru": "Какая песня говорит с тобой по-доброму?",
+    "en": "Which song speaks kindly to you?"
+   },
+   {
+    "ru": "Где тебе легко дышится?",
+    "en": "Where do you breathe easy?"
+   },
+   {
+    "ru": "Что сегодня было достаточно хорошо?",
+    "en": "What today was good enough?"
+   },
+   {
+    "ru": "Какой уголок дома самый твой?",
+    "en": "Which corner of home feels most yours?"
+   },
+   {
+    "ru": "Что можно сказать себе перед сном?",
+    "en": "What could you say to yourself before bed?"
+   }
+  ],
+  "help": [
+   {
+    "ru": "Положи руку на сердце и скажи себе: «Я стараюсь. Этого достаточно».",
+    "en": "Put a hand on your heart and say: “I'm doing my best. That's enough.”"
+   },
+   {
+    "ru": "Сделай себе что-нибудь тёплое: чай, какао, грелку.",
+    "en": "Make yourself something warm: tea, cocoa, a hot-water bottle."
+   },
+   {
+    "ru": "Намажь руки кремом – медленно и бережно, как будто это руки кого-то очень дорогого.",
+    "en": "Rub cream into your hands slowly and gently, as if they belonged to someone very dear."
+   },
+   {
+    "ru": "Обними себя за плечи и посиди так полминуты.",
+    "en": "Wrap your arms around your shoulders and stay like that for half a minute."
+   },
+   {
+    "ru": "Вычеркни одно «надо» на сегодня. Оно не обидится.",
+    "en": "Cross out one “should” for today. It won't mind."
+   },
+   {
+    "ru": "Надень самые уютные носки.",
+    "en": "Put on your cosiest socks."
+   },
+   {
+    "ru": "Скажи себе те слова, которые обычно говоришь близким в трудный день.",
+    "en": "Say to yourself what you'd say to someone dear on a hard day."
+   },
+   {
+    "ru": "Назови одну вещь, которая сегодня получилась. Даже если это просто подъём с кровати.",
+    "en": "Name one thing that went right today. Even if it's getting out of bed."
+   }
+  ],
+  "react": {
+   "JOY": [
+    {
+     "ru": "Как хорошо. Ты это заслуживаешь.",
+     "en": "How lovely. You deserve it."
+    },
+    {
+     "ru": "Светлый день. Порадуйся ему без оглядки.",
+     "en": "A bright day. Enjoy it without holding back."
+    },
+    {
+     "ru": "Хороший день. Пусть он тебя обнимет.",
+     "en": "A good day. Let it give you a hug."
+    }
+   ],
+   "CALM": [
+    {
+     "ru": "Спокойно. Побудь в этом подольше.",
+     "en": "Calm. Stay in it a little longer."
+    },
+    {
+     "ru": "Тихий день. Береги его.",
+     "en": "A quiet day. Look after it."
+    },
+    {
+     "ru": "Ровно и мягко. Так с собой и надо.",
+     "en": "Steady and soft. That's how to treat yourself."
+    }
+   ],
+   "SAD": [
+    {
+     "ru": "Грустно. Грусти столько, сколько нужно.",
+     "en": "It's sad. Be sad for as long as you need."
+    },
+    {
+     "ru": "С тобой всё в порядке. Просто грустный день.",
+     "en": "Nothing's wrong with you. It's just a sad day."
+    },
+    {
+     "ru": "Я рядом. Будь с собой сегодня помягче.",
+     "en": "I'm here. Go easy on yourself today."
+    }
+   ],
+   "ANXIOUS": [
+    {
+     "ru": "Тревожно. Ты делаешь всё, что можешь.",
+     "en": "Uneasy. You're doing all you can."
+    },
+    {
+     "ru": "Я рядом. Тревога не значит, что с тобой что-то не так.",
+     "en": "I'm here. Worry doesn't mean something's wrong with you."
+    },
+    {
+     "ru": "Положи руку на грудь. Вдох, выдох. Я тут.",
+     "en": "Hand on your chest. In, out. I'm here."
+    }
+   ],
+   "ANGRY": [
+    {
+     "ru": "Злиться можно. Это не делает тебя хуже.",
+     "en": "It's okay to be angry. It doesn't make you any worse."
+    },
+    {
+     "ru": "Злость – знак, что тебе не всё равно. Это нормально.",
+     "en": "Anger means you care. That's normal."
+    },
+    {
+     "ru": "Кипит. Не ругай себя за это.",
+     "en": "Boiling. Don't scold yourself for it."
+    }
+   ]
+  },
+  "letter": [
+   {
+    "ru": "Смотри, вот хороший день – {date}. Он твой.",
+    "en": "Look, a good day – {date}. It's yours."
+   },
+   {
+    "ru": "Держи, это тебе. {date} было тепло.",
+    "en": "Here, this is for you. {date} was a warm day."
+   },
+   {
+    "ru": "Вот, держи. Помнишь {date}? Такие дни ещё будут.",
+    "en": "Here you go. Remember {date}? There'll be more days like that."
+   }
+  ]
+ }
+]

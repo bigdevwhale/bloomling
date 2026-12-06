@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Палисадник</string>
+    <string name="widget_name">Настроение дня</string>
+    <string name="widget_hint">Как ты?</string>
+</resources>
