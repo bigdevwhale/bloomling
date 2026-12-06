@@ -291,6 +291,8 @@ Correct anatomy: four short legs, two small round ears, two eyes. No sparkles, n
 }
 
 
+
+
 def load(name):
     p = CAT / name
     return json.loads(p.read_text(encoding="utf-8")) if p.exists() else []
@@ -368,6 +370,17 @@ def run(name):
             print("ok", name, flush=True)
             return
     print("FAIL", name, (r.stdout or "")[-300:], (r.stderr or "")[-300:], flush=True)
+
+
+ICON_BASE = (
+    "Image: an app icon, square 1:1, the picture fills the whole square edge to edge (no border, no rounded corners, no text, no letters).\n" + STYLE + "\n"
+    "The figure is centred and fits inside the middle 60% of the square: one big clear shape that reads at a very small size, little fine detail, soft dark outline.\n"
+    "Background: a flat soft sage-green background with a very soft warm glow behind the figure. No sparkles, no rays, nothing else.\n"
+    "Correct anatomy: two eyes, a small smile, two tiny stubby arms resting on its body (holding nothing), two tiny feet.\n"
+)
+JOBS["icon_a"] = HEAD + ICON_BASE + "Subject: a round little garden-folk creature whose whole body is a big fluffy pink peony bloom of layered petals, a tiny crown of white daisies, little leaf feet; sitting, smiling, kind."
+JOBS["icon_b"] = HEAD + ICON_BASE + "Subject: a little garden-folk creature whose body is a big white daisy flower head with a sunny yellow centre as its face, sitting snugly in a small terracotta flowerpot, two green leaves for arms."
+JOBS["icon_c"] = HEAD + ICON_BASE + "Subject: a small round garden-folk creature made of a ripe strawberry with a leafy green cap, sitting on a little mound of soil next to one small blooming daisy sprout."
 
 
 def main():
