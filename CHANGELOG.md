@@ -6,6 +6,21 @@ line "<!-- tg", then 2-4 short lines in Russian for users (what is new, what is 
 then close it like any HTML comment. The release notes carry it, and the chat bot posts those lines.
 -->
 
+## [1.1.0] - 2026-12-08
+
+### Added
+- **The weather (#1):** next to the day's things there is now a row of six painted weathers – sunny, cloudy, rain, snow, storm, fog. The day's page in the book shows it, and the insight of the week can tell when rainy or sunny days go with better or harder moods.
+- **Yesterday (#2):** the talk starts with «Today / Yesterday». A day forgotten in the evening can be told the next morning: its flower is planted in yesterday's bed, after any marks it already has, and tonight's walk stays as it is.
+
+### Changed
+- **The day's flower is the whole day (#3):** with several marks a day, the flower is the mood most of them had (between equals, the one nearest the day's average, then the later one), no longer simply the last. The calendar, the bouquet, the chronicle, the insights and the village all count days this way, and the day's page says so.
+
+<!-- tg
+В «Палисаднике» теперь можно отметить погоду дня: ясно, облачно, дождь, снег, гроза или туман – и посмотреть, как она связана с настроением.
+Забыл рассказать о дне вечером – можно утром: в начале разговора есть «Вчера».
+Если отметок за день несколько, цветок дня показывает общее настроение, а не только последнюю отметку.
+-->
+
 ## [1.0.0] - 2026-12-06
 
 - First release: a mood diary where every told day grows a flower in the garden.

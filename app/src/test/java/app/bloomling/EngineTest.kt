@@ -29,6 +29,34 @@ class EngineTest {
     private fun week(vararg moods: Mood): List<Mark> =
         moods.mapIndexed { i, m -> Mark(i + 1L, today - moods.size + 1 + i, Engine.at(today - moods.size + 1 + i, 20 * 60), m, Shade.TENDER, 3) }
 
+    /** #3: a day of several marks shows the mood most of them had, not the last one. */
+    @Test fun dayFlowerIsTheMajority() {
+        val d = 20000L
+        fun m(id: Long, mood: Mood, at: Long) = Mark(id, d, at, mood, Shade.TENDER)
+        // three joyful marks and a sad last one: joy
+        assertEquals(Mood.JOY, app.bloomling.domain.dayMark(listOf(m(1, Mood.JOY, 1), m(2, Mood.JOY, 2), m(3, Mood.JOY, 3), m(4, Mood.SAD, 4)))!!.mood)
+        // one each of joy, calm and anger: calm sits nearest their average (+1/3)
+        assertEquals(Mood.CALM, app.bloomling.domain.dayMark(listOf(m(1, Mood.JOY, 1), m(2, Mood.ANGRY, 2), m(3, Mood.CALM, 3)))!!.mood)
+        // a tie of equals: the later one
+        assertEquals(4L, app.bloomling.domain.dayMark(listOf(m(3, Mood.SAD, 1), m(4, Mood.ANXIOUS, 2)))!!.id)
+        assertTrue(Engine.goodDay(listOf(m(1, Mood.JOY, 1), m(2, Mood.SAD, 2))))
+        assertTrue(!Engine.goodDay(listOf(m(1, Mood.CALM, 1), m(2, Mood.ANGRY, 2))))
+    }
+
+    /** #2: yesterday told this morning lands on yesterday and leaves tonight's walk alone. */
+    @Test fun yesterdayMark() {
+        val today = 20000L
+        val sp = Catalog.species.first { it.rarity == 0 && it.season.isEmpty() }
+        var w = Engine.first(World(), sp.key, today - 10)
+        w = Engine.mark(w, Mark(0, today, Engine.at(today, 9 * 60), Mood.CALM, Shade.TENDER, note = "утро"), today).first
+        val walk = w.walk
+        w = Engine.mark(w, Mark(0, today - 1, Engine.at(today - 1, 21 * 60), Mood.SAD, Shade.TIRED, weather = app.bloomling.domain.Weather.RAIN), today).first
+        assertEquals(Mood.SAD, w.flower(today - 1)!!.mood)
+        assertEquals(app.bloomling.domain.Weather.RAIN, w.flower(today - 1)!!.weather)
+        assertEquals(Mood.CALM, w.flower(today)!!.mood)
+        assertEquals(walk, w.walk)
+    }
+
     @Test fun catalogIsWhole() {
         assertEquals(300, Catalog.species.size)
         assertEquals(300, Catalog.species.map { it.key }.toSet().size)

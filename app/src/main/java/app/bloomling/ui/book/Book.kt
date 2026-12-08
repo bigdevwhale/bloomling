@@ -367,7 +367,16 @@ fun BoxScope.DaySheet(w: World, store: Store) {
         }
         Text(Flowers.name(main.mood, main.shade), style = T.title, modifier = Modifier.align(Alignment.CenterHorizontally))
         Text(main.mood.title + " · " + main.shade.title, style = T.small.copy(color = tint), modifier = Modifier.align(Alignment.CenterHorizontally))
-        Text(weekday(day) + ", " + date(day) + " · " + timeOf(main.at), style = T.tiny, modifier = Modifier.align(Alignment.CenterHorizontally))
+        val sky = w.marksOn(day).lastOrNull { it.weather != null }?.weather
+        Row(Modifier.align(Alignment.CenterHorizontally), verticalAlignment = Alignment.CenterVertically) {
+            Text(weekday(day) + ", " + date(day) + " · " + timeOf(main.at), style = T.tiny)
+            // the weather of the day (#1)
+            if (sky != null) { Spacer(Modifier.width(6.dp)); Pic(sky.pic, Modifier.size(20.dp)); Spacer(Modifier.width(2.dp)); Text(sky.title, style = T.tiny) }
+        }
+        // a day of several marks: its flower is the mood most of them had (#3)
+        val n = w.marksOn(day).size
+        if (n > 1) Text(tr("Цветок дня – общее настроение $n ${app.bloomling.domain.plural(n.toLong(), "отметки", "отметок", "отметок")}", "The day's flower sums up its $n marks"), style = T.tiny.copy(color = C.ink2),
+            modifier = Modifier.align(Alignment.CenterHorizontally).padding(top = 2.dp))
         Spacer(Modifier.height(12.dp))
         DayDetails(w, store, main)
         // more marks of the same day, smaller

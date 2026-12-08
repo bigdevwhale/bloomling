@@ -4,7 +4,7 @@
     python tools/cut.py sp_hammock_sloth flowers_joy   # only these sheets
 
 Animals (2x2): sp_<key>_<0..3> – sitting, happy, caring with a cup, asleep. Flowers (4x3): flower_<mood>_<shade>.
-Stages (4x2): stage_<i>. Treats (4x3): treat_<name>. Hats, decor (4x4): hat_<i>, decor_<i>. Badges (two 4x4): badge_<0..31>.
+Stages (4x2): stage_<i>. Weather (3x2): weather_<name>. Treats (4x3): treat_<name>. Hats, decor (4x4): hat_<i>, decor_<i>. Badges (two 4x4): badge_<0..31>.
 Icons (4x4): ic_<name>. Houses (4x3 sheets in houses.json order): house_<key>. Backgrounds: garden_*, area_*, bg_book.
 The magenta background is flood-filled from the edges, plus enclosed pure-magenta holes; each frame is cropped to its picture.
 """
@@ -18,7 +18,7 @@ from scipy import ndimage
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
-from gen_art import ICONS, TREATS, FLOWERS, TAGS  # noqa: E402
+from gen_art import ICONS, TREATS, FLOWERS, TAGS, WEATHER  # noqa: E402
 
 SHEETS = ROOT / "art" / "sheets"
 OUT = ROOT / "app" / "src" / "main" / "res" / "drawable-nodpi"
@@ -132,6 +132,17 @@ BGS = ["garden_spring", "garden_summer", "garden_autumn", "garden_winter", "area
        "area_hills", "area_lake", "area_rocks", "bg_book"]
 
 
+def despill(path, light=170):
+    """Pale mist and snowflakes pick up the magenta: their light pinkish pixels go back to a soft warm grey-white."""
+    arr = np.array(Image.open(path).convert("RGBA")).astype(float)
+    r, g, b = arr[..., 0], arr[..., 1], arr[..., 2]
+    v = (r + g + b) / 3
+    pink = ((r + b) / 2 - g > 8) & (v > light)
+    for c, k in ((0, 1.0), (1, 0.99), (2, 0.97)):
+        arr[..., c] = np.where(pink, np.minimum(255, v * k + 6), arr[..., c])
+    Image.fromarray(arr.astype(np.uint8), "RGBA").save(path, "WEBP", lossless=True)
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     want = set(sys.argv[1:])
@@ -146,6 +157,10 @@ def main():
     grid("treats", 4, 3, [f"treat_{k}" for k, _ in TREATS], 160, want)
     grid("hats", 4, 4, [f"hat_{i}" for i in range(16)], 160, want)
     grid("tags", 4, 2, [f"tag_{k}" for k, _ in TAGS], 160, want)
+    grid("weather", 3, 2, [f"weather_{k}" for k, _ in WEATHER], 160, want)
+    if not want or "weather" in want:
+        despill(OUT / "weather_fog.webp")
+        despill(OUT / "weather_snow.webp", light=110)
     grid("wraps", 2, 1, ["wrap_0", "wrap_1"], 360, want)
     grid("decor", 4, 4, [f"decor_{i}" for i in range(16)], 240, want)
     grid("badges1", 4, 4, [f"badge_{i}" for i in range(16)], 160, want)

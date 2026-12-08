@@ -135,8 +135,8 @@ object Engine {
         // a letter from a good day, on a hard one
         val lettersBefore = w.letters.size
         if (hard(m)) w = letter(w, today)
-        // the companion's walk tonight: far on a day with a line
-        if (buddy != null) {
+        // the companion's walk tonight: far on a day with a line. Yesterday told this morning (#2) sends no walk.
+        if (buddy != null && m.day >= today) {
             val wk = w.walk
             if (wk == null || wk.day != m.day) {
                 if (wk != null) w = walkBack(w) // a postcard never read: its find is kept anyway
@@ -498,11 +498,23 @@ object Engine {
         Tag.UNWELL -> tr("Когда нездоровится", "When you feel unwell")
     }
 
+    private fun weatherPhrase(wt: Weather) = when (wt) {
+        Weather.SUN -> tr("В ясные дни", "On sunny days")
+        Weather.CLOUDS -> tr("В облачные дни", "On cloudy days")
+        Weather.RAIN -> tr("В дождливые дни", "On rainy days")
+        Weather.SNOW -> tr("В снежные дни", "On snowy days")
+        Weather.STORM -> tr("В грозу", "In a storm")
+        Weather.FOG -> tr("В туман", "In fog")
+    }
+
+    /** A good day: its marks are brighter than not on average (#3), not just its last one. */
+    fun goodDay(l: List<Mark>) = l.isNotEmpty() && l.map { it.mood.score }.average() > 0
+
     /** One gentle line from the last eight weeks: which part of the days goes with better moods. */
     fun insight(w: World, today: Long): String {
         val days = w.marks.filter { it.day > today - 56 }.groupBy { it.day }
         if (days.size < 10) return ""
-        fun good(l: List<Mark>) = l.count { it.mood.good } * 2 > l.size
+        fun good(l: List<Mark>) = goodDay(l)
         var best: Triple<Double, String, String>? = null
         for (t in Tag.entries) {
             val with = days.filter { (_, l) -> l.any { t in it.tags } }
@@ -517,6 +529,20 @@ object Engine {
             else tr("${phrase(t)}, хороших дней меньше: $a из ${with.size}. В остальные дни – $b из ${without.size}. Можно заранее себя поберечь.",
                 "${phrase(t)}, good days are fewer: $a of ${with.size}. On other days – $b of ${without.size}. You can be gentle with yourself ahead of time.")
             if (best == null || abs(d) > best.first) best = Triple(abs(d), text, t.name)
+        }
+        // the weather (#1): rainy or sunny days against the rest
+        for (wt in Weather.entries) {
+            val with = days.filter { (_, l) -> l.any { it.weather == wt } }
+            val without = days.filter { (_, l) -> l.any { it.weather != null } && l.none { it.weather == wt } }
+            if (with.size < 3 || without.size < 3) continue
+            val a = with.count { good(it.value) }; val b = without.count { good(it.value) }
+            val d = a.toDouble() / with.size - b.toDouble() / without.size
+            if (abs(d) < 0.2) continue
+            val text = if (d > 0) tr("${weatherPhrase(wt)} хороших дней больше: $a из ${with.size}. В другую погоду – $b из ${without.size}.",
+                "${weatherPhrase(wt)} good days come more often: $a of ${with.size}. In other weather – $b of ${without.size}.")
+            else tr("${weatherPhrase(wt)} хороших дней меньше: $a из ${with.size}. В другую погоду – $b из ${without.size}. В такие дни можно заранее себя поберечь.",
+                "${weatherPhrase(wt)} good days are fewer: $a of ${with.size}. In other weather – $b of ${without.size}. On such days you can be gentle with yourself ahead of time.")
+            if (best == null || abs(d) > best!!.first) best = Triple(abs(d), text, wt.name)
         }
         if (w.settings.cycle) cycleInsight(w, today)?.let { (d, text) -> if (best == null || d > best!!.first) best = Triple(d, text, "cycle") }
         if (best != null) return best!!.second
@@ -539,7 +565,7 @@ object Engine {
             val s = starts.lastOrNull { it <= d } ?: continue
             val k = (d - s).toInt()
             val p = when { k < 5 -> 0; k < 13 -> 1; k < 16 -> 2; else -> 3 }
-            phase.getOrPut(p) { mutableListOf() } += l.count { it.mood.good } * 2 > l.size
+            phase.getOrPut(p) { mutableListOf() } += goodDay(l)
         }
         val all = phase.values.flatten()
         if (all.size < 20) return null

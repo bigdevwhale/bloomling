@@ -23,7 +23,7 @@ object Chronicle {
     fun of(w: World, year: Int): Year {
         val ms = w.marks.filter { LocalDate.ofEpochDay(it.day).year == year }
         val byDay = ms.groupBy { it.day }
-        val dayFlowers = byDay.values.map { it.last() }
+        val dayFlowers = byDay.values.mapNotNull { dayMark(it) }   // the day's flower (#3)
         val moods = dayFlowers.groupingBy { it.mood }.eachCount()
         val flower = dayFlowers.groupingBy { it.mood to it.shade }.eachCount().maxByOrNull { it.value }?.key
         val months = dayFlowers.groupBy { LocalDate.ofEpochDay(it.day).monthValue }

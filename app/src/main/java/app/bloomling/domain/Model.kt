@@ -48,6 +48,18 @@ enum class Tag(val ru: String, val en: String, val pic: String, val sayRu: Strin
     val say get() = tr(sayRu, sayEn)
 }
 
+/** The weather of a day (#1): it sways the mood too. One a mark, or none. */
+enum class Weather(val ru: String, val en: String, val pic: String) {
+    SUN("ясно", "sunny", "weather_sun"),
+    CLOUDS("облачно", "cloudy", "weather_clouds"),
+    RAIN("дождь", "rain", "weather_rain"),
+    SNOW("снег", "snow", "weather_snow"),
+    STORM("гроза", "storm", "weather_storm"),
+    FOG("туман", "fog", "weather_fog");
+
+    val title get() = tr(ru, en)
+}
+
 /** A thing of the day the user named: a word and, if chosen, a picture (else it is drawn as a paper label). */
 @Serializable
 data class OwnTag(val name: String, val pic: String = "")
@@ -96,6 +108,8 @@ data class Mark(
     val by: String = "",
     /** The user's own things of the day, by name. */
     val own: List<String> = emptyList(),
+    /** The weather that day, if noted (#1). */
+    val weather: Weather? = null,
 )
 
 /** A resident of the valley. */
@@ -188,7 +202,25 @@ data class World(
     fun pet(id: Long) = pets.firstOrNull { it.id == id }
     val buddy: Pet? get() = pet(companion) ?: pets.firstOrNull()
     fun marksOn(day: Long) = marks.filter { it.day == day }
-    /** The day's flower: its last mark. */
-    fun flower(day: Long) = marks.lastOrNull { it.day == day }
+    /** The day's flower: the mood most of its marks had, not just the last one (#3). See [dayMark]. */
+    fun flower(day: Long) = dayMark(marksOn(day))
     fun count(key: String) = counters[key] ?: 0
+}
+
+/** How bright a mood is, to weigh a day of several marks: joy +2, calm +1, sadness and anxiety −1, anger −2. */
+val Mood.score get() = when (this) { Mood.JOY -> 2; Mood.CALM -> 1; Mood.SAD, Mood.ANXIOUS -> -1; Mood.ANGRY -> -2 }
+
+/**
+ * The mark that stands for a day of several (#3): the mood most of them had; between moods as frequent, the one nearest
+ * the day's average brightness, then the later one. Its own latest mark gives the flower (shade, photo, line).
+ */
+fun dayMark(ms: List<Mark>): Mark? {
+    if (ms.size <= 1) return ms.lastOrNull()
+    val avg = ms.map { it.mood.score }.average()
+    val counts = ms.groupingBy { it.mood }.eachCount()
+    val most = counts.values.max()
+    val tied = counts.filter { it.value == most }.keys
+    val near = tied.minOf { kotlin.math.abs(it.score - avg) }
+    val pick = tied.filter { kotlin.math.abs(it.score - avg) == near }.toSet()
+    return ms.sortedBy { it.at }.last { it.mood in pick }
 }

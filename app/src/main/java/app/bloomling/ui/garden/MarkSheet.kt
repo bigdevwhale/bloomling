@@ -48,6 +48,7 @@ import app.bloomling.domain.Mood
 import app.bloomling.domain.Pose
 import app.bloomling.domain.Shade
 import app.bloomling.domain.Tag
+import app.bloomling.domain.Weather
 import app.bloomling.domain.World
 import app.bloomling.domain.tr
 import app.bloomling.ui.Ui
@@ -94,6 +95,7 @@ fun BoxScope.MarkSheet(w: World, store: Store) {
     var note by remember(open, editing?.id) { mutableStateOf(editing?.note.orEmpty()) }
     var photo by remember(open, editing?.id) { mutableStateOf(editing?.photo.orEmpty()) }
     var period by remember(open, editing?.id) { mutableStateOf(editing?.period ?: false) }
+    var weather by remember(open, editing?.id) { mutableStateOf(editing?.weather) }
     val question = editing?.question?.ifEmpty { null } ?: Engine.question(w, today)
     val ctx = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -162,6 +164,10 @@ fun BoxScope.MarkSheet(w: World, store: Store) {
             for (t in Tag.entries) Chip(t.title, t in tags) { tags = if (t in tags) tags - t else tags + t }
             if (w.settings.cycle) Chip(tr("месячные", "period"), period, tint = C.rose) { period = !period }
         }
+        Section(tr("Погода", "Weather"))
+        Wrap(gap = 6.dp) {
+            for (wt in Weather.entries) Chip(wt.title, weather == wt) { weather = if (weather == wt) null else wt }
+        }
         Section(tr("Вопрос дня", "Question of the day"))
         Row(verticalAlignment = Alignment.CenterVertically) {
             w.buddy?.let { Critter(it.species, Pose.SIT, 44.dp, breathe = false) }
@@ -192,12 +198,12 @@ fun BoxScope.MarkSheet(w: World, store: Store) {
         Btn(if (editing != null) tr("Сохранить", "Save") else tr("Посадить цветок", "Plant the flower"), Modifier.fillMaxWidth(), enabled = mood != null && shade != null) {
             val m = mood ?: return@Btn; val s = shade ?: return@Btn
             if (editing != null) {
-                store.editMark(editing.copy(mood = m, shade = s, energy = energy, tags = tags.toList(), note = note.trim(), photo = photo, period = period,
+                store.editMark(editing.copy(mood = m, shade = s, energy = energy, tags = tags.toList(), note = note.trim(), photo = photo, period = period, weather = weather,
                     question = if (note.isNotBlank()) question else ""))
                 close()
             } else {
                 val r = store.mark(Mark(0, today, System.currentTimeMillis(), m, s, energy, tags.toList(), note.trim(),
-                    if (note.isNotBlank()) question else "", photo, period))
+                    if (note.isNotBlank()) question else "", photo, period, weather = weather))
                 close()
                 Ui.reaction = r
             }

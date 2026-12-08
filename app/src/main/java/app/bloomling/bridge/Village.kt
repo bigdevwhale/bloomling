@@ -159,7 +159,7 @@ class VillageProvider : ContentProvider() {
             val days = JSONArray()
             for ((d, ms) in w.marks.groupBy { it.day }.toSortedMap()) {
                 if (d <= today - 400) continue
-                val last = ms.last()
+                val last = app.bloomling.domain.dayMark(ms) ?: ms.last()   // the day's flower (#3)
                 days.put(JSONObject().put("d", d).put("n", ms.size).put("min", 0)
                     .put("mood", last.mood.name).put("shade", last.shade.name).put("energy", ms.map { it.energy }.average())
                     .put("good", last.mood.good).put("tags", JSONArray(ms.flatMap { it.tags }.distinct().map { it.name })))

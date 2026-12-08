@@ -8,6 +8,7 @@ import app.bloomling.domain.OwnTag
 import app.bloomling.domain.Shade
 import app.bloomling.domain.Tag
 import app.bloomling.domain.Treat
+import app.bloomling.domain.Weather
 import app.bloomling.domain.World
 import kotlin.random.Random
 
@@ -39,7 +40,16 @@ object Demo {
         for (d in start..today) {
             if (rnd.nextFloat() < 0.12f) { w = Engine.tick(w, d); continue }
             val wave = kotlin.math.sin((d - start) / 23.0)
-            val mood = when (val r = rnd.nextFloat() + wave.toFloat() * 0.18f) {
+            // the weather of the season (#1), and grey days a little heavier
+            val winter = java.time.LocalDate.ofEpochDay(d).monthValue in listOf(12, 1, 2)
+            val sky = when (rnd.nextFloat()) {
+                in 0f..0.3f -> Weather.SUN; in 0.3f..0.55f -> Weather.CLOUDS
+                in 0.55f..0.75f -> if (winter) Weather.SNOW else Weather.RAIN
+                in 0.75f..0.8f -> if (winter) Weather.FOG else Weather.STORM
+                in 0.8f..0.86f -> Weather.FOG; else -> null
+            }
+            val pull = when (sky) { Weather.SUN -> 0.12f; Weather.RAIN, Weather.FOG -> -0.14f; else -> 0f }
+            val mood = when (val r = rnd.nextFloat() + wave.toFloat() * 0.18f + pull) {
                 in Float.NEGATIVE_INFINITY..0.18f -> Mood.SAD
                 in 0.18f..0.30f -> Mood.ANXIOUS
                 in 0.30f..0.36f -> Mood.ANGRY
@@ -51,7 +61,7 @@ object Demo {
             val note = if (rnd.nextFloat() < 0.45f) notes[rnd.nextInt(notes.size)] else ""
             val q = if (note.isNotEmpty()) Engine.question(w, d) else ""
             val at = Engine.at(d, 19 * 60 + rnd.nextInt(180))
-            w = Engine.mark(w, Mark(0, d, at, mood, shade, (1..5).random(rnd), tags, note, q), d).first
+            w = Engine.mark(w, Mark(0, d, at, mood, shade, (1..5).random(rnd), tags, note, q, weather = sky), d).first
             if (rnd.nextFloat() < 0.15f) w = Engine.mark(w, Mark(0, d, Engine.at(d, 9 * 60), Mood.CALM, Shade.THOUGHTFUL, 3), d).first
             if (w.guest != null && w.guest!!.came == d && rnd.nextFloat() < 0.55f && w.pets.size < 30) w = Engine.invite(w, d)
             // treats now and then

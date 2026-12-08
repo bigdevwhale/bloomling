@@ -203,6 +203,16 @@ TAGS = [
     ("unwell", "a red hot-water bottle in a knitted cover"),
 ]
 
+# The weather of a day (#1): six little spot paintings, unlike the «outdoors» tag (a sun behind a cloud).
+WEATHER = [
+    ("sun", "a round warm butter-yellow sun with short soft rounded rays, nothing else"),
+    ("clouds", "two soft overlapping clouds, one white and one pale grey, nothing else"),
+    ("rain", "a soft grey rain cloud with slanted faded-blue raindrops falling below it"),
+    ("snow", "a pale lavender-grey cloud with a few white six-pointed snowflakes falling below it"),
+    ("storm", "a dark slate-blue cloud with one small ochre-yellow zigzag lightning bolt below it"),
+    ("fog", "three soft horizontal bands of pale grey mist drifting over the tops of three small distant sage-green fir trees"),
+]
+
 DECOR = [
     "a small stone birdbath", "a wooden garden bench", "a little lantern on a post", "a small wooden birdhouse on a pole",
     "a terracotta watering can", "a small wheelbarrow with a pumpkin", "a low stone wall with moss", "a wooden swing on a frame",
@@ -329,6 +339,7 @@ WRAPS = [
     "an empty bouquet wrapping of soft crumpled kraft paper with wavy folded edges, open at the top like a wide cone, tied around the middle with a dusty-rose satin ribbon bow, front view, nothing inside",
     "an empty bouquet wrapping of two layers: cream tissue paper inside and kraft paper outside, gently ruffled, open at the top, tied with a twine bow, front view, nothing inside",
 ]
+JOBS["weather"] = sheet("a sheet of six small weather pictures for a cosy garden mood diary.", [t for _, t in WEATHER], 3, 2)
 JOBS["wraps"] = sheet("a sheet of two empty bouquet wrappings for a cosy garden mood diary.", WRAPS, 2, 1)
 JOBS["decor"] = sheet("a sheet of sixteen small things for a cosy front garden.", DECOR, 4, 4)
 JOBS["badges1"] = sheet("a sheet of sixteen small round enamel pin badges with a thin gold rim, muted enamel colours.", BADGES, 4, 4)

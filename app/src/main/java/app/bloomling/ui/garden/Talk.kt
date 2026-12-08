@@ -61,6 +61,7 @@ import app.bloomling.domain.OwnTag
 import app.bloomling.domain.Pose
 import app.bloomling.domain.Shade
 import app.bloomling.domain.Tag
+import app.bloomling.domain.Weather
 import app.bloomling.domain.World
 import app.bloomling.domain.tr
 import app.bloomling.ui.Ui
@@ -140,10 +141,13 @@ fun BoxScope.TalkSheet(w: World, store: Store) {
     var period by remember(open) { mutableStateOf(false) }
     var note by remember(open) { mutableStateOf("") }
     var photo by remember(open) { mutableStateOf("") }
+    var weather by remember(open) { mutableStateOf<Weather?>(null) }
+    // the day told about: today, or yesterday if the evening slipped by (#2)
+    var day by remember(open) { mutableStateOf(today) }
     var said by remember(open) { mutableStateOf<String?>(null) }
     var allShades by remember(open) { mutableStateOf(false) }
     var adding by remember(open) { mutableStateOf(false) }
-    val question = Engine.question(w, today)
+    val question = Engine.question(w, day)
     val (shoot, pick) = rememberPhoto(store) { photo = it }
     fun close() { Ui.marking = false; Ui.preset = null }
 
@@ -151,9 +155,10 @@ fun BoxScope.TalkSheet(w: World, store: Store) {
         if (step == 0) Tip("talk", tr("Цветок растёт по настроению. Остальное – по желанию.", "The flower grows from the mood. The rest is up to you."))
         // the companion, talking from the top of the sheet
         val line = when (step) {
-            0 -> tr("Как ты сегодня?", "How are you today?")
+            0 -> if (day < today) tr("А как было вчера?", "And how was yesterday?") else tr("Как ты сегодня?", "How are you today?")
             1 -> tr("А какая она – ", "And what kind of ") + (mood?.title?.lowercase() ?: "") + tr("?", "?")
-            2 -> said ?: tr("Что было в дне? Можно ничего не выбирать.", "What did the day have? Picking nothing is fine.")
+            2 -> said ?: if (day < today) tr("Что было во вчерашнем дне? Можно ничего не выбирать.", "What did yesterday have? Picking nothing is fine.")
+                else tr("Что было в дне? Можно ничего не выбирать.", "What did the day have? Picking nothing is fine.")
             else -> question
         }
         Row(verticalAlignment = Alignment.Bottom) {
@@ -165,13 +170,21 @@ fun BoxScope.TalkSheet(w: World, store: Store) {
         AnimatedContent(step, transitionSpec = { fadeIn() togetherWith fadeOut() }, label = "step") { st ->
             Column {
                 when (st) {
-                    0 -> Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                        for (m in Mood.entries) Column(
-                            Modifier.weight(1f).clip(RoundedCornerShape(16.dp)).clickable { mood = m; shade = null; step = 1 }.padding(vertical = 6.dp),
-                            horizontalAlignment = Alignment.CenterHorizontally,
-                        ) {
-                            Pic(moodFlower(m), Modifier.size(60.dp))
-                            Text(m.title, style = T.tiny.copy(color = C.ink), textAlign = TextAlign.Center, maxLines = 1, overflow = TextOverflow.Visible)
+                    0 -> {
+                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                            for (m in Mood.entries) Column(
+                                Modifier.weight(1f).clip(RoundedCornerShape(16.dp)).clickable { mood = m; shade = null; step = 1 }.padding(vertical = 6.dp),
+                                horizontalAlignment = Alignment.CenterHorizontally,
+                            ) {
+                                Pic(moodFlower(m), Modifier.size(60.dp))
+                                Text(m.title, style = T.tiny.copy(color = C.ink), textAlign = TextAlign.Center, maxLines = 1, overflow = TextOverflow.Visible)
+                            }
+                        }
+                        // forgot last evening? the flower goes to yesterday's bed (#2)
+                        Spacer(Modifier.height(10.dp))
+                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally), verticalAlignment = Alignment.CenterVertically) {
+                            Chip(tr("Сегодня", "Today"), day == today) { day = today }
+                            Chip(tr("Вчера", "Yesterday") + if (w.marksOn(today - 1).isEmpty()) tr(" – не рассказано", " – not told") else "", day < today) { day = today - 1 }
                         }
                     }
                     1 -> {
@@ -214,6 +227,13 @@ fun BoxScope.TalkSheet(w: World, store: Store) {
                                 repeat(4 - row.size) { Spacer(Modifier.weight(1f)) }
                             }
                         }
+                        // the weather that day (#1): one, or none
+                        Section(tr("Погода", "Weather"))
+                        Row(Modifier.fillMaxWidth().padding(bottom = 4.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                            for (wt in Weather.entries) Token(wt.pic, wt.title, weather == wt, tint, Modifier.weight(1f), small = true) {
+                                weather = if (weather == wt) null else wt
+                            }
+                        }
                         if (adding) AddOwn { t -> store.addOwn(t); own = own + t.name; adding = false; said = tr("Новое! «${t.name}» – буду знать.", "New! «${t.name}» – noted.") }
                         Section(tr("Сил", "Energy"))
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -226,7 +246,7 @@ fun BoxScope.TalkSheet(w: World, store: Store) {
                         }
                         if (w.settings.cycle) { Spacer(Modifier.height(8.dp)); Chip(tr("месячные", "period"), period, tint = C.rose) { period = !period } }
                         Spacer(Modifier.height(14.dp))
-                        val n = tags.size + own.size
+                        val n = tags.size + own.size + (if (weather != null) 1 else 0)
                         Btn(if (n == 0) tr("Ничего особенного", "Nothing special") else tr("Дальше", "Next"), Modifier.fillMaxWidth()) { step = 3 }
                     }
                     else -> {
@@ -250,11 +270,15 @@ fun BoxScope.TalkSheet(w: World, store: Store) {
                         Spacer(Modifier.height(12.dp))
                         Btn(tr("Посадить цветок", "Plant the flower"), Modifier.fillMaxWidth()) {
                             val m = mood ?: return@Btn; val s = shade ?: return@Btn
-                            val r = store.mark(Mark(0, today, System.currentTimeMillis(), m, s, energy, tags.toList(), note.trim(),
-                                if (note.isNotBlank()) question else "", photo, period, own = own.toList()))
+                            // yesterday's mark is set in its evening, after any it already has
+                            val at = if (day == today) System.currentTimeMillis()
+                                else maxOf(Engine.at(day, 21 * 60), (w.marksOn(day).maxOfOrNull { it.at } ?: 0L) + 60_000L).coerceAtMost(Engine.at(day, 24 * 60) - 1)
+                            val r = store.mark(Mark(0, day, at, m, s, energy, tags.toList(), note.trim(),
+                                if (note.isNotBlank()) question else "", photo, period, own = own.toList(), weather = weather))
                             close()
                             Ui.staying = true
-                            Ui.planting = r.first
+                            Ui.planting = r.first && day == today
+                            if (day < today) Ui.toast = tr("Цветок посажен во вчерашний день", "The flower is planted in yesterday")
                             Ui.reaction = r
                         }
                     }
@@ -283,7 +307,7 @@ private fun ShadeCard(m: Mood, s: Shade, modifier: Modifier, onClick: () -> Unit
 /** One thing of the day: its picture (or a paper label) and its word; it bounces when picked. */
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-private fun Token(pic: String, label: String, on: Boolean, tint: Color, modifier: Modifier, plus: Boolean = false, onLong: (() -> Unit)? = null, onClick: () -> Unit) {
+private fun Token(pic: String, label: String, on: Boolean, tint: Color, modifier: Modifier, plus: Boolean = false, small: Boolean = false, onLong: (() -> Unit)? = null, onClick: () -> Unit) {
     val k by animateFloatAsState(if (on) 1.06f else 1f, spring(dampingRatio = 0.4f), label = "k")
     Column(
         modifier.graphicsLayer { scaleX = k; scaleY = k }.clip(RoundedCornerShape(16.dp))
@@ -292,16 +316,17 @@ private fun Token(pic: String, label: String, on: Boolean, tint: Color, modifier
             .combinedClickable(onLongClick = onLong, onClick = onClick).padding(vertical = 8.dp, horizontal = 2.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Box(Modifier.size(48.dp), contentAlignment = Alignment.Center) {
+        val side = if (small) 36.dp else 48.dp
+        Box(Modifier.size(side), contentAlignment = Alignment.Center) {
             when {
                 plus -> Text("+", style = T.title.copy(color = C.moss))
-                pic.isNotEmpty() -> Pic(pic, Modifier.size(48.dp))
+                pic.isNotEmpty() -> Pic(pic, Modifier.size(side))
                 else -> Text(label.take(9), style = T.tiny.copy(color = C.ink), maxLines = 1,
                     modifier = Modifier.graphicsLayer { rotationZ = -6f }.card(6.dp, C.white).padding(horizontal = 5.dp, vertical = 3.dp))
             }
         }
-        Text(label, style = T.tiny.copy(color = C.ink), textAlign = TextAlign.Center, maxLines = 2, overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.heightIn(min = 30.dp))
+        Text(label, style = T.tiny.copy(color = C.ink), textAlign = TextAlign.Center, maxLines = if (small) 1 else 2, overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.heightIn(min = if (small) 0.dp else 30.dp))
     }
 }
 
