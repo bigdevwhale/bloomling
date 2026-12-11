@@ -18,14 +18,14 @@ import app.bloomling.store
 import app.bloomling.ui.kit.Art
 import java.time.LocalDate
 
-/** The companion on the home screen and five flowers: a tap on one opens the mark with that mood. */
+/** The companion on the home screen and six flowers: a tap on one opens the mark with that mood. */
 class Widget : AppWidgetProvider() {
     override fun onUpdate(ctx: Context, mgr: AppWidgetManager, ids: IntArray) {
         for (id in ids) mgr.updateAppWidget(id, views(ctx))
     }
 
     companion object {
-        private val BUTTONS = listOf(R.id.w_joy to Mood.JOY, R.id.w_calm to Mood.CALM, R.id.w_sad to Mood.SAD, R.id.w_anxious to Mood.ANXIOUS, R.id.w_angry to Mood.ANGRY)
+        private val BUTTONS = listOf(R.id.w_joy to Mood.JOY, R.id.w_calm to Mood.CALM, R.id.w_sad to Mood.SAD, R.id.w_anxious to Mood.ANXIOUS, R.id.w_angry to Mood.ANGRY, R.id.w_apathy to Mood.APATHY)
 
         fun refresh(ctx: Context) {
             val mgr = AppWidgetManager.getInstance(ctx) ?: return

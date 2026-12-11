@@ -8,7 +8,9 @@ enum class Mood(val ru: String, val en: String, val color: Long, val good: Boole
     CALM("Спокойствие", "Calm", 0xFF7F9FC4, true),
     SAD("Грусть", "Sadness", 0xFF7FA38E, false),
     ANXIOUS("Тревога", "Anxiety", 0xFFA48CB8, false),
-    ANGRY("Злость", "Anger", 0xFFC0574A, false);
+    ANGRY("Злость", "Anger", 0xFFC0574A, false),
+    /** Nothing matters, no strength to care (#4): dried flowers, the colour gone out of them. */
+    APATHY("Апатия", "Apathy", 0xFFA59C88, false);
 
     val title get() = tr(ru, en)
     /** The flower sheet: flowers_joy … flowers_angry. */
@@ -207,8 +209,8 @@ data class World(
     fun count(key: String) = counters[key] ?: 0
 }
 
-/** How bright a mood is, to weigh a day of several marks: joy +2, calm +1, sadness and anxiety −1, anger −2. */
-val Mood.score get() = when (this) { Mood.JOY -> 2; Mood.CALM -> 1; Mood.SAD, Mood.ANXIOUS -> -1; Mood.ANGRY -> -2 }
+/** How bright a mood is, to weigh a day of several marks: joy +2, calm +1, sadness, anxiety and apathy −1, anger −2. */
+val Mood.score get() = when (this) { Mood.JOY -> 2; Mood.CALM -> 1; Mood.SAD, Mood.ANXIOUS, Mood.APATHY -> -1; Mood.ANGRY -> -2 }
 
 /**
  * The mark that stands for a day of several (#3): the mood most of them had; between moods as frequent, the one nearest

@@ -149,6 +149,21 @@ FLOWERS = {
         "a wild red rose stem with big thorns",
         "a dark red dahlia",
     ]),
+    # apathy (#4): the colour gone out of things – dried and faded plants, still standing
+    "apathy": ("faded dry beige, straw, ash grey and pale grey-green, the colour gone out of them like dried flowers, nothing bright", [
+        "a grey-green fern frond drooping lazily to one side",
+        "a pale dried hydrangea head in faded beige-pink",
+        "a soft dry pampas grass plume",
+        "a few fluffy pale bunny-tail grass tufts",
+        "a dried honesty stem with papery silver seed moons",
+        "a wilted beige tulip with its head bowed low",
+        "a single dry wheat ear on a thin stalk",
+        "a small bunch of dried straw everlasting flowers in faded cream",
+        "a tall dry mullein stalk standing straight",
+        "a loose round tangle of dry grey tumbleweed",
+        "a dried grey-blue sea holly head",
+        "a silver dusty miller plant with soft felted leaves",
+    ]),
 }
 
 
@@ -331,6 +346,7 @@ for s in species():
     JOBS["sp_" + s["key"]] = creature(s)
 for m in FLOWERS:
     JOBS["flowers_" + m] = flowers(m)
+JOBS["stage_apathy"] = sheet("one small growth stage of a garden plant for a cosy mood-diary app.", ["a closed flower bud on a green stem, faded pale grey-beige tip, from a small mound of soil"], 1, 1)
 JOBS["stages"] = sheet("a sheet of eight small growth stages of garden plants for a cosy mood-diary app.", STAGES, 4, 2)
 JOBS["treats"] = sheet("a sheet of twelve small treats for little garden folk.", [t for _, t in TREATS], 4, 3)
 JOBS["hats"] = sheet("a sheet of sixteen tiny hats and head decorations for little garden folk, each shown alone, front view.", HATS, 4, 4)

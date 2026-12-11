@@ -154,6 +154,7 @@ def main():
     for m in FLOWERS:
         grid(f"flowers_{m}", 4, 3, [f"flower_{m}_{i}" for i in range(12)], 220, want)
     grid("stages", 4, 2, [f"stage_{i}" for i in range(8)], 200, want)
+    grid("stage_apathy", 1, 1, ["stage_8"], 200, want)
     grid("treats", 4, 3, [f"treat_{k}" for k, _ in TREATS], 160, want)
     grid("hats", 4, 4, [f"hat_{i}" for i in range(16)], 160, want)
     grid("tags", 4, 2, [f"tag_{k}" for k, _ in TAGS], 160, want)

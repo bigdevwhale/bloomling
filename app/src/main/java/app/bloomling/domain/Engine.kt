@@ -66,6 +66,7 @@ object Engine {
         Mood.SAD to listOf(Gift.REST, Gift.KIND, Gift.MEMORY, Gift.QUIET),
         Mood.ANXIOUS to listOf(Gift.WORRY, Gift.QUIET, Gift.BODY, Gift.COURAGE),
         Mood.ANGRY to listOf(Gift.STEAM, Gift.BODY, Gift.COURAGE, Gift.PLAY),
+        Mood.APATHY to listOf(Gift.REST, Gift.KIND, Gift.BODY, Gift.WONDER),
     )
 
     fun hard(m: Mark) = !m.mood.good || m.energy <= 1
@@ -230,7 +231,7 @@ object Engine {
                     "mood" -> when (Mood.valueOf(c.key)) {
                         Mood.JOY -> tr("радостные дни", "joyful days"); Mood.CALM -> tr("спокойные дни", "calm days")
                         Mood.SAD -> tr("грустные дни", "sad days"); Mood.ANXIOUS -> tr("тревожные дни", "anxious days")
-                        Mood.ANGRY -> tr("злые дни", "angry days")
+                        Mood.ANGRY -> tr("злые дни", "angry days"); Mood.APATHY -> tr("дни апатии", "days of apathy")
                     }
                     "shade" -> tr("${Shade.valueOf(c.key).ru} настроение", "a ${Shade.valueOf(c.key).en} mood")
                     "tag" -> when (Tag.valueOf(c.key)) {

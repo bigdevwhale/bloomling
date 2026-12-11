@@ -177,7 +177,7 @@ fun BoxScope.TalkSheet(w: World, store: Store) {
                                 horizontalAlignment = Alignment.CenterHorizontally,
                             ) {
                                 Pic(moodFlower(m), Modifier.size(60.dp))
-                                Text(m.title, style = T.tiny.copy(color = C.ink), textAlign = TextAlign.Center, maxLines = 1, overflow = TextOverflow.Visible)
+                                Text(m.title, style = T.tiny.copy(color = C.ink, fontSize = T.tiny.fontSize * m.fit), textAlign = TextAlign.Center, maxLines = 1, softWrap = false, overflow = TextOverflow.Visible)
                             }
                         }
                         // forgot last evening? the flower goes to yesterday's bed (#2)

@@ -231,6 +231,20 @@
      "ru": "Что-то задело. Это важно знать.",
      "en": "Something stung. That's worth knowing."
     }
+   ],
+   "APATHY": [
+    {
+     "ru": "Ничего не хочется? Тогда и думать можно ни о чём.",
+     "en": "Nothing feels worth it? Then we can think about nothing."
+    },
+    {
+     "ru": "Пустая голова – тоже передышка.",
+     "en": "An empty head is a rest too."
+    },
+    {
+     "ru": "Не надо ничего решать. Просто посидим.",
+     "en": "No need to decide anything. Let's just sit."
+    }
    ]
   },
   "letter": [
@@ -479,6 +493,20 @@
     {
      "ru": "Сегодня не до спасибо. И это нормально.",
      "en": "Not a day for thank-yous. That's fine."
+    }
+   ],
+   "APATHY": [
+    {
+     "ru": "Сегодня можно ничего не замечать. Я замечу за тебя.",
+     "en": "Today you needn't notice a thing. I'll notice for you."
+    },
+    {
+     "ru": "Даже серый день что-то да принёс. Найдём потом.",
+     "en": "Even a grey day brought something. We'll find it later."
+    },
+    {
+     "ru": "Спасибо, что всё-таки рассказываешь.",
+     "en": "Thank you for telling me anyway."
     }
    ]
   },
@@ -729,6 +757,20 @@
      "ru": "Злиться можно и лёжа на диване. Так даже удобнее.",
      "en": "You can be angry lying on the sofa. It's comfier that way."
     }
+   ],
+   "APATHY": [
+    {
+     "ru": "Всё равно – часто значит, что сил меньше, чем кажется.",
+     "en": "Not caring often means less strength than it seems."
+    },
+    {
+     "ru": "Сегодня можно лежать. Это тоже дело.",
+     "en": "Lying down is allowed today. It counts."
+    },
+    {
+     "ru": "Укройся пледом. Силы вернутся сами.",
+     "en": "Get under a blanket. The strength comes back on its own."
+    }
    ]
   },
   "letter": [
@@ -977,6 +1019,20 @@
     {
      "ru": "Что-то перешло границу. Такое чувство понятно.",
      "en": "Something crossed a line. Of course you feel this way."
+    }
+   ],
+   "APATHY": [
+    {
+     "ru": "Тихо внутри? Пусть будет тихо, не трогай.",
+     "en": "Quiet inside? Let it be quiet, don't poke it."
+    },
+    {
+     "ru": "Апатия часто прячет усталость. Отдохнём.",
+     "en": "Apathy often hides tiredness. Let's rest."
+    },
+    {
+     "ru": "Ничего не надо исправлять сегодня.",
+     "en": "Nothing needs fixing today."
     }
    ]
   },
@@ -1227,6 +1283,20 @@
      "ru": "Можно злиться. Хорошие дни подождут тебя у меня.",
      "en": "It's okay to be angry. The good days will wait for you with me."
     }
+   ],
+   "APATHY": [
+    {
+     "ru": "Были и яркие дни. Они никуда не делись.",
+     "en": "There were bright days. They haven't gone anywhere."
+    },
+    {
+     "ru": "Цвет вернётся. Я помню, каким он был.",
+     "en": "The colour will come back. I remember what it was like."
+    },
+    {
+     "ru": "Сухоцветы тоже цветы. Они хранят лето.",
+     "en": "Dried flowers are still flowers. They keep the summer."
+    }
    ]
   },
   "letter": [
@@ -1475,6 +1545,20 @@
     {
      "ru": "Злиться можно. Только не забудь поесть.",
      "en": "It's okay to be angry. Just don't forget to eat."
+    }
+   ],
+   "APATHY": [
+    {
+     "ru": "Стакан воды и пять минут у окна?",
+     "en": "A glass of water and five minutes by the window?"
+    },
+    {
+     "ru": "Тело тоже устаёт. Покорми его чем-нибудь тёплым.",
+     "en": "Bodies get tired too. Feed yours something warm."
+    },
+    {
+     "ru": "Потянись разок – и хватит на сегодня.",
+     "en": "One stretch – and that's enough for today."
     }
    ]
   },
@@ -1725,6 +1809,20 @@
      "ru": "Можешь выговориться мне. Я никому не скажу.",
      "en": "You can let it all out to me. I won't tell a soul."
     }
+   ],
+   "APATHY": [
+    {
+     "ru": "Не хочется никого видеть? Я тихонько посижу рядом.",
+     "en": "Don't want to see anyone? I'll sit quietly nearby."
+    },
+    {
+     "ru": "Можно никому не отвечать. Мир подождёт.",
+     "en": "You needn't answer anyone. The world can wait."
+    },
+    {
+     "ru": "Если захочешь – напиши кому-нибудь одно слово.",
+     "en": "If you like, send someone a single word."
+    }
    ]
   },
   "letter": [
@@ -1973,6 +2071,20 @@
     {
      "ru": "Злиться можно. А потом решим, что сказать.",
      "en": "It's okay to be angry. Then we'll work out what to say."
+    }
+   ],
+   "APATHY": [
+    {
+     "ru": "Встать сегодня – уже немало.",
+     "en": "Getting up today is already something."
+    },
+    {
+     "ru": "Маленький шаг считается. Даже совсем маленький.",
+     "en": "A small step counts. Even a tiny one."
+    },
+    {
+     "ru": "Не надо геройствовать. Просто будь.",
+     "en": "No heroics needed. Just be."
     }
    ]
   },
@@ -2223,6 +2335,20 @@
      "ru": "Понимаю. Иногда мир мешает мечтать.",
      "en": "I get it. Sometimes the world gets in the way of dreaming."
     }
+   ],
+   "APATHY": [
+    {
+     "ru": "Мечты подождут. Им не к спеху.",
+     "en": "Dreams can wait. They're in no hurry."
+    },
+    {
+     "ru": "Когда ничего не хочется, желания просто отдыхают.",
+     "en": "When nothing appeals, the wanting is just resting."
+    },
+    {
+     "ru": "Посмотрим на облака? Без всякой цели.",
+     "en": "Shall we watch the clouds? For no reason at all."
+    }
    ]
   },
   "letter": [
@@ -2471,6 +2597,20 @@
     {
      "ru": "Злость имеет право быть. Порвём бумажку?",
      "en": "Your anger has every right to be here. Shall we rip some paper?"
+    }
+   ],
+   "APATHY": [
+    {
+     "ru": "Ни злости, ни радости – только тишина. Так бывает.",
+     "en": "No anger, no joy, just quiet. That happens."
+    },
+    {
+     "ru": "Огонь притих. Не раздувай его силой.",
+     "en": "The fire has gone low. Don't force it."
+    },
+    {
+     "ru": "Иногда пусто, потому что всё выгорело. Отдохни.",
+     "en": "Sometimes it's empty because it all burned out. Rest."
     }
    ]
   },
@@ -2721,6 +2861,20 @@
      "ru": "Злиться можно. Я подожду в тишине.",
      "en": "It's okay to be angry. I'll wait in the quiet."
     }
+   ],
+   "APATHY": [
+    {
+     "ru": "Тишина – не пустота. Посидим в ней.",
+     "en": "Quiet isn't emptiness. Let's sit in it."
+    },
+    {
+     "ru": "Можно просто смотреть в окно.",
+     "en": "You can just look out of the window."
+    },
+    {
+     "ru": "Ничего не делать – тоже можно.",
+     "en": "Doing nothing is allowed too."
+    }
    ]
   },
   "letter": [
@@ -2969,6 +3123,20 @@
     {
      "ru": "Злиться можно. Поиграем потом, когда отпустит.",
      "en": "It's okay to be angry. We'll play later when it eases."
+    }
+   ],
+   "APATHY": [
+    {
+     "ru": "Не до игр? Ладно, я поиграю за двоих.",
+     "en": "Not up for games? Fine, I'll play for both of us."
+    },
+    {
+     "ru": "Может, одна глупая песенка? Или нет – тоже хорошо.",
+     "en": "Maybe one silly song? Or not – that's fine too."
+    },
+    {
+     "ru": "Скука проходит. Я подожду.",
+     "en": "Boredom passes. I'll wait."
     }
    ]
   },
@@ -3219,6 +3387,20 @@
      "ru": "Злиться можно. Я подожду с карандашами.",
      "en": "It's okay to be angry. I'll wait with the pencils."
     }
+   ],
+   "APATHY": [
+    {
+     "ru": "Руки ничего не хотят? Пусть отдохнут.",
+     "en": "Hands don't want to make anything? Let them rest."
+    },
+    {
+     "ru": "Одно маленькое дело – и хватит.",
+     "en": "One small thing – and that's enough."
+    },
+    {
+     "ru": "Даже заправленная кровать – уже что-то.",
+     "en": "Even a made bed is something."
+    }
    ]
   },
   "letter": [
@@ -3468,6 +3650,20 @@
      "ru": "Злиться можно. Ветер тоже иногда злится.",
      "en": "It's okay to be angry. The wind gets angry sometimes too."
     }
+   ],
+   "APATHY": [
+    {
+     "ru": "Мир сегодня серый? Он ещё раскрасится.",
+     "en": "Is the world grey today? It'll colour in again."
+    },
+    {
+     "ru": "Даже в тумане что-то видно. Поищем завтра.",
+     "en": "Even in fog you can see a bit. We'll look tomorrow."
+    },
+    {
+     "ru": "Не интересно – не беда. Любопытство просто спит.",
+     "en": "Not interested – no matter. Curiosity is just asleep."
+    }
    ]
   },
   "letter": [
@@ -3716,6 +3912,20 @@
     {
      "ru": "Кипит. Не ругай себя за это.",
      "en": "Boiling. Don't scold yourself for it."
+    }
+   ],
+   "APATHY": [
+    {
+     "ru": "Будь сегодня к себе помягче.",
+     "en": "Go easy on yourself today."
+    },
+    {
+     "ru": "С тобой всё в порядке. Просто такой день.",
+     "en": "You're all right. It's just that kind of day."
+    },
+    {
+     "ru": "Я рядом, даже если тебе сейчас всё равно.",
+     "en": "I'm here, even if you don't care right now."
     }
    ]
   },

@@ -69,8 +69,11 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
 
+/** Six moods share a row: a long name («Спокойствие») gets a slightly smaller type so it is not cut. */
+internal val Mood.fit: Float get() = if (title.length > 9) 0.8f else 1f
+
 /** The flower that stands for a mood in the picker: its first, most typical one. */
-private fun moodPic(m: Mood) = Flowers.pic(m, when (m) { Mood.JOY -> Shade.INSPIRED; Mood.CALM -> Shade.TENDER; Mood.SAD -> Shade.LAZY; Mood.ANXIOUS -> Shade.DREAMY; Mood.ANGRY -> Shade.TENDER })
+private fun moodPic(m: Mood) = Flowers.pic(m, when (m) { Mood.JOY -> Shade.INSPIRED; Mood.CALM -> Shade.TENDER; Mood.SAD -> Shade.LAZY; Mood.ANXIOUS -> Shade.DREAMY; Mood.ANGRY -> Shade.TENDER; Mood.APATHY -> Shade.LAZY })
 
 /** Saves a photo into filesDir/photos, at most 1600 px on the long side. */
 internal fun keepPhoto(store: Store, src: () -> java.io.InputStream?, name: String): String? = runCatching {
@@ -131,7 +134,7 @@ fun BoxScope.MarkSheet(w: World, store: Store) {
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
                     Pic(moodPic(m), Modifier.size(52.dp))
-                    Text(m.title, style = T.tiny.copy(color = C.ink), textAlign = TextAlign.Center, maxLines = 1)
+                    Text(m.title, style = T.tiny.copy(color = C.ink, fontSize = T.tiny.fontSize * m.fit), textAlign = TextAlign.Center, maxLines = 1, softWrap = false)
                 }
             }
         }

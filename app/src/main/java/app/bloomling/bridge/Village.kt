@@ -31,7 +31,7 @@ import java.time.ZoneId
  * Protocol v2, the same in every -ling app, plus the garden's own day fields:
  *  - "hello"    → {v}
  *  - "snapshot" → {json}: the residents, the species, the days and the last week's marks; each day also carries
- *    "mood" (JOY CALM SAD ANXIOUS ANGRY), "shade", "energy" (1..5), "tags" and "good" (true for joy and calm) – the mood
+ *    "mood" (JOY CALM SAD ANXIOUS ANGRY APATHY), "shade", "energy" (1..5), "tags" and "good" (true for joy and calm) – the mood
  *    that Lingvale lays next to the other houses' days
  *  - "art"      → {bytes}: pet_<species>_<frame> (the resident's sheet), house_*, flower_*, area_*, garden_*
  *  - "backup"   (extras {fd}) → {ok, name}; "restore" (extras {fd}) → {ok, error}

@@ -35,13 +35,19 @@ object Flowers {
             "Красный клевер" to "Red clover", "Гладиолус" to "Gladiolus", "Амарант" to "Amaranth",
             "Шиповник" to "Wild rose", "Георгин" to "Dahlia",
         ),
+        Mood.APATHY to listOf(
+            "Поникший папоротник" to "Drooping fern", "Сухая гортензия" to "Dried hydrangea", "Пампасная трава" to "Pampas grass",
+            "Зайцехвост" to "Bunny tails", "Лунник" to "Honesty", "Увядший тюльпан" to "Wilted tulip", "Колосок" to "Wheat ear",
+            "Бессмертник" to "Everlasting", "Коровяк" to "Mullein", "Перекати-поле" to "Tumbleweed",
+            "Синеголовник" to "Sea holly", "Цинерария" to "Dusty miller",
+        ),
     )
 
     fun name(m: Mood, s: Shade): String = NAMES.getValue(m)[s.ordinal].let { tr(it.first, it.second) }
     /** Both names, Russian and English. */
     fun names(m: Mood, s: Shade): Pair<String, String> = NAMES.getValue(m)[s.ordinal]
     fun pic(m: Mood, s: Shade) = "flower_${m.sheet}_${s.ordinal}"
-    fun bud(m: Mood) = "stage_${2 + m.ordinal}"
+    fun bud(m: Mood) = if (m == Mood.APATHY) "stage_8" else "stage_${2 + m.ordinal}"
     const val SPROUT = "stage_0"
     const val SEEDLING = "stage_1"
     const val SOIL = "stage_7"
@@ -57,6 +63,7 @@ object Flowers {
         Mood.SAD to listOf(Shade.TIRED, Shade.LONELY, Shade.TENDER, Shade.LOST),
         Mood.ANXIOUS to listOf(Shade.LOST, Shade.PRICKLY, Shade.TIRED, Shade.THOUGHTFUL),
         Mood.ANGRY to listOf(Shade.PRICKLY, Shade.TIRED, Shade.PROUD, Shade.LONELY),
+        Mood.APATHY to listOf(Shade.LAZY, Shade.TIRED, Shade.LONELY, Shade.LOST),
     )
 
     val ALL: List<Pair<Mood, Shade>> = Mood.entries.flatMap { m -> Shade.entries.map { m to it } }

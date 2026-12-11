@@ -52,7 +52,8 @@ object Demo {
             val mood = when (val r = rnd.nextFloat() + wave.toFloat() * 0.18f + pull) {
                 in Float.NEGATIVE_INFINITY..0.18f -> Mood.SAD
                 in 0.18f..0.30f -> Mood.ANXIOUS
-                in 0.30f..0.36f -> Mood.ANGRY
+                in 0.30f..0.34f -> Mood.ANGRY
+                in 0.34f..0.39f -> Mood.APATHY
                 in 0.36f..0.66f -> Mood.CALM
                 else -> Mood.JOY
             }

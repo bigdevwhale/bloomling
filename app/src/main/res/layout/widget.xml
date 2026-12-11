@@ -43,6 +43,7 @@
             <ImageView android:id="@+id/w_sad" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:scaleType="fitCenter" android:src="@drawable/flower_sad_0" android:contentDescription="@null" />
             <ImageView android:id="@+id/w_anxious" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:scaleType="fitCenter" android:src="@drawable/flower_anxious_2" android:contentDescription="@null" />
             <ImageView android:id="@+id/w_angry" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:scaleType="fitCenter" android:src="@drawable/flower_angry_1" android:contentDescription="@null" />
+            <ImageView android:id="@+id/w_apathy" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:scaleType="fitCenter" android:src="@drawable/flower_apathy_0" android:contentDescription="@null" />
         </LinearLayout>
     </LinearLayout>
 </LinearLayout>

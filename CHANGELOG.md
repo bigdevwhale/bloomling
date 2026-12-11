@@ -6,6 +6,20 @@ line "<!-- tg", then 2-4 short lines in Russian for users (what is new, what is 
 then close it like any HTML comment. The release notes carry it, and the chat bot posts those lines.
 -->
 
+## [1.2.0] - 2026-12-11
+
+### Added
+- **Apathy, the sixth mood (#4).** Twelve dried and faded flowers of its own (drooping fern, dried hydrangea, wilted tulip, wheat ear, tumbleweed…) and a grey-beige bud. The companion has three gentle lines for it in every gift. An apathetic day counts as a hard one, like sadness and anxiety, and calls guests who bring rest and kindness. Apathy is also on the home-screen widget, in the book and on the year strip.
+
+### Changed
+- Six moods share the row now: the long «Спокойствие» is set a little smaller so it is not cut.
+
+<!-- tg
+В «Палисаднике» появилось шестое настроение – апатия.
+У неё свои цветы: сухоцветы, поникший папоротник, увядший тюльпан, перекати-поле.
+Питомец отвечает на апатию мягко: «С тобой всё в порядке. Просто такой день.»
+-->
+
 ## [1.1.0] - 2026-12-08
 
 ### Added
