@@ -10,6 +10,7 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -96,7 +97,7 @@ fun Btn(text: String, modifier: Modifier = Modifier, enabled: Boolean = true, co
             .clickable(enabled = enabled, onClick = onClick)
             .padding(horizontal = 22.dp, vertical = 12.dp),
         contentAlignment = Alignment.Center,
-    ) { Text(text, style = T.btn.copy(color = C.white), textAlign = TextAlign.Center) }
+    ) { Text(text, style = T.btn.copy(color = C.onAccent), textAlign = TextAlign.Center) }
 }
 
 @Composable
@@ -143,7 +144,7 @@ fun Tool(ic: Ic, text: String, modifier: Modifier = Modifier, badge: Boolean = f
         }
         Spacer(Modifier.height(3.dp))
         Text(text, style = T.tiny.copy(color = C.ink), textAlign = TextAlign.Center, maxLines = 1,
-            modifier = Modifier.clip(RoundedCornerShape(6.dp)).background(Color(0xCCF7F1E3)).padding(horizontal = 5.dp, vertical = 1.dp))
+            modifier = Modifier.clip(RoundedCornerShape(6.dp)).background(C.paper.copy(alpha = 0.8f)).padding(horizontal = 5.dp, vertical = 1.dp))
     }
 }
 
@@ -154,11 +155,12 @@ fun Link(text: String, modifier: Modifier = Modifier, color: Color = C.moss, onC
 
 /** A word to pick, lit when chosen. */
 @Composable
-fun Chip(text: String, on: Boolean, modifier: Modifier = Modifier, tint: Color = C.moss, onClick: () -> Unit) {
+@OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
+fun Chip(text: String, on: Boolean, modifier: Modifier = Modifier, tint: Color = C.moss, onLong: (() -> Unit)? = null, onClick: () -> Unit) {
     Box(
         modifier.heightIn(min = 36.dp).clip(RoundedCornerShape(18.dp)).background(if (on) tint.copy(alpha = 0.22f) else C.paper2)
             .border(if (on) 1.5.dp else 1.dp, if (on) tint else C.edge, RoundedCornerShape(18.dp))
-            .clickable(onClick = onClick).padding(horizontal = 13.dp, vertical = 7.dp),
+            .combinedClickable(onLongClick = onLong, onClick = onClick).padding(horizontal = 13.dp, vertical = 7.dp),
         contentAlignment = Alignment.Center,
     ) { Text(text, style = T.small.copy(color = C.ink), maxLines = 1) }
 }
@@ -327,7 +329,7 @@ fun Tip(key: String, text: String, modifier: Modifier = Modifier, pic: String? =
     var open by remember(key) { mutableStateOf(key !in Tips.seen(ctx)) }
     if (!open) return
     Row(
-        modifier.fillMaxWidth().padding(vertical = 4.dp).card(12.dp, Color(0xF2FFFCF4))
+        modifier.fillMaxWidth().padding(vertical = 4.dp).card(12.dp, C.bubble)
             .padding(start = 12.dp, top = 7.dp, bottom = 7.dp, end = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {

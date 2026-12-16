@@ -110,9 +110,16 @@ data class Mark(
     val by: String = "",
     /** The user's own things of the day, by name. */
     val own: List<String> = emptyList(),
-    /** The weather that day, if noted (#1). */
+    /** The weather that day, if noted (#1). Kept as the first of [weathers] for older copies. */
     val weather: Weather? = null,
-)
+    /** All the weathers of the day: sun in the morning, rain by evening (#5). */
+    val weathers: List<Weather> = emptyList(),
+    /** Finer feelings, from any mood (#6): keys of [Feelings]. */
+    val feels: List<String> = emptyList(),
+) {
+    /** The day's weathers, old single ones included. */
+    val sky: List<Weather> get() = weathers.ifEmpty { listOfNotNull(weather) }
+}
 
 /** A resident of the valley. */
 @Serializable
@@ -163,7 +170,21 @@ data class Settings(
     val cycleLen: Int = 28,
     /** The user's own things of the day, offered next to the built-in ones. */
     val own: List<OwnTag> = emptyList(),
+    /** The user's own feelings and states, each under a mood (#5). */
+    val feels: List<OwnFeel> = emptyList(),
+    /** Built-in things renamed or repainted (#5): Tag name → its new word and picture. */
+    val tagEdits: Map<String, OwnTag> = emptyMap(),
+    /** Built-in things put away (#5). */
+    val hidden: List<String> = emptyList(),
+    /** 0 – as the phone, 1 – light, 2 – dark (#5). */
+    val theme: Int = 0,
+    /** The day a rest began (#5): no reminders, the guest waits, and the empty days are days off. 0 – none. */
+    val restFrom: Long = 0,
 )
+
+/** A built-in thing as the user sees it: maybe renamed or repainted (#5). */
+fun Tag.label(s: Settings) = s.tagEdits[name]?.name?.takeIf { it.isNotBlank() } ?: title
+fun Tag.icon(s: Settings) = s.tagEdits[name]?.pic?.takeIf { it.isNotBlank() } ?: pic
 
 @Serializable
 data class World(
@@ -197,6 +218,8 @@ data class World(
     val settings: Settings = Settings(),
     /** The companion's walk, from the evening it left until its postcard is read. */
     val walk: Walk? = null,
+    /** Days off, taken with a rest (#5): the calendar shows them as rest, not as gaps. */
+    val rest: List<Long> = emptyList(),
     /** Days a week of evenings gathered into a bouquet. */
     val bouquets: List<Long> = emptyList(),
     val nextId: Long = 1,

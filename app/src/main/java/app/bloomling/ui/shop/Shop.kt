@@ -48,6 +48,7 @@ import app.bloomling.domain.Treat
 import app.bloomling.domain.World
 import app.bloomling.domain.tr
 import app.bloomling.ui.Ui
+import app.bloomling.ui.kit.Backdrop
 import app.bloomling.ui.kit.C
 import app.bloomling.ui.kit.Chip
 import app.bloomling.ui.kit.DewCount
@@ -66,7 +67,7 @@ fun ShopScreen(store: Store, w: World) {
     LaunchedEffect(pager.currentPage) { Ui.shopTab = pager.currentPage }
     LaunchedEffect(Ui.shopTab) { if (Ui.shopTab != pager.currentPage) pager.animateScrollToPage(Ui.shopTab) }
     Box(Modifier.fillMaxSize()) {
-        Pic("bg_book", Modifier.fillMaxSize(), scale = ContentScale.Crop)
+        Backdrop("bg_book")
         Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding()) {
             Box(Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
                 TopBar(tr("Лавка", "The shop"), tr("роса – за вечера, строки и поручения", "dew comes from evenings, lines and errands"), right = { DewCount(w.dew) }) { Ui.back() }

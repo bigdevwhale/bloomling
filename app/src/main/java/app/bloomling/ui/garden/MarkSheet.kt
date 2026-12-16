@@ -49,6 +49,7 @@ import app.bloomling.domain.Pose
 import app.bloomling.domain.Shade
 import app.bloomling.domain.Tag
 import app.bloomling.domain.Weather
+import app.bloomling.domain.label
 import app.bloomling.domain.World
 import app.bloomling.domain.tr
 import app.bloomling.ui.Ui
@@ -98,7 +99,9 @@ fun BoxScope.MarkSheet(w: World, store: Store) {
     var note by remember(open, editing?.id) { mutableStateOf(editing?.note.orEmpty()) }
     var photo by remember(open, editing?.id) { mutableStateOf(editing?.photo.orEmpty()) }
     var period by remember(open, editing?.id) { mutableStateOf(editing?.period ?: false) }
-    var weather by remember(open, editing?.id) { mutableStateOf(editing?.weather) }
+    var weathers by remember(open, editing?.id) { mutableStateOf(editing?.sky.orEmpty()) }
+    var feels by remember(open, editing?.id) { mutableStateOf(editing?.feels.orEmpty().toSet()) }
+    var own by remember(open, editing?.id) { mutableStateOf(editing?.own.orEmpty().toSet()) }
     val question = editing?.question?.ifEmpty { null } ?: Engine.question(w, today)
     val ctx = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -150,11 +153,15 @@ fun BoxScope.MarkSheet(w: World, store: Store) {
                 Text(tr("Прорастёт: ", "Will sprout: ") + Flowers.name(mood!!, shade!!), style = T.small)
             }
         }
+        mood?.let { m ->
+            Section(tr("Чувства – можно несколько", "Feelings – several are fine"))
+            FeelPicker(w, store, m, feels) { feels = it }
+        }
         Section(tr("Сил", "Energy"))
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
             for (i in 1..5) {
                 Text(
-                    "$i", style = T.uiM.copy(color = if (i <= energy) C.white else C.ink2), textAlign = TextAlign.Center,
+                    "$i", style = T.uiM.copy(color = if (i <= energy) C.onAccent else C.ink2), textAlign = TextAlign.Center,
                     modifier = Modifier.size(40.dp).clip(CircleShape).background(if (i <= energy) C.dew else C.paper2)
                         .border(1.dp, C.edge, CircleShape).clickable { energy = i }.padding(top = 9.dp),
                 )
@@ -164,12 +171,14 @@ fun BoxScope.MarkSheet(w: World, store: Store) {
         }
         Section(tr("Что было в дне", "What the day had"))
         Wrap(gap = 6.dp) {
-            for (t in Tag.entries) Chip(t.title, t in tags) { tags = if (t in tags) tags - t else tags + t }
+            val st = w.settings
+            for (t in Tag.entries) if (t.name !in st.hidden || t in tags) Chip(t.label(st), t in tags) { tags = if (t in tags) tags - t else tags + t }
+            for (o in (st.own.map { it.name } + own).distinct()) Chip(o, o in own) { own = if (o in own) own - o else own + o }
             if (w.settings.cycle) Chip(tr("месячные", "period"), period, tint = C.rose) { period = !period }
         }
-        Section(tr("Погода", "Weather"))
+        Section(tr("Погода – можно несколько", "Weather – several if it changed"))
         Wrap(gap = 6.dp) {
-            for (wt in Weather.entries) Chip(wt.title, weather == wt) { weather = if (weather == wt) null else wt }
+            for (wt in Weather.entries) Chip(wt.title, wt in weathers) { weathers = if (wt in weathers) weathers - wt else weathers + wt }
         }
         Section(tr("Вопрос дня", "Question of the day"))
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -201,12 +210,13 @@ fun BoxScope.MarkSheet(w: World, store: Store) {
         Btn(if (editing != null) tr("Сохранить", "Save") else tr("Посадить цветок", "Plant the flower"), Modifier.fillMaxWidth(), enabled = mood != null && shade != null) {
             val m = mood ?: return@Btn; val s = shade ?: return@Btn
             if (editing != null) {
-                store.editMark(editing.copy(mood = m, shade = s, energy = energy, tags = tags.toList(), note = note.trim(), photo = photo, period = period, weather = weather,
+                store.editMark(editing.copy(mood = m, shade = s, energy = energy, tags = tags.toList(), note = note.trim(), photo = photo, period = period,
+                    weather = weathers.firstOrNull(), weathers = weathers, feels = feels.toList(), own = own.toList(),
                     question = if (note.isNotBlank()) question else ""))
                 close()
             } else {
                 val r = store.mark(Mark(0, today, System.currentTimeMillis(), m, s, energy, tags.toList(), note.trim(),
-                    if (note.isNotBlank()) question else "", photo, period, weather = weather))
+                    if (note.isNotBlank()) question else "", photo, period, own = own.toList(), weather = weathers.firstOrNull(), weathers = weathers, feels = feels.toList()))
                 close()
                 Ui.reaction = r
             }

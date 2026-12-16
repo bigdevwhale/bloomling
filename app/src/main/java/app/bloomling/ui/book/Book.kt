@@ -77,10 +77,13 @@ import app.bloomling.domain.Lang
 import app.bloomling.domain.monthName
 import app.bloomling.domain.text
 import app.bloomling.domain.tr
+import app.bloomling.domain.icon
+import app.bloomling.domain.label
 import app.bloomling.domain.weekday
 import app.bloomling.share.Post
 import app.bloomling.ui.Ui
 import app.bloomling.ui.garden.rarity
+import app.bloomling.ui.kit.Backdrop
 import app.bloomling.ui.kit.C
 import app.bloomling.ui.kit.Chip
 import app.bloomling.ui.kit.Critter
@@ -122,7 +125,7 @@ fun BookScreen(store: Store, w: World) {
         else -> tr("твои годы в цветах", "your years in flowers")
     }
     Box(Modifier.fillMaxSize()) {
-        Pic("bg_book", Modifier.fillMaxSize(), scale = ContentScale.Crop)
+        Backdrop("bg_book")
         Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding()) {
             Box(Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) { TopBar(PAGES[pager.currentPage].title, sub) { Ui.back() } }
             HorizontalPager(pager, Modifier.weight(1f).fillMaxWidth(), beyondViewportPageCount = 1) { i ->
@@ -195,18 +198,24 @@ private fun Calendar(w: World, today: Long) {
                     if (i in 0 until ym.lengthOfMonth()) {
                         val day = first.plusDays(i.toLong()).toEpochDay()
                         val m = w.flower(day)
+                        // a day off, taken with a rest (#5): not a gap
+                        val rested = m == null && (day in w.rest || (w.settings.restFrom in 1..day && day <= today))
                         Column(Modifier.fillMaxSize().clip(RoundedCornerShape(8.dp))
                             .then(if (day == today) Modifier.border(1.5.dp, C.moss, RoundedCornerShape(8.dp)) else Modifier)
                             .clickable(enabled = day <= today) {
                                 when {
                                     m != null -> Ui.day = day
                                     day == today -> { Ui.home(); Ui.marking = true }
+                                    rested -> Ui.toast = tr("День отдыха – сад просто ждал.", "A day off – the garden simply waited.")
                                     else -> Ui.toast = tr("В этот день цветок не вырос.", "No flower grew that day.")
                                 }
                             },
                             horizontalAlignment = Alignment.CenterHorizontally) {
                             Text("${i + 1}", style = T.tiny.copy(color = if (day == today) C.moss else if (day > today) C.faint else C.ink2))
                             if (m != null) Pic(Flowers.pic(m.mood, m.shade), Modifier.weight(1f).fillMaxWidth())
+                            else if (rested) Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
+                                Text(tr("отдых", "off"), style = T.tiny.copy(color = C.faint, fontSize = T.tiny.fontSize * 0.85f), maxLines = 1)
+                            }
                         }
                     }
                 }
@@ -366,19 +375,21 @@ fun BoxScope.DaySheet(w: World, store: Store) {
             Pic(Flowers.pic(main.mood, main.shade), Modifier.size(170.dp), align = Alignment.BottomCenter)
         }
         Text(Flowers.name(main.mood, main.shade), style = T.title, modifier = Modifier.align(Alignment.CenterHorizontally))
-        Text(main.mood.title + " · " + main.shade.title, style = T.small.copy(color = tint), modifier = Modifier.align(Alignment.CenterHorizontally))
-        val sky = w.marksOn(day).lastOrNull { it.weather != null }?.weather
-        Row(Modifier.align(Alignment.CenterHorizontally), verticalAlignment = Alignment.CenterVertically) {
-            Text(weekday(day) + ", " + date(day) + " · " + timeOf(main.at), style = T.tiny)
-            // the weather of the day (#1)
-            if (sky != null) { Spacer(Modifier.width(6.dp)); Pic(sky.pic, Modifier.size(20.dp)); Spacer(Modifier.width(2.dp)); Text(sky.title, style = T.tiny) }
+        // the mood in plain ink with its colour as a dot: a pale yellow word was hard to read
+        Row(Modifier.align(Alignment.CenterHorizontally).padding(top = 2.dp), verticalAlignment = Alignment.CenterVertically) {
+            Box(Modifier.size(10.dp).clip(androidx.compose.foundation.shape.CircleShape).background(tint))
+            Spacer(Modifier.width(6.dp))
+            Text(main.mood.title + ", " + main.shade.title + tr(" настроение", " mood"), style = T.uiM)
         }
+        Text(weekday(day) + ", " + date(day) + " · " + timeOf(main.at), style = T.small, modifier = Modifier.align(Alignment.CenterHorizontally).padding(top = 2.dp))
+        // the weathers of the day (#1, several since #5), from all its marks
+        val sky = w.marksOn(day).flatMap { it.sky }.distinct()
         // a day of several marks: its flower is the mood most of them had (#3)
         val n = w.marksOn(day).size
         if (n > 1) Text(tr("Цветок дня – общее настроение $n ${app.bloomling.domain.plural(n.toLong(), "отметки", "отметок", "отметок")}", "The day's flower sums up its $n marks"), style = T.tiny.copy(color = C.ink2),
             modifier = Modifier.align(Alignment.CenterHorizontally).padding(top = 2.dp))
         Spacer(Modifier.height(12.dp))
-        DayDetails(w, store, main)
+        DayDetails(w, store, main, sky)
         // more marks of the same day, smaller
         val more = w.marksOn(day).filter { it.id != main.id }.reversed()
         if (more.isNotEmpty()) {
@@ -420,25 +431,52 @@ fun BoxScope.DaySheet(w: World, store: Store) {
 
 private fun timeOf(at: Long) = hm(java.time.Instant.ofEpochMilli(at).atZone(java.time.ZoneId.systemDefault()).toLocalTime().let { it.hour * 60 + it.minute })
 
+/** One fact of the day: a quiet label on the left, the thing itself on the right. */
+@Composable
+private fun Fact(label: String, content: @Composable () -> Unit) {
+    Row(Modifier.fillMaxWidth().padding(vertical = 5.dp), verticalAlignment = Alignment.CenterVertically) {
+        Text(label, style = T.small, modifier = Modifier.width(76.dp))
+        Box(Modifier.weight(1f)) { content() }
+    }
+}
+
 /** What the day had: its things as pictures, the strength, the line from the diary and the photo. */
 @Composable
-private fun androidx.compose.foundation.layout.ColumnScope.DayDetails(w: World, store: Store, m: app.bloomling.domain.Mark) {
-    val things = m.tags.map { it.pic to it.title } + m.own.map { o -> (w.settings.own.firstOrNull { it.name == o }?.pic.orEmpty()) to o }
-    if (things.isNotEmpty()) {
-        Wrap(Modifier.align(Alignment.CenterHorizontally), gap = 10.dp) {
-            for ((pic, title) in things) Column(Modifier.width(64.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                Box(Modifier.size(44.dp), contentAlignment = Alignment.Center) {
-                    if (pic.isNotEmpty()) Pic(pic, Modifier.size(44.dp))
-                    else Text(title.take(8), style = T.tiny.copy(color = C.ink), maxLines = 1, modifier = Modifier.graphicsLayer { rotationZ = -6f }.card(6.dp, C.white).padding(horizontal = 4.dp, vertical = 2.dp))
-                }
-                Text(title, style = T.tiny.copy(color = C.ink), textAlign = TextAlign.Center, maxLines = 2)
+private fun androidx.compose.foundation.layout.ColumnScope.DayDetails(w: World, store: Store, m: app.bloomling.domain.Mark, sky: List<app.bloomling.domain.Weather> = m.sky) {
+    // the facts of the day, one labelled line each, so they read at a glance
+    val st = w.settings
+    val feels = m.feels.mapNotNull { app.bloomling.domain.Feelings.find(it, st.feels) }
+    val things = m.tags.map { it.icon(st) to it.label(st) } + m.own.map { o -> (st.own.firstOrNull { it.name == o }?.pic.orEmpty()) to o }
+    Column(Modifier.fillMaxWidth().paper(16.dp).padding(horizontal = 14.dp, vertical = 10.dp)) {
+        if (sky.isNotEmpty()) Fact(tr("Погода", "Weather")) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                for (wt in sky) { Pic(wt.pic, Modifier.size(28.dp)); Spacer(Modifier.width(4.dp)) }
+                Spacer(Modifier.width(4.dp))
+                Text(sky.joinToString(", ") { it.title }, style = T.ui)
             }
         }
-        Spacer(Modifier.height(8.dp))
-    }
-    Row(Modifier.align(Alignment.CenterHorizontally), verticalAlignment = Alignment.CenterVertically) {
-        Text(tr("Сил: ", "Energy: "), style = T.tiny)
-        for (i in 1..5) Pic("ic_dew", Modifier.size(18.dp), alpha = if (i <= m.energy) 1f else 0.2f)
+        // the finer feelings (#6), each on its mood's colour
+        if (feels.isNotEmpty()) Fact(tr("Чувства", "Feelings")) {
+            Wrap(gap = 6.dp) {
+                for (f in feels) Text(f.title, style = T.ui, modifier = Modifier.clip(RoundedCornerShape(14.dp))
+                    .background(C.mood(f.mood).copy(alpha = 0.3f)).padding(horizontal = 10.dp, vertical = 3.dp))
+            }
+        }
+        if (things.isNotEmpty()) Fact(tr("В дне", "The day had")) {
+            Wrap(gap = 8.dp) {
+                for ((pic, title) in things) Row(verticalAlignment = Alignment.CenterVertically) {
+                    if (pic.isNotEmpty()) { Pic(pic, Modifier.size(34.dp)); Spacer(Modifier.width(4.dp)) }
+                    Text(title, style = T.ui, maxLines = 1)
+                }
+            }
+        }
+        Fact(tr("Силы", "Energy")) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                for (i in 1..5) Pic("ic_dew", Modifier.size(22.dp), alpha = if (i <= m.energy) 1f else 0.2f)
+                Spacer(Modifier.width(8.dp))
+                Text(when (m.energy) { 1 -> tr("совсем мало", "very little"); 2 -> tr("маловато", "low"); 3 -> tr("как обычно", "as usual"); 4 -> tr("бодро", "lively"); else -> tr("через край", "brimming") }, style = T.ui)
+            }
+        }
     }
     val by = Catalog.sp(m.by)
     if (m.note.isNotBlank()) {

@@ -6,6 +6,26 @@ line "<!-- tg", then 2-4 short lines in Russian for users (what is new, what is 
 then close it like any HTML comment. The release notes carry it, and the chat bot posts those lines.
 -->
 
+## [1.3.0] - 2026-12-16
+
+### Added
+- **Feelings, after Plutchik's wheel (#6).** The step after the mood now has two parts: «Which flower grows» (the shade) and «What else was inside» – the finer feelings of the mood (joy opens into delight, hope, relief, anticipation…; sadness into longing, hurt, nostalgia…). Several can be picked, from other moods too, so joy with a pinch of nervousness is told as it was. The day's page shows them in their moods' colours.
+- **Feelings and states of your own (#5):** «+ a feeling of my own», filed under the mood it is closest to; long-press removes it.
+- **Several weathers a day (#5):** sun in the morning and snow by evening.
+- **Sixteen new painted things (#5):** cleaning, laundry, self-care, a bath, medicine, sport, food, study, a pet, music, shopping, coffee, the garden, a trip, games, love – for your own things and for the built-in ones.
+- **Built-in things can be renamed, repainted or put away (#5):** long-press any thing of the day. The settings bring back what was put away or renamed.
+- **Dark theme (#5):** as the phone, light or dark, in the settings.
+- **A day off (#5):** a pause for as long as you like. No reminders, the guest waits at the gate, and the missed days are marked as rest in the calendar, not as gaps. Telling a day, the plate in the garden or the settings end it.
+
+### Changed
+- The day's page is easier to read: the mood in plain ink with a coloured dot, and the weather, feelings, things and energy each on a labelled line.
+
+<!-- tg
+В «Палисаднике» появилось колесо чувств: к настроению можно добавить оттенки – надежду, тоску, волнение – и даже из разных настроений сразу.
+Можно добавлять свои чувства, отмечать несколько погод за день и переименовывать дела. Появилось 16 новых картинок для дел.
+Ещё есть тёмная тема и «Выходной» – пауза без напоминаний, при этом ничего не теряется.
+-->
+
 ## [1.2.0] - 2026-12-11
 
 ### Added

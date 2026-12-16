@@ -12,6 +12,8 @@ import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
@@ -90,6 +92,13 @@ fun Pic(name: String, modifier: Modifier = Modifier, scale: ContentScale = Conte
     val ctx = LocalContext.current
     val img = remember(name) { Art.get(ctx, name) } ?: return
     Image(img, null, modifier, contentScale = scale, alpha = alpha, colorFilter = filter, alignment = align)
+}
+
+/** A painted page behind a screen; at night (#5) it is dimmed under the dark paper so the pale ink reads. */
+@Composable
+fun Backdrop(name: String) {
+    Pic(name, Modifier.fillMaxSize(), scale = ContentScale.Crop)
+    if (C.dark) Box(Modifier.fillMaxSize().background(C.paper.copy(alpha = 0.9f)))
 }
 
 val Shadow = ColorFilter.tint(Color(0xFF5B5243), BlendMode.SrcIn)

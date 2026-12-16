@@ -165,6 +165,14 @@ fun GardenScreen(store: Store, w: World) {
                         Text(date(today, today), style = T.tiny)
                     }
                     if (buddy != null) Trust(w, Modifier.padding(top = 6.dp))
+                    // a day off (#5): the garden waits; a tap brings everything back
+                    if (w.settings.restFrom > 0) Column(Modifier.padding(top = 6.dp).card(14.dp).clickable {
+                        store.rest(false)
+                        Ui.toast = tr("С возвращением! Всё на месте.", "Welcome back! Everything's in its place.")
+                    }.padding(horizontal = 12.dp, vertical = 6.dp)) {
+                        Text(tr("Выходной", "Day off"), style = T.name)
+                        Text(tr("нажми, чтобы вернуться", "tap to come back"), style = T.tiny)
+                    }
                 }
                 Spacer(Modifier.weight(1f))
                 DewCount(w.dew, Modifier.clickable { Ui.go(Screen.Shop) })

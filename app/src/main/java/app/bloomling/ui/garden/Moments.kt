@@ -197,7 +197,7 @@ private fun Postcard(w: World, wk: Walk, today: Long, store: Store) {
             Column(Modifier.weight(1f)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(item?.title ?: treat?.title.orEmpty(), style = T.name)
-                    if (item != null) Text(tr("редкое", "rare"), style = T.tiny.copy(color = C.white),
+                    if (item != null) Text(tr("редкое", "rare"), style = T.tiny.copy(color = C.onAccent),
                         modifier = Modifier.padding(start = 6.dp).clip(RoundedCornerShape(8.dp)).background(C.rose).padding(horizontal = 6.dp, vertical = 1.dp))
                 }
                 Text(when {

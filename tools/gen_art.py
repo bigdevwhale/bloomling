@@ -218,6 +218,26 @@ TAGS = [
     ("unwell", "a red hot-water bottle in a knitted cover"),
 ]
 
+# More things of a day (#5): for one's own things and to repaint the built-in ones. No animals, no faces.
+TAGS2 = [
+    ("broom", "a small straw broom leaning on a little dustpan"),
+    ("laundry", "a small wicker laundry basket with folded towels"),
+    ("care", "a small round jar of face cream with a wooden comb beside it"),
+    ("bath", "a small white clawfoot bathtub full of soap bubbles"),
+    ("pills", "a small white pill bottle with two round pills beside it"),
+    ("sport", "a small iron dumbbell"),
+    ("food", "a bowl of hot soup with a wooden spoon, a little steam"),
+    ("study", "a short stack of notebooks with a yellow pencil on top"),
+    ("pet", "a pet food bowl with a few biscuits and a small red ball beside it"),
+    ("music", "a pair of small headphones"),
+    ("shop", "a small paper shopping bag with a baguette and greens sticking out"),
+    ("coffee", "a cup of coffee on a saucer, a little steam"),
+    ("garden", "a small tin watering can"),
+    ("trip", "a small old brown suitcase with a strap"),
+    ("games", "two dice and a few board-game pieces"),
+    ("love", "two red cherries on one joined stem"),
+]
+
 # The weather of a day (#1): six little spot paintings, unlike the «outdoors» tag (a sun behind a cloud).
 WEATHER = [
     ("sun", "a round warm butter-yellow sun with short soft rounded rays, nothing else"),
@@ -355,6 +375,7 @@ WRAPS = [
     "an empty bouquet wrapping of soft crumpled kraft paper with wavy folded edges, open at the top like a wide cone, tied around the middle with a dusty-rose satin ribbon bow, front view, nothing inside",
     "an empty bouquet wrapping of two layers: cream tissue paper inside and kraft paper outside, gently ruffled, open at the top, tied with a twine bow, front view, nothing inside",
 ]
+JOBS["tags2"] = sheet("a sheet of sixteen small everyday things that stand for what a day had, for a cosy garden mood diary. These are objects: no faces, no eyes, no animals.", [t for _, t in TAGS2], 4, 4)
 JOBS["weather"] = sheet("a sheet of six small weather pictures for a cosy garden mood diary.", [t for _, t in WEATHER], 3, 2)
 JOBS["wraps"] = sheet("a sheet of two empty bouquet wrappings for a cosy garden mood diary.", WRAPS, 2, 1)
 JOBS["decor"] = sheet("a sheet of sixteen small things for a cosy front garden.", DECOR, 4, 4)

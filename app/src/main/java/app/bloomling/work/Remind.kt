@@ -26,7 +26,7 @@ class Remind : BroadcastReceiver() {
     override fun onReceive(ctx: Context, intent: Intent) {
         val w = ctx.store.now()
         val today = LocalDate.now().toEpochDay()
-        if (w.settings.remind && w.settings.onboarded && w.marksOn(today).isEmpty()) post(ctx, w)
+        if (w.settings.remind && w.settings.onboarded && w.settings.restFrom == 0L && w.marksOn(today).isEmpty()) post(ctx, w)
         schedule(ctx, w)
     }
 

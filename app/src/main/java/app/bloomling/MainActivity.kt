@@ -22,7 +22,11 @@ import app.bloomling.ui.Root
 import app.bloomling.ui.Screen
 import app.bloomling.ui.Ui
 import app.bloomling.ui.garden.WalkCard
+import app.bloomling.ui.kit.C
 import app.bloomling.ui.kit.GardenTheme
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import app.bloomling.ui.kit.Help
 import app.bloomling.ui.kit.Still
 import kotlinx.coroutines.Dispatchers
@@ -43,7 +47,18 @@ class MainActivity : AppCompatActivity() {
         }
         val t = android.graphics.Color.TRANSPARENT
         enableEdgeToEdge(statusBarStyle = SystemBarStyle.light(t, t), navigationBarStyle = SystemBarStyle.light(t, t))
-        setContent { GardenTheme { Root(store) } }
+        setContent {
+            // the theme (#5): as the phone, or chosen in the settings
+            val theme = store.world.collectAsState().value.settings.theme
+            val sys = isSystemInDarkTheme()
+            val dark = when (theme) { 1 -> false; 2 -> true; else -> sys }
+            if (C.dark != dark) C.dark = dark
+            LaunchedEffect(dark) {
+                val bar = if (dark) SystemBarStyle.dark(t) else SystemBarStyle.light(t, t)
+                enableEdgeToEdge(statusBarStyle = bar, navigationBarStyle = bar)
+            }
+            GardenTheme { Root(store) }
+        }
         handle(intent)
     }
 

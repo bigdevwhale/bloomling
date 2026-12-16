@@ -18,7 +18,7 @@ from scipy import ndimage
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
-from gen_art import ICONS, TREATS, FLOWERS, TAGS, WEATHER  # noqa: E402
+from gen_art import ICONS, TREATS, FLOWERS, TAGS, TAGS2, WEATHER  # noqa: E402
 
 SHEETS = ROOT / "art" / "sheets"
 OUT = ROOT / "app" / "src" / "main" / "res" / "drawable-nodpi"
@@ -158,6 +158,7 @@ def main():
     grid("treats", 4, 3, [f"treat_{k}" for k, _ in TREATS], 160, want)
     grid("hats", 4, 4, [f"hat_{i}" for i in range(16)], 160, want)
     grid("tags", 4, 2, [f"tag_{k}" for k, _ in TAGS], 160, want)
+    grid("tags2", 4, 4, [f"tag_{k}" for k, _ in TAGS2], 160, want)
     grid("weather", 3, 2, [f"weather_{k}" for k, _ in WEATHER], 160, want)
     if not want or "weather" in want:
         despill(OUT / "weather_fog.webp")

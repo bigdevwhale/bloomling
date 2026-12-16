@@ -62,6 +62,8 @@ import app.bloomling.domain.Pose
 import app.bloomling.domain.Shade
 import app.bloomling.domain.Tag
 import app.bloomling.domain.Weather
+import app.bloomling.domain.icon
+import app.bloomling.domain.label
 import app.bloomling.domain.World
 import app.bloomling.domain.tr
 import app.bloomling.ui.Ui
@@ -85,7 +87,6 @@ import kotlinx.coroutines.withContext
 import java.io.File
 
 /** Pictures an own thing of the day can wear; without one it is a paper label. */
-private val OWN_PICS = listOf("ic_book", "treat_honey", "treat_cookie", "treat_mint", "treat_apple", "ic_letter", "ic_camera", "ic_heart", "decor_4", "decor_1", "hat_2", "ic_calendar")
 
 /** The flower that stands for a mood in the picker. */
 private fun moodFlower(m: Mood) = Flowers.pic(m, Flowers.FIT.getValue(m).first())
@@ -141,7 +142,10 @@ fun BoxScope.TalkSheet(w: World, store: Store) {
     var period by remember(open) { mutableStateOf(false) }
     var note by remember(open) { mutableStateOf("") }
     var photo by remember(open) { mutableStateOf("") }
-    var weather by remember(open) { mutableStateOf<Weather?>(null) }
+    var weathers by remember(open) { mutableStateOf(listOf<Weather>()) }
+    var feels by remember(open) { mutableStateOf(setOf<String>()) }
+    // a thing of the day being renamed or repainted (#5)
+    var editing by remember(open) { mutableStateOf<Any?>(null) }
     // the day told about: today, or yesterday if the evening slipped by (#2)
     var day by remember(open) { mutableStateOf(today) }
     var said by remember(open) { mutableStateOf<String?>(null) }
@@ -188,21 +192,29 @@ fun BoxScope.TalkSheet(w: World, store: Store) {
                         }
                     }
                     1 -> {
+                        // one screen, two clear parts: the shade picks the flower; the feelings are whatever else was mixed in (#6)
                         val m = mood ?: Mood.CALM
                         val fit = Flowers.FIT.getValue(m)
+                        Section(tr("Какой цветок вырастет", "Which flower grows"), Modifier.padding(bottom = 6.dp))
                         for (row in fit.chunked(2)) {
                             Row(Modifier.fillMaxWidth().padding(bottom = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                for (s in row) ShadeCard(m, s, Modifier.weight(1f)) { shade = s; step = 2 }
+                                for (s in row) ShadeCard(m, s, shade == s, Modifier.weight(1f)) { shade = s }
                             }
                         }
-                        if (allShades) Wrap(gap = 6.dp) {
-                            for (s in Shade.entries - fit.toSet()) Chip(s.title, false, tint = C.mood(m)) { shade = s; step = 2 }
+                        if (allShades || (shade != null && shade !in fit)) Wrap(gap = 6.dp) {
+                            for (s in Shade.entries - fit.toSet()) Chip(s.title, shade == s, tint = C.mood(m)) { shade = s }
                         } else Link(tr("Другой оттенок", "Another shade")) { allShades = true }
+                        Section(tr("Что ещё было внутри – по желанию", "What else was inside – if you like"), Modifier.padding(top = 10.dp, bottom = 6.dp))
+                        Text(tr("Можно несколько чувств, и из других настроений тоже.", "Several feelings are fine, from other moods too."), style = T.tiny, modifier = Modifier.padding(bottom = 6.dp))
+                        FeelPicker(w, store, m, feels) { feels = it }
+                        Spacer(Modifier.height(14.dp))
+                        Btn(if (shade == null) tr("Выбери цветок", "Pick a flower") else tr("Дальше", "Next"), Modifier.fillMaxWidth(), enabled = shade != null) { step = 2 }
                     }
                     2 -> {
+                        val st = w.settings
                         val items = buildList {
-                            for (t in Tag.entries) add(Triple(t.pic, t.title, t as Any))
-                            for (o in w.settings.own) add(Triple(o.pic, o.name, o as Any))
+                            for (t in Tag.entries) if (t.name !in st.hidden) add(Triple(t.icon(st), t.label(st), t as Any))
+                            for (o in st.own) add(Triple(o.pic, o.name, o as Any))
                         }
                         val tint = mood?.let { C.mood(it) } ?: C.moss
                         for (row in (items + null).chunked(4)) {
@@ -210,28 +222,30 @@ fun BoxScope.TalkSheet(w: World, store: Store) {
                                 for (it in row) {
                                     val mod = Modifier.weight(1f)
                                     when (val k = it?.third) {
-                                        is Tag -> Token(k.pic, k.title, k in tags, tint, mod) {
+                                        is Tag -> Token(k.icon(st), k.label(st), k in tags, tint, mod, onLong = { editing = k; adding = false }) {
                                             tags = if (k in tags) tags - k else tags + k
                                             said = if (k in tags) k.say else null
                                         }
-                                        is OwnTag -> Token(k.pic, k.name, k.name in own, tint, mod, onLong = {
-                                            store.dropOwn(k.name); own = own - k.name
-                                            Ui.toast = tr("«${k.name}» убрано", "«${k.name}» removed")
-                                        }) {
+                                        is OwnTag -> Token(k.pic, k.name, k.name in own, tint, mod, onLong = { editing = k; adding = false }) {
                                             own = if (k.name in own) own - k.name else own + k.name
                                             said = if (k.name in own) tr("«${k.name}» – запомню.", "«${k.name}» – I'll remember.") else null
                                         }
-                                        else -> Token("", "+ " + tr("своё", "own"), adding, C.moss, mod, plus = true) { adding = !adding }
+                                        else -> Token("", "+ " + tr("своё", "own"), adding, C.moss, mod, plus = true) { adding = !adding; editing = null }
                                     }
                                 }
                                 repeat(4 - row.size) { Spacer(Modifier.weight(1f)) }
                             }
                         }
-                        // the weather that day (#1): one, or none
-                        Section(tr("Погода", "Weather"))
+                        when (val e = editing) {
+                            is Tag -> EditThing(w, store, e, null) { editing = null }
+                            is OwnTag -> EditThing(w, store, null, e) { editing = null; own = own.filter { n -> st.own.any { it.name == n } }.toSet() }
+                        }
+                        Text(tr("Долгое нажатие – переименовать, сменить картинку или спрятать.", "Long-press to rename, repaint or put away."), style = T.tiny, modifier = Modifier.padding(bottom = 4.dp))
+                        // the weather that day (#1); several if it changed (#5)
+                        Section(tr("Погода – можно несколько", "Weather – several if it changed"))
                         Row(Modifier.fillMaxWidth().padding(bottom = 4.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                            for (wt in Weather.entries) Token(wt.pic, wt.title, weather == wt, tint, Modifier.weight(1f), small = true) {
-                                weather = if (weather == wt) null else wt
+                            for (wt in Weather.entries) Token(wt.pic, wt.title, wt in weathers, tint, Modifier.weight(1f), small = true) {
+                                weathers = if (wt in weathers) weathers - wt else weathers + wt
                             }
                         }
                         if (adding) AddOwn { t -> store.addOwn(t); own = own + t.name; adding = false; said = tr("Новое! «${t.name}» – буду знать.", "New! «${t.name}» – noted.") }
@@ -240,13 +254,13 @@ fun BoxScope.TalkSheet(w: World, store: Store) {
                             for (i in 1..5) Box(
                                 Modifier.size(34.dp).clip(CircleShape).background(if (i <= energy) C.dew else C.paper2).border(1.dp, C.edge, CircleShape).clickable { energy = i },
                                 contentAlignment = Alignment.Center,
-                            ) { Text("$i", style = T.small.copy(color = if (i <= energy) C.white else C.ink2)) }
+                            ) { Text("$i", style = T.small.copy(color = if (i <= energy) C.onAccent else C.ink2)) }
                             Spacer(Modifier.width(2.dp))
                             Text(when (energy) { 1 -> tr("совсем мало", "very little"); 2 -> tr("маловато", "low"); 3 -> tr("как обычно", "as usual"); 4 -> tr("бодро", "lively"); else -> tr("через край", "brimming") }, style = T.small)
                         }
                         if (w.settings.cycle) { Spacer(Modifier.height(8.dp)); Chip(tr("месячные", "period"), period, tint = C.rose) { period = !period } }
                         Spacer(Modifier.height(14.dp))
-                        val n = tags.size + own.size + (if (weather != null) 1 else 0)
+                        val n = tags.size + own.size + weathers.size
                         Btn(if (n == 0) tr("Ничего особенного", "Nothing special") else tr("Дальше", "Next"), Modifier.fillMaxWidth()) { step = 3 }
                     }
                     else -> {
@@ -274,7 +288,8 @@ fun BoxScope.TalkSheet(w: World, store: Store) {
                             val at = if (day == today) System.currentTimeMillis()
                                 else maxOf(Engine.at(day, 21 * 60), (w.marksOn(day).maxOfOrNull { it.at } ?: 0L) + 60_000L).coerceAtMost(Engine.at(day, 24 * 60) - 1)
                             val r = store.mark(Mark(0, day, at, m, s, energy, tags.toList(), note.trim(),
-                                if (note.isNotBlank()) question else "", photo, period, own = own.toList(), weather = weather))
+                                if (note.isNotBlank()) question else "", photo, period, own = own.toList(), weather = weathers.firstOrNull(), weathers = weathers,
+                                feels = feels.toList()))
                             close()
                             Ui.staying = true
                             Ui.planting = r.first && day == today
@@ -290,9 +305,10 @@ fun BoxScope.TalkSheet(w: World, store: Store) {
 }
 
 @Composable
-private fun ShadeCard(m: Mood, s: Shade, modifier: Modifier, onClick: () -> Unit) {
+private fun ShadeCard(m: Mood, s: Shade, on: Boolean, modifier: Modifier, onClick: () -> Unit) {
     Row(
-        modifier.clip(RoundedCornerShape(16.dp)).background(C.paper2).border(1.dp, C.edge, RoundedCornerShape(16.dp)).clickable(onClick = onClick).padding(8.dp),
+        modifier.clip(RoundedCornerShape(16.dp)).background(if (on) C.mood(m).copy(alpha = 0.22f) else C.paper2)
+            .border(if (on) 1.5.dp else 1.dp, if (on) C.mood(m) else C.edge, RoundedCornerShape(16.dp)).clickable(onClick = onClick).padding(8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Pic(Flowers.pic(m, s), Modifier.size(52.dp))
@@ -344,7 +360,7 @@ private fun AddOwn(onAdd: (OwnTag) -> Unit) {
                     .border(1.dp, if (pic.isEmpty()) C.moss else C.edge, RoundedCornerShape(12.dp)).clickable { pic = "" },
                 contentAlignment = Alignment.Center,
             ) { Text(tr("бирка", "label"), style = T.tiny.copy(color = C.ink)) }
-            for (p in OWN_PICS) Box(
+            for (p in THING_PICS) Box(
                 Modifier.size(44.dp).clip(RoundedCornerShape(12.dp)).background(if (pic == p) C.moss.copy(alpha = 0.2f) else C.white)
                     .border(1.dp, if (pic == p) C.moss else C.edge, RoundedCornerShape(12.dp)).clickable { pic = p },
                 contentAlignment = Alignment.Center,
@@ -352,6 +368,6 @@ private fun AddOwn(onAdd: (OwnTag) -> Unit) {
         }
         Spacer(Modifier.height(10.dp))
         Btn(tr("Добавить", "Add"), Modifier.fillMaxWidth(), enabled = name.isNotBlank()) { onAdd(OwnTag(name.trim(), pic)) }
-        Text(tr("Своё можно убрать долгим нажатием.", "Long-press your own thing to remove it."), style = T.tiny, modifier = Modifier.padding(top = 6.dp))
+        Text(tr("Своё можно переименовать или убрать долгим нажатием.", "Long-press your own thing to rename or remove it."), style = T.tiny, modifier = Modifier.padding(top = 6.dp))
     }
 }

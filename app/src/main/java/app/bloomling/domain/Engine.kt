@@ -206,6 +206,49 @@ object Engine {
         else w.copy(settings = w.settings.copy(own = w.settings.own + t))
     fun dropOwn(w: World, name: String) = w.copy(settings = w.settings.copy(own = w.settings.own.filter { it.name != name }))
 
+    /** Renames or repaints one's own thing; its old marks follow the new name (#5). */
+    fun editOwn(w: World, old: String, t: OwnTag): World {
+        val name = t.name.trim()
+        if (name.isEmpty() || (name != old && w.settings.own.any { it.name.equals(name, true) })) return w
+        return w.copy(
+            settings = w.settings.copy(own = w.settings.own.map { if (it.name == old) OwnTag(name, t.pic) else it }),
+            marks = if (name == old) w.marks else w.marks.map { m -> if (old in m.own) m.copy(own = m.own.map { if (it == old) name else it }) else m },
+        )
+    }
+
+    /** A built-in thing renamed, repainted or put back as it was (#5). */
+    fun editTag(w: World, t: Tag, edit: OwnTag?): World {
+        val e = edit?.takeIf { (it.name.isNotBlank() && it.name.trim() != t.title) || (it.pic.isNotBlank() && it.pic != t.pic) }
+            ?.let { OwnTag(it.name.trim().takeIf { n -> n != t.title }.orEmpty(), it.pic.takeIf { p -> p != t.pic }.orEmpty()) }
+        return w.copy(settings = w.settings.copy(tagEdits = if (e == null) w.settings.tagEdits - t.name else w.settings.tagEdits + (t.name to e)))
+    }
+
+    fun hideTag(w: World, t: Tag, hide: Boolean) = w.copy(settings = w.settings.copy(
+        hidden = if (hide) (w.settings.hidden + t.name).distinct() else w.settings.hidden - t.name))
+
+    /** One's own feeling or state, filed under a mood (#5). */
+    fun addFeel(w: World, f: OwnFeel): World {
+        val name = f.name.trim()
+        if (name.isEmpty() || w.settings.feels.any { it.name.equals(name, true) } || Feelings.all.any { it.title.equals(name, true) }) return w
+        return w.copy(settings = w.settings.copy(feels = w.settings.feels + OwnFeel(name, f.mood)))
+    }
+    fun dropFeel(w: World, name: String) = w.copy(settings = w.settings.copy(feels = w.settings.feels.filter { it.name != name }))
+
+    /**
+     * A rest (#5): from [today] the garden waits – no reminders, the guest at the gate stays, the days off are kept
+     * as rest in the calendar. Ending it brings everything back as it was left.
+     */
+    fun rest(w: World, on: Boolean, today: Long): World {
+        val s = w.settings
+        if (on) return if (s.restFrom > 0) w else w.copy(settings = s.copy(restFrom = today))
+        if (s.restFrom == 0L) return w
+        val told = w.marks.map { it.day }.toSet()
+        val off = (s.restFrom until today).filter { it !in told }
+        val g = w.guest?.let { it.copy(until = maxOf(it.until, today + 2)) }
+        return w.copy(settings = s.copy(restFrom = 0), rest = (w.rest + off).distinct().sorted(), guest = g)
+    }
+    fun resting(w: World) = w.settings.restFrom > 0
+
     fun editMark(w: World, m: Mark) = w.copy(marks = w.marks.map { if (it.id == m.id) m else it })
     fun deleteMark(w: World, id: Long) = w.copy(marks = w.marks.filter { it.id != id })
 
@@ -267,7 +310,7 @@ object Engine {
     fun arrive(w0: World, today: Long): World {
         var w = w0
         val g = w.guest
-        if (g != null && g.until < today) w = w.copy(guest = null)
+        if (g != null && g.until < today) w = if (w.settings.restFrom > 0) w.copy(guest = g.copy(until = today)) else w.copy(guest = null)
         if (w.guest != null || w.lastGuest >= today) return w
         if (w.marks.none { it.day >= today - 2 }) return w
         if (!Catalog.loaded) return w
@@ -533,8 +576,8 @@ object Engine {
         }
         // the weather (#1): rainy or sunny days against the rest
         for (wt in Weather.entries) {
-            val with = days.filter { (_, l) -> l.any { it.weather == wt } }
-            val without = days.filter { (_, l) -> l.any { it.weather != null } && l.none { it.weather == wt } }
+            val with = days.filter { (_, l) -> l.any { wt in it.sky } }
+            val without = days.filter { (_, l) -> l.any { it.sky.isNotEmpty() } && l.none { wt in it.sky } }
             if (with.size < 3 || without.size < 3) continue
             val a = with.count { good(it.value) }; val b = without.count { good(it.value) }
             val d = a.toDouble() / with.size - b.toDouble() / without.size

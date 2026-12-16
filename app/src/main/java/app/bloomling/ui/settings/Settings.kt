@@ -48,11 +48,16 @@ import app.bloomling.domain.Gift
 import app.bloomling.domain.Pose
 import app.bloomling.domain.World
 import app.bloomling.domain.hm
+import app.bloomling.domain.Tag
+import app.bloomling.domain.date
+import app.bloomling.domain.label
+import androidx.compose.foundation.layout.height
 import app.bloomling.domain.text
 import app.bloomling.domain.tr
 import app.bloomling.setLanguage
 import app.bloomling.ui.Ui
 import app.bloomling.ui.kit.Btn
+import app.bloomling.ui.kit.Backdrop
 import app.bloomling.ui.kit.C
 import app.bloomling.ui.kit.Chip
 import app.bloomling.ui.kit.Critter
@@ -98,7 +103,7 @@ fun SettingsScreen(store: Store, w: World) {
     val notes = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {}
 
     Box(Modifier.fillMaxSize()) {
-        Pic("bg_book", Modifier.fillMaxSize(), scale = ContentScale.Crop)
+        Backdrop("bg_book")
         Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().padding(horizontal = 18.dp)) {
             TopBar(tr("Настройки", "Settings")) { Ui.back() }
             Tip("settings", tr("Всё хранится только на телефоне. Меняешь телефон – сохрани копию палисадника внизу.", "Everything stays on this phone. Changing phones? Save a copy of the garden below."))
@@ -111,6 +116,57 @@ fun SettingsScreen(store: Store, w: World) {
                 if (s.remind) Ghost(tr("Время: ", "Time: ") + hm(s.remindAt), Modifier.fillMaxWidth()) {
                     TimePickerDialog(ctx, { _, h, m -> store.settings { it.copy(remindAt = h * 60 + m) }; Remind.schedule(ctx, store.now()) },
                         s.remindAt / 60, s.remindAt % 60, true).show()
+                }
+
+                // a rest (#5): the garden waits, nothing is lost
+                Section(tr("Выходной", "A day off"))
+                val resting = s.restFrom > 0
+                Toggle(tr("Взять выходной", "Take a break"),
+                    if (resting) tr("Отдыхаешь с ${date(s.restFrom)}. Напоминаний нет, гость ждёт у калитки. Выключи, когда захочешь вернуться.",
+                        "Resting since ${date(s.restFrom)}. No reminders, the guest waits at the gate. Switch off when you want to come back.")
+                    else tr("Пауза на сколько угодно: без напоминаний, гость подождёт, а пропущенные дни в календаре станут днями отдыха.",
+                        "A pause for as long as you like: no reminders, the guest waits, and the missed days become days off in the calendar."), resting) { on ->
+                    store.rest(on)
+                    Ui.toast = if (on) tr("Сад подождёт. Отдыхай.", "The garden will wait. Rest well.") else tr("С возвращением! Всё на месте.", "Welcome back! Everything's in its place.")
+                }
+
+                Section(tr("Оформление", "Look"))
+                Wrap(gap = 6.dp) {
+                    Chip(tr("Как в телефоне", "As the phone"), s.theme == 0) { store.settings { it.copy(theme = 0) } }
+                    Chip(tr("Светлое", "Light"), s.theme == 1) { store.settings { it.copy(theme = 1) } }
+                    Chip(tr("Тёмное", "Dark"), s.theme == 2) { store.settings { it.copy(theme = 2) } }
+                }
+
+                // what was put away or added in the talk (#5)
+                if (s.hidden.isNotEmpty() || s.tagEdits.isNotEmpty() || s.feels.isNotEmpty()) {
+                    Section(tr("Дела дня и чувства", "Things of the day and feelings"))
+                    if (s.hidden.isNotEmpty()) {
+                        Text(tr("Спрятанные – нажми, чтобы вернуть:", "Put away – tap to bring back:"), style = T.tiny)
+                        Spacer(Modifier.height(4.dp))
+                        Wrap(gap = 6.dp) {
+                            for (n in s.hidden) { val t = runCatching { Tag.valueOf(n) }.getOrNull() ?: continue
+                                Chip("↩ " + t.label(s), false) { store.hideTag(t, false) } }
+                        }
+                        Spacer(Modifier.height(8.dp))
+                    }
+                    if (s.tagEdits.isNotEmpty()) {
+                        Text(tr("Переименованные – нажми, чтобы вернуть как было:", "Renamed – tap to put back as it was:"), style = T.tiny)
+                        Spacer(Modifier.height(4.dp))
+                        Wrap(gap = 6.dp) {
+                            for (n in s.tagEdits.keys) { val t = runCatching { Tag.valueOf(n) }.getOrNull() ?: continue
+                                Chip(t.label(s) + " → " + t.title, false) { store.editTag(t, null) } }
+                        }
+                        Spacer(Modifier.height(8.dp))
+                    }
+                    if (s.feels.isNotEmpty()) {
+                        Text(tr("Свои чувства – долгое нажатие убирает:", "Feelings of your own – long-press removes:"), style = T.tiny)
+                        Spacer(Modifier.height(4.dp))
+                        Wrap(gap = 6.dp) {
+                            for (f in s.feels) Chip(f.name, true, tint = C.mood(f.mood), onLong = { store.dropFeel(f.name) }) {
+                                Ui.toast = tr("«${f.name}» – рядом с настроением «${f.mood.title.lowercase()}»", "«${f.name}» – next to ${f.mood.title.lowercase()}")
+                            }
+                        }
+                    }
                 }
 
                 Section(tr("Цикл", "Cycle"))
@@ -153,7 +209,7 @@ private fun Toggle(title: String, text: String, on: Boolean, onChange: (Boolean)
     Row(Modifier.fillMaxWidth().clickable { onChange(!on) }.padding(vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
         Column(Modifier.weight(1f)) { Text(title, style = T.uiM); Text(text, style = T.tiny) }
         Spacer(Modifier.width(10.dp))
-        Switch(on, onChange, colors = SwitchDefaults.colors(checkedTrackColor = C.moss, checkedThumbColor = C.white, uncheckedTrackColor = C.paper2, uncheckedThumbColor = C.faint))
+        Switch(on, onChange, colors = SwitchDefaults.colors(checkedTrackColor = C.moss, checkedThumbColor = C.onAccent, uncheckedTrackColor = C.paper2, uncheckedThumbColor = C.faint))
     }
 }
 

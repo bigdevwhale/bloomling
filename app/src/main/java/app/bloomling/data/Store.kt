@@ -75,7 +75,8 @@ class Store(private val ctx: Context, private val scope: CoroutineScope) {
 
     fun mark(m: Mark): Reaction {
         var r: Reaction? = null
-        update { val (w, rr) = Engine.mark(it, m, today()); r = rr; w }
+        // telling a day ends a rest (#5)
+        update { val (w, rr) = Engine.mark(Engine.rest(it, false, today()), m, today()); r = rr; w }
         return r!!
     }
 
@@ -115,6 +116,12 @@ class Store(private val ctx: Context, private val scope: CoroutineScope) {
     fun walkBack() = update { Engine.tick(Engine.walkBack(it), today()) }
     fun addOwn(t: app.bloomling.domain.OwnTag) = update { Engine.addOwn(it, t) }
     fun dropOwn(name: String) = update { Engine.dropOwn(it, name) }
+    fun editOwn(old: String, t: app.bloomling.domain.OwnTag) = update { Engine.editOwn(it, old, t) }
+    fun editTag(t: app.bloomling.domain.Tag, e: app.bloomling.domain.OwnTag?) = update { Engine.editTag(it, t, e) }
+    fun hideTag(t: app.bloomling.domain.Tag, hide: Boolean) = update { Engine.hideTag(it, t, hide) }
+    fun addFeel(f: app.bloomling.domain.OwnFeel) = update { Engine.addFeel(it, f) }
+    fun dropFeel(name: String) = update { Engine.dropFeel(it, name) }
+    fun rest(on: Boolean) = update { Engine.tick(Engine.rest(it, on, today()), today()) }
     fun claim(key: String) = update { Engine.tick(Engine.claim(it, key), today()) }
     fun bump(key: String) = update { Engine.tick(Engine.bump(it, key, today()), today()) }
 
