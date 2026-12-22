@@ -35,6 +35,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -47,6 +48,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -64,6 +66,7 @@ import app.bloomling.domain.tr
 import app.bloomling.domain.weekday
 import app.bloomling.ui.Screen
 import app.bloomling.ui.Ui
+import app.bloomling.ui.kit.Art
 import app.bloomling.ui.kit.Bar
 import app.bloomling.ui.kit.Btn
 import app.bloomling.ui.kit.C
@@ -89,7 +92,7 @@ import java.time.LocalTime
  * a loose cluster on each side of the path, kept inside the part of the picture every phone shows.
  * Today stands right by the path, yesterday across from it, and so on.
  */
-private val BED = listOf(0.655f to 0.545f, 0.785f to 0.525f, 0.715f to 0.615f, 0.825f to 0.635f, 0.675f to 0.700f)
+private val BED = listOf(0.660f to 0.545f, 0.785f to 0.525f, 0.730f to 0.615f, 0.825f to 0.635f, 0.695f to 0.700f)
 val SLOTS: List<Pair<Float, Float>> = (0 until 9).map { i -> val (x, y) = BED[i / 2]; if (i % 2 == 0) x to y else 1f - x to y }
 
 /** Nearer flowers are bigger: the beds go back toward the house. */
@@ -149,7 +152,12 @@ fun GardenScreen(store: Store, w: World) {
         delay(3600)
         Ui.say = null; Ui.staying = false; Ui.evening = false
     }
-    val away = buddy != null && w.walk?.day == today && eveningNow() && !Ui.staying && r == null
+    val away = buddy != null && Engine.out(w, today, LocalTime.now().hour) && !Ui.staying && r == null
+    // it has walked off: the note about it stands right above the buttons, never under them (#8)
+    var gone by remember { mutableStateOf(false) }
+    LaunchedEffect(away) { if (away && !Still.on) delay(2600); gone = away }
+    // the question of the day waits for its answer, whatever else was told (#12)
+    val asked = buddy != null && w.answerOn(today) == null
     Box(Modifier.fillMaxSize().then(swipe)) {
         Scene("garden_${season.key}") {
             Bed(w, store, today)
@@ -185,6 +193,13 @@ fun GardenScreen(store: Store, w: World) {
                 "Tell about the day – a flower grows. Swipe left for the valley."),
                 Modifier.padding(top = 6.dp))
             Spacer(Modifier.weight(1f))
+            if (gone && away && Ui.placing == null && Ui.say == null) Column(
+                Modifier.align(Alignment.CenterHorizontally).padding(bottom = 10.dp).card(14.dp, C.bubble).padding(horizontal = 14.dp, vertical = 8.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                Text(tr("Гуляет.\nВернётся к утру.", "Out walking.\nBack by morning."), style = T.italic.copy(color = C.ink), textAlign = TextAlign.Center)
+                if (asked) Reply(tr("Ответить на вопрос дня", "Answer today's question")) { Ui.answering = today }
+            }
             if (Ui.placing != null) Placing(w, store)
             else if (r == null && !Ui.planting) Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.Bottom) {
                 Tool(Ic.BOOK, tr("Книга", "Book")) { store.bump("book"); Ui.go(Screen.Book) }
@@ -195,6 +210,13 @@ fun GardenScreen(store: Store, w: World) {
             }
         }
     }
+}
+
+/** The little green button that opens the answer to the question of the day (#12). */
+@Composable
+private fun Reply(text: String, onClick: () -> Unit) {
+    Text(text, style = T.small.copy(color = C.onAccent), textAlign = TextAlign.Center,
+        modifier = Modifier.padding(top = 8.dp).clip(RoundedCornerShape(16.dp)).background(C.moss).clickable(onClick = onClick).padding(horizontal = 16.dp, vertical = 9.dp))
 }
 
 /** Where a garden thing stands: wherever it was moved to, or its first spot. */
@@ -211,6 +233,7 @@ private fun decorDepth(y: Float) = 0.12f + (y - 0.43f).coerceAtLeast(0f) * 0.14f
 @Composable
 private fun SceneScope.Bed(w: World, store: Store, today: Long) {
     val placing = Ui.placing
+    val ctx = LocalContext.current
     data class One(val y: Float, val draw: @Composable () -> Unit)
     val all = mutableListOf<One>()
     for (i in SLOTS.indices) {
@@ -218,8 +241,11 @@ private fun SceneScope.Bed(w: World, store: Store, today: Long) {
         val m = w.flower(today - i) ?: continue
         val (x, y) = SLOTS[i]
         // a day with a line in the diary grows a lusher flower
-        val size = w(depth(y) * if (m.note.isNotBlank()) 1.12f else 1f)
-        all += One(y) { At(x, y, size) { Sway(i) { Pic(Flowers.look(m, today), Modifier.size(size).clickable(enabled = placing == null) { Ui.day = m.day }, align = Alignment.BottomCenter) } } }
+        val s = depth(y) * if (m.note.isNotBlank()) 1.12f else 1f
+        val size = w(s)
+        // the root goes to the spot, not the middle of the picture: a bent flower has its root aside (#7)
+        val foot = Art.foot(ctx, Flowers.look(m, today))
+        all += One(y) { At(x + (0.5f - foot) * s, y, size) { Sway(i, foot) { Pic(Flowers.look(m, today), Modifier.size(size).clickable(enabled = placing == null) { Ui.day = m.day }, align = Alignment.BottomCenter) } } }
     }
     for (p in w.placed) {
         val (x0, y0) = spotOf(p)
@@ -291,11 +317,11 @@ private fun Trust(w: World, modifier: Modifier = Modifier) {
 
 /** Flowers sway a little in the wind, each in its own time. */
 @Composable
-private fun Sway(i: Int, content: @Composable () -> Unit) {
+private fun Sway(i: Int, foot: Float, content: @Composable () -> Unit) {
     if (Still.on) { content(); return }
     val t = rememberInfiniteTransition(label = "sway")
     val a by t.animateFloat(-1.1f, 1.1f, infiniteRepeatable(tween(3200 + i * 230, easing = androidx.compose.animation.core.FastOutSlowInEasing), RepeatMode.Reverse), label = "a")
-    Box(Modifier.graphicsLayer { rotationZ = a; transformOrigin = TransformOrigin(0.5f, 1f) }) { content() }
+    Box(Modifier.graphicsLayer { rotationZ = a; transformOrigin = TransformOrigin(foot, 1f) }) { content() }
 }
 
 /**
@@ -306,7 +332,9 @@ private fun Sway(i: Int, content: @Composable () -> Unit) {
 private fun SceneScope.Planting(m: Mark, stage: Int, dew: Int) {
     val (x, y) = SLOTS[0]
     val cx = x(x); val cy = y(y)
-    val size = w(depth(y) * if (m.note.isNotBlank()) 1.12f else 1f)
+    val s = depth(y) * if (m.note.isNotBlank()) 1.12f else 1f
+    val size = w(s)
+    val foot = Art.foot(LocalContext.current, Flowers.pic(m.mood, m.shade))
     val dim by animateFloatAsState(if (stage >= 1) 1f else 0f, tween(700), label = "dim")
     Box(Modifier.fillMaxSize().drawBehind {
         val c = Offset(cx.toPx(), (cy - size * 0.5f).toPx())
@@ -316,13 +344,13 @@ private fun SceneScope.Planting(m: Mark, stage: Int, dew: Int) {
     val grow by animateFloatAsState(if (stage >= 1) 1f else 0f, tween(1400, easing = androidx.compose.animation.core.LinearOutSlowInEasing), label = "grow")
     val open by animateFloatAsState(if (stage >= 1) 1f else 0f, tween(1400, delayMillis = 300, easing = androidx.compose.animation.core.FastOutSlowInEasing), label = "open")
     val pop by animateFloatAsState(if (stage == 2) 1f else 0f, spring(dampingRatio = 0.5f, stiffness = 300f), label = "pop")
-    At(x, y, size) {
+    At(x + (0.5f - foot) * s, y, size) {
         // it rises from the soil: taller first, then wider, with a little bounce at the end
         Pic(Flowers.pic(m.mood, m.shade), Modifier.size(size).graphicsLayer {
             scaleY = grow * (1f + 0.06f * pop * (1f - pop) * 4f)
             scaleX = 0.55f + 0.45f * open
             alpha = (grow * 3f).coerceAtMost(1f)
-            transformOrigin = TransformOrigin(0.5f, 1f)
+            transformOrigin = TransformOrigin(foot, 1f)
         }, align = Alignment.BottomCenter)
     }
     // a few motes of light rise around it
@@ -377,13 +405,7 @@ private fun SceneScope.Companion(w: World, species: String, hat: String, today: 
             Critter(species, pose, s, hat = hat)
         }
     }
-    if (away && gone >= screenW) {
-        Box(Modifier.fillMaxWidth().offset(y = y(BY) - 70.dp), contentAlignment = Alignment.TopCenter) {
-            Text(tr("Гуляет.\nВернётся к утру.", "Out walking.\nBack by morning."), style = T.italic.copy(color = C.ink), textAlign = TextAlign.Center,
-                modifier = Modifier.card(14.dp, C.bubble).padding(horizontal = 14.dp, vertical = 8.dp))
-        }
-        return
-    }
+    if (away) return
     // what the companion says: its answer after a mark, a letter, or the question of the day until it is told
     val letter = w.letters.lastOrNull { !it.read }
     val bubble: String? = when {
@@ -391,20 +413,24 @@ private fun SceneScope.Companion(w: World, species: String, hat: String, today: 
         Ui.say != null -> Ui.say
         r != null -> null
         letter != null -> tr("У меня для тебя весточка.", "I have a letter for you.")
-        pose == Pose.ASLEEP -> null
-        w.marksOn(today).isEmpty() -> Engine.question(w, today)
-        else -> null
+        w.answerOn(today) != null -> null
+        pose == Pose.ASLEEP -> tr("Вопрос дня ждёт ответа.", "The question of the day is waiting.")
+        else -> Engine.question(w, today)
     }
+    val asking = bubble != null && Ui.say == null && letter == null
     if (bubble != null) {
         Column(Modifier.fillMaxWidth().offset(y = y(BY) - s - 8.dp).graphicsLayer { translationY = -size.height }, horizontalAlignment = Alignment.CenterHorizontally) {
             Row(
                 Modifier.padding(horizontal = 36.dp).widthIn(max = 320.dp).clip(RoundedCornerShape(18.dp)).card(18.dp, C.bubble)
-                    .clickable { if (Ui.say != null) return@clickable; if (letter != null) Ui.letter = letter.id else Ui.marking = true }
+                    .clickable { if (Ui.say != null) return@clickable; if (letter != null) Ui.letter = letter.id else Ui.answering = today }
                     .padding(horizontal = 14.dp, vertical = 10.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 if (letter != null && Ui.say == null) { Pic("ic_letter", Modifier.size(28.dp)); Spacer(Modifier.width(8.dp)) }
-                Text(bubble, style = T.italic.copy(color = C.ink), textAlign = TextAlign.Center, maxLines = 5, overflow = TextOverflow.Ellipsis)
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    Text(bubble, style = T.italic.copy(color = C.ink), textAlign = TextAlign.Center, maxLines = 5, overflow = TextOverflow.Ellipsis)
+                    if (asking) Reply(tr("Ответить", "Answer")) { Ui.answering = today }
+                }
             }
             val help = r?.help
             if (help != null && Ui.say != null) {

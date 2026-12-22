@@ -57,6 +57,8 @@ import app.bloomling.ui.Ui
 import app.bloomling.ui.kit.Btn
 import app.bloomling.ui.kit.C
 import app.bloomling.ui.kit.Critter
+import app.bloomling.share.Post
+import app.bloomling.ui.kit.Link
 import app.bloomling.ui.kit.Pic
 import app.bloomling.ui.kit.T
 import app.bloomling.ui.kit.card
@@ -70,8 +72,8 @@ object WalkCard { var asked by androidx.compose.runtime.mutableStateOf(false) }
 fun BoxScope.Moments(w: World, store: Store) {
     val today = store.today()
     val step = Ui.flow.firstOrNull()
-    val back = w.walk?.takeIf { it.day < today && w.buddy != null }
-    val idle = !Ui.marking && Ui.reaction == null && !Ui.planting && Ui.pet == null && Ui.day == null && Ui.letter == null && !Ui.weekOpen && !Ui.guestOpen && !app.bloomling.ui.kit.Help.open
+    val back = w.walk?.takeIf { it.day < today && w.buddy != null && !Engine.out(w, today, java.time.LocalTime.now().hour) }
+    val idle = !Ui.marking && Ui.answering == null && Ui.reaction == null && !Ui.planting && Ui.pet == null && Ui.day == null && Ui.letter == null && !Ui.weekOpen && !Ui.guestOpen && !app.bloomling.ui.kit.Help.open
     when {
         step == Ui.Step.CHAPTER -> Veil { Chapter(w) }
         step == Ui.Step.BOUQUET -> Veil { Bouquet(w, today) }
@@ -120,7 +122,7 @@ private fun Chapter(w: World) {
 }
 
 /** The front edge of each wrap's paper, left to right, as fractions of the picture: below it is the front panel. */
-private val WRAP_FRONT = listOf(
+internal val WRAP_FRONT = listOf(
     listOf(0f to 0.15f, 0.10f to 0.26f, 0.27f to 0.25f, 0.42f to 0.35f, 0.50f to 0.37f, 0.75f to 0.24f, 0.98f to 0.16f, 1f to 0.16f),
     listOf(0f to 0.36f, 0.22f to 0.38f, 0.42f to 0.50f, 0.50f to 0.50f, 0.72f to 0.38f, 0.97f to 0.39f, 1f to 0.39f),
 )
@@ -165,6 +167,7 @@ private fun Bouquet(w: World, today: Long) {
     }
     Spacer(Modifier.height(14.dp))
     Btn(tr("Красиво!", "Lovely!"), Modifier.fillMaxWidth()) { Ui.next() }
+    Link(tr("Поделиться букетом", "Share the bouquet")) { Ui.postcard = Post.Week(day) }
 }
 
 @Composable

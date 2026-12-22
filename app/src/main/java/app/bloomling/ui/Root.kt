@@ -29,6 +29,7 @@ import app.bloomling.share.PostcardPreview
 import app.bloomling.ui.book.BookScreen
 import app.bloomling.ui.book.DaySheet
 import app.bloomling.ui.book.SpeciesSheet
+import app.bloomling.ui.garden.AnswerSheet
 import app.bloomling.ui.garden.GardenScreen
 import app.bloomling.ui.garden.GuestSheet
 import app.bloomling.ui.garden.LetterSheet
@@ -66,6 +67,8 @@ object Ui {
     var marking by mutableStateOf(false)
     var preset by mutableStateOf<Mood?>(null)
     var editing by mutableStateOf<Long?>(null)
+    /** The day whose question is being answered (#12). */
+    var answering by mutableStateOf<Long?>(null)
     var reaction by mutableStateOf<Reaction?>(null)
     var guestOpen by mutableStateOf(false)
     var pet by mutableStateOf<Long?>(null)
@@ -114,12 +117,12 @@ object Ui {
     fun home() { closeSheets(); stack = listOf(Screen.Garden) }
 
     fun closeSheets() {
-        marking = false; preset = null; editing = null; reaction = null; guestOpen = false; pet = null; species = null
+        marking = false; preset = null; editing = null; answering = null; reaction = null; guestOpen = false; pet = null; species = null
         day = null; letter = null; weekOpen = false; postcard = null
         planting = false; say = null; flow = emptyList(); staying = false; evening = false; riddle = false
     }
 
-    private val anySheet get() = marking || reaction != null || guestOpen || pet != null || species != null || day != null ||
+    private val anySheet get() = marking || answering != null || reaction != null || guestOpen || pet != null || species != null || day != null ||
         letter != null || weekOpen || postcard != null || app.bloomling.ui.kit.Help.open ||
         planting || flow.isNotEmpty() || riddle || placing != null
 
@@ -144,6 +147,7 @@ fun Root(store: Store) {
         Crossfade(Ui.screen, animationSpec = tween(if (Still.on) 0 else 300), label = "screen") { s -> Screens(s, store, w) }
         MarkSheet(w, store)
         TalkSheet(w, store)
+        AnswerSheet(w, store)
         GuestSheet(w, store)
         RiddleSheet(w)
         LetterSheet(w, store)
@@ -152,8 +156,8 @@ fun Root(store: Store) {
         SpeciesSheet(w)
         DaySheet(w, store)
         HelpSheet()
-        PostcardPreview(w)
         if (Ui.screen == Screen.Garden) Moments(w, store)
+        PostcardPreview(w) // over the moments: the bouquet is shared right from its card (#11)
         Ui.toast?.let {
             Text(
                 it, style = T.small.copy(color = C.ink), textAlign = TextAlign.Center,

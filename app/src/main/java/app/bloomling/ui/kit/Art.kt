@@ -84,6 +84,28 @@ object Art {
         0.5f to 0.1f
     }
 
+    private val feet = HashMap<String, Float>()
+
+    /**
+     * Where a flower stands in its [Pic] square (fitted, bottom-centred): the middle of its lowest rows, 0..1.
+     * A drooping flower leans over its root, so the root is not in the middle of the picture (#7).
+     */
+    @Synchronized fun foot(ctx: Context, name: String): Float = feet.getOrPut(name) {
+        val b = bitmap(ctx, name) ?: return@getOrPut 0.5f
+        val w = b.width; val h = b.height
+        val row = IntArray(w)
+        var sum = 0L; var n = 0; var last = -1
+        for (y in h - 1 downTo 0) {
+            if (last >= 0 && y < last - h / 25) break
+            b.getPixels(row, 0, w, 0, y, w, 1)
+            for (x in 0 until w) if ((row[x] ushr 24) > 120) { sum += x; n++; if (last < 0) last = y }
+        }
+        if (n == 0) 0.5f else 0.5f + (sum.toFloat() / n / w - 0.5f) * minOf(1f, w.toFloat() / h)
+    }
+
+    /** Wreaths painted face-on as an upright ring: on a head they lie flat (#7). */
+    val WREATHS = setOf("hat_10", "hat_14")
+
     fun pet(species: String, pose: Int) = "sp_${species}_$pose"
 }
 
@@ -147,8 +169,11 @@ fun Critter(
             val hx = (size - pw) / 2 + pw * (if (flip) 1 - fx else fx)
             val hy = size - ph + ph * fy
             // the hat is fitted into a square, so its centre is the square's centre
-            val cy = if (a != null) hy - hs / 2 else hy - hs * 0.72f
-            Pic(hat, Modifier.align(Alignment.TopStart).offset(hx - hs / 2, cy - (size * (k - 1f))).size(hs))
+            val flat = hat in Art.WREATHS
+            val hh = if (flat) hs * 0.5f else hs
+            val cy = if (a != null) hy - hh / 2 else hy - hh * 0.72f
+            Pic(hat, Modifier.align(Alignment.TopStart).offset(hx - hs / 2, cy - (size * (k - 1f))).size(hs, hh),
+                scale = if (flat) ContentScale.FillBounds else ContentScale.Fit)
         }
     }
 }

@@ -121,6 +121,10 @@ data class Mark(
     val sky: List<Weather> get() = weathers.ifEmpty { listOfNotNull(weather) }
 }
 
+/** An answer to the companion's question of the day (#12): kept with the day, apart from its marks and lines. */
+@Serializable
+data class Answer(val day: Long, val at: Long, val question: String, val text: String, /** Who asked (species key). */ val by: String = "")
+
 /** A resident of the valley. */
 @Serializable
 data class Pet(
@@ -222,6 +226,8 @@ data class World(
     val rest: List<Long> = emptyList(),
     /** Days a week of evenings gathered into a bouquet. */
     val bouquets: List<Long> = emptyList(),
+    /** Answers to the questions of the day, at most one a day (#12). */
+    val answers: List<Answer> = emptyList(),
     val nextId: Long = 1,
 ) {
     fun pet(id: Long) = pets.firstOrNull { it.id == id }
@@ -229,6 +235,7 @@ data class World(
     fun marksOn(day: Long) = marks.filter { it.day == day }
     /** The day's flower: the mood most of its marks had, not just the last one (#3). See [dayMark]. */
     fun flower(day: Long) = dayMark(marksOn(day))
+    fun answerOn(day: Long) = answers.firstOrNull { it.day == day }
     fun count(key: String) = counters[key] ?: 0
 }
 

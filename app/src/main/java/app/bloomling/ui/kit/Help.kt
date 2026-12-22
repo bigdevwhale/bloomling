@@ -24,6 +24,8 @@ object Help {
     val parts get() = listOf(
         Triple(Ic.PEN, tr("Цветок дня", "The flower of the day"),
             tr("Расскажи вечером о дне – у дорожки вырастет цветок.", "Tell about your day – a flower grows by the path.")),
+        Triple(Ic.HELP, tr("Вопрос дня", "Question of the day"),
+            tr("Спутник каждый день о чём-нибудь спрашивает. Ответ хранится в книге, доверие растёт.", "Your companion asks something every day. The answer is kept in the book, and trust grows.")),
         Triple(Ic.LETTER, tr("Открытка", "The postcard"),
             tr("Ночью спутник гуляет, утром приносит открытку и находку.", "At night the companion walks; in the morning it brings a postcard and a find.")),
         Triple(Ic.HOME, tr("Гости", "Guests"),

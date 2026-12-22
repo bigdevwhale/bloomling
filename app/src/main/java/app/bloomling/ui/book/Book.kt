@@ -204,7 +204,7 @@ private fun Calendar(w: World, today: Long) {
                             .then(if (day == today) Modifier.border(1.5.dp, C.moss, RoundedCornerShape(8.dp)) else Modifier)
                             .clickable(enabled = day <= today) {
                                 when {
-                                    m != null -> Ui.day = day
+                                    m != null || w.answerOn(day) != null -> Ui.day = day
                                     day == today -> { Ui.home(); Ui.marking = true }
                                     rested -> Ui.toast = tr("День отдыха – сад просто ждал.", "A day off – the garden simply waited.")
                                     else -> Ui.toast = tr("В этот день цветок не вырос.", "No flower grew that day.")
@@ -213,6 +213,10 @@ private fun Calendar(w: World, today: Long) {
                             horizontalAlignment = Alignment.CenterHorizontally) {
                             Text("${i + 1}", style = T.tiny.copy(color = if (day == today) C.moss else if (day > today) C.faint else C.ink2))
                             if (m != null) Pic(Flowers.pic(m.mood, m.shade), Modifier.weight(1f).fillMaxWidth())
+                            else if (w.answerOn(day) != null) Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
+                                // no flower, but the companion's question was answered (#12)
+                                Critter(w.answerOn(day)!!.by, Pose.SIT, 30.dp, breathe = false)
+                            }
                             else if (rested) Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
                                 Text(tr("отдых", "off"), style = T.tiny.copy(color = C.faint, fontSize = T.tiny.fontSize * 0.85f), maxLines = 1)
                             }
@@ -239,7 +243,13 @@ private fun Calendar(w: World, today: Long) {
         Wrap(gap = 10.dp) {
             for (m in Mood.entries) { val n = month.count { it.mood == m }; if (n > 0) Text("${m.title}: $n", style = T.tiny) }
         }
-        Link(tr("Открытка месяца", "Postcard of the month")) { Ui.postcard = Post.Month(ym.year, ym.monthValue) }
+        Row {
+            Link(tr("Открытка месяца", "Postcard of the month")) { Ui.postcard = Post.Month(ym.year, ym.monthValue) }
+            // the month's last bouquet of a week (#11)
+            w.bouquets.lastOrNull { YearMonth.from(LocalDate.ofEpochDay(it)) == ym }?.let { b ->
+                Link(tr("Букет недели", "The week's bouquet")) { Ui.postcard = Post.Week(b) }
+            }
+        }
     }
 }
 
@@ -367,7 +377,12 @@ fun BoxScope.DaySheet(w: World, store: Store) {
     val day = Ui.day
     Sheet(day != null, { Ui.day = null }, scroll = true) {
         if (day == null) return@Sheet
-        val main = w.flower(day) ?: return@Sheet
+        val main = w.flower(day)
+        if (main == null) {
+            Text(weekday(day) + ", " + date(day), style = T.title)
+            AnswerCard(w, day)
+            return@Sheet
+        }
         val tint = C.mood(main.mood)
         // the flower of the day, big, in its mood's light
         Box(Modifier.fillMaxWidth().height(190.dp), contentAlignment = Alignment.BottomCenter) {
@@ -390,6 +405,7 @@ fun BoxScope.DaySheet(w: World, store: Store) {
             modifier = Modifier.align(Alignment.CenterHorizontally).padding(top = 2.dp))
         Spacer(Modifier.height(12.dp))
         DayDetails(w, store, main, sky)
+        AnswerCard(w, day)
         // more marks of the same day, smaller
         val more = w.marksOn(day).filter { it.id != main.id }.reversed()
         if (more.isNotEmpty()) {
@@ -425,6 +441,20 @@ fun BoxScope.DaySheet(w: World, store: Store) {
                 store.press(day)
                 if (!kept) Ui.toast = tr("Засушено. Лежит в книге, в «Гербарии».", "Pressed. It's in the book, under «Herbarium».")
             }
+        }
+    }
+}
+
+/** The question of that day and its answer, under whoever asked (#12). */
+@Composable
+private fun AnswerCard(w: World, day: Long) {
+    val a = w.answerOn(day) ?: return
+    Section(tr("Вопрос дня", "Question of the day"))
+    Row(Modifier.fillMaxWidth().paper(14.dp).clickable { Ui.day = null; Ui.answering = day }.padding(10.dp), verticalAlignment = Alignment.CenterVertically) {
+        if (a.by.isNotEmpty()) { Critter(a.by, Pose.SIT, 48.dp, breathe = false); Spacer(Modifier.width(10.dp)) }
+        Column(Modifier.weight(1f)) {
+            Text(a.question, style = T.small)
+            Text(a.text, style = T.body.copy(color = C.ink), modifier = Modifier.padding(top = 2.dp))
         }
     }
 }

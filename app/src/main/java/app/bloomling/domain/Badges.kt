@@ -21,7 +21,7 @@ object Badges {
         Badge("rainbow", 11, "Вся радуга", "The whole rainbow", "Все пять настроений за одну неделю.", "All five moods in one week.") { w, _ ->
             w.marks.groupBy { monday(it.day) }.values.any { l -> l.map { it.mood }.toSet().size == 5 }
         },
-        Badge("answer", 24, "Первый ответ", "The first answer", "Ответить на вопрос дня.", "Answer a question of the day.") { w, _ -> w.marks.any { it.note.isNotBlank() } },
+        Badge("answer", 24, "Первый ответ", "The first answer", "Ответить на вопрос дня.", "Answer a question of the day.") { w, _ -> w.answers.isNotEmpty() || w.marks.any { it.note.isNotBlank() } },
         Badge("notes10", 10, "Десять страниц", "Ten pages", "Записи в дневнике за десять дней.", "Diary lines on ten days.") { w, _ -> notes(w) >= 10 },
         Badge("notes50", 20, "Толстая тетрадь", "A thick notebook", "Записи за пятьдесят дней.", "Diary lines on fifty days.") { w, _ -> notes(w) >= 50 },
         Badge("photo", 9, "Снимок дня", "Photo of the day", "Первая фотография дня.", "The first photo of a day.") { w, _ -> w.marks.any { it.photo.isNotBlank() } },

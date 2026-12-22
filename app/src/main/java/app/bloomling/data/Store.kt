@@ -17,6 +17,7 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.serialization.json.Json
 import java.io.File
 import java.time.LocalDate
+import java.time.LocalTime
 
 /**
  * The whole garden is one small JSON document (garden.json), written after every change.
@@ -76,9 +77,17 @@ class Store(private val ctx: Context, private val scope: CoroutineScope) {
     fun mark(m: Mark): Reaction {
         var r: Reaction? = null
         // telling a day ends a rest (#5)
-        update { val (w, rr) = Engine.mark(Engine.rest(it, false, today()), m, today()); r = rr; w }
+        update { val (w, rr) = Engine.mark(Engine.rest(it, false, today()), m, today(), late = m.day < today() && LocalTime.now().hour < Engine.LATE); r = rr; w }
         return r!!
     }
+
+    /** Answers the question of the day; the companion's reply, or null if an old answer was only rewritten (#12). */
+    fun answer(text: String, day: Long): Reaction? {
+        var r: Reaction? = null
+        update { val (w, rr) = Engine.answer(it, text, day, today()); r = rr; w }
+        return r
+    }
+    fun deleteAnswer(day: Long) = update { Engine.deleteAnswer(it, day) }
 
     fun editMark(m: Mark) = update { Engine.tick(Engine.editMark(it, m), today()) }
     fun deleteMark(id: Long) = update { w ->

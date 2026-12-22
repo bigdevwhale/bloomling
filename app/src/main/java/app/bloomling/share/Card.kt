@@ -22,6 +22,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.core.content.FileProvider
+import android.provider.MediaStore
 import androidx.core.content.res.ResourcesCompat
 import app.bloomling.R
 import app.bloomling.domain.Catalog
@@ -30,12 +31,15 @@ import app.bloomling.domain.Engine
 import app.bloomling.domain.Flowers
 import app.bloomling.domain.Mood
 import app.bloomling.domain.World
+import app.bloomling.domain.date
 import app.bloomling.domain.monthName
 import app.bloomling.domain.text
 import app.bloomling.domain.tr
 import app.bloomling.ui.Ui
+import app.bloomling.ui.garden.WRAP_FRONT
 import app.bloomling.ui.kit.Art
 import app.bloomling.ui.kit.Btn
+import app.bloomling.ui.kit.Ghost
 import app.bloomling.ui.kit.Sheet
 import java.io.File
 import java.time.YearMonth
@@ -45,6 +49,8 @@ sealed class Post {
     data class Pet(val id: Long) : Post()
     data class Month(val year: Int, val month: Int) : Post()
     data class Year(val year: Int) : Post()
+    /** The bouquet gathered on [day] (#11). */
+    data class Week(val day: Long) : Post()
 }
 
 /** Postcards drawn to a bitmap, 1080 × 1350, cream paper with a thin rule. */
@@ -83,6 +89,31 @@ object Card {
         c.drawBitmap(b, null, RectF(box.centerX() - w / 2, box.bottom - h, box.centerX() + w / 2, box.bottom), Paint(Paint.FILTER_BITMAP_FLAG))
     }
 
+    /** The bouquet as on its card: the wrap, the flowers fanned out of it, and the wrap's front panel over the stems. */
+    private fun bouquet(ctx: Context, c: Canvas, w: World, day: Long, left: Float, top: Float, bw: Float) {
+        val ms = Engine.bouquetOf(w, day)
+        val n = ((day % 2 + 2) % 2).toInt()
+        val bottom = top + bw / 1.4f
+        val ww = bw * 0.5f; val wh = ww * 300f / 284f
+        val wrap = RectF(left + (bw - ww) / 2, bottom - wh, left + (bw + ww) / 2, bottom)
+        pic(ctx, c, "wrap_$n", wrap)
+        for ((i, m) in ms.withIndex()) {
+            val s = bw * if (m.note.isNotBlank()) 0.46f else 0.41f
+            val y = bottom - wh * 0.42f - if (i % 2 == 0) 0f else bw * 0.03f
+            val x = left + bw / 2
+            c.save()
+            c.rotate((i - (ms.size - 1) / 2f) * 13f, x, y + s * 0.15f)
+            pic(ctx, c, Flowers.pic(m.mood, m.shade), RectF(x - s / 2, y - s, x + s / 2, y))
+            c.restore()
+        }
+        val front = android.graphics.Path().apply {
+            moveTo(wrap.left, wrap.bottom)
+            for ((x, y) in WRAP_FRONT[n]) lineTo(wrap.left + x * wrap.width(), wrap.top + y * wrap.height())
+            lineTo(wrap.right, wrap.bottom); close()
+        }
+        c.save(); c.clipPath(front); pic(ctx, c, "wrap_$n", wrap); c.restore()
+    }
+
     private fun footer(ctx: Context, c: Canvas) = text(ctx, c, tr("Палисадник · StillCraft", "Bloomling · StillCraft"), H - 80f, 30f, 0xFFA0947D.toInt(), false)
 
     fun draw(ctx: Context, w: World, post: Post): Bitmap? {
@@ -112,6 +143,16 @@ object Card {
                 val top = days.groupingBy { it.mood }.eachCount().maxByOrNull { it.value }?.key
                 if (top != null) text(ctx, c, tr("Больше всего: ", "Most of all: ") + top.title.lowercase(), 1160f, 40f, 0xFF6B604E.toInt(), false)
             }
+            is Post.Week -> {
+                val ms = Engine.bouquetOf(w, post.day)
+                if (ms.isEmpty()) return null
+                text(ctx, c, tr("Букет недели", "The week's bouquet"), 170f, 76f)
+                val a = ms.first().day; val z = ms.last().day
+                text(ctx, c, if (a == z) date(z) else date(a) + " – " + date(z), 240f, 38f, 0xFF6B604E.toInt(), false)
+                bouquet(ctx, c, w, post.day, 90f, 330f, W - 180f)
+                val top = ms.groupingBy { it.mood }.eachCount().maxByOrNull { it.value }?.key
+                if (top != null) text(ctx, c, tr("Больше всего: ", "Most of all: ") + top.title.lowercase(), 1120f, 40f, 0xFF6B604E.toInt(), false)
+            }
             is Post.Year -> {
                 val y = Chronicle.of(w, post.year)
                 text(ctx, c, tr("Мой ${post.year}", "My ${post.year}"), 170f, 84f)
@@ -131,6 +172,22 @@ object Card {
         footer(ctx, c)
         return b
     }
+
+    /** Puts the picture into the gallery, Pictures/Bloomling (Android 10 and later need no permission). */
+    @androidx.annotation.RequiresApi(29)
+    fun save(ctx: Context, b: Bitmap): Boolean = runCatching {
+        val v = android.content.ContentValues().apply {
+            put(MediaStore.Images.Media.DISPLAY_NAME, "bloomling_${System.currentTimeMillis()}.png")
+            put(MediaStore.Images.Media.MIME_TYPE, "image/png")
+            put(MediaStore.Images.Media.RELATIVE_PATH, "Pictures/Bloomling")
+            put(MediaStore.Images.Media.IS_PENDING, 1)
+        }
+        val uri = ctx.contentResolver.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, v) ?: return false
+        val ok = runCatching { ctx.contentResolver.openOutputStream(uri)!!.use { b.compress(Bitmap.CompressFormat.PNG, 100, it) } }.getOrDefault(false)
+        if (ok) ctx.contentResolver.update(uri, android.content.ContentValues().apply { put(MediaStore.Images.Media.IS_PENDING, 0) }, null, null)
+        else ctx.contentResolver.delete(uri, null, null)
+        ok
+    }.getOrDefault(false)
 
     fun share(ctx: Context, b: Bitmap) {
         val dir = File(ctx.cacheDir, "share").apply { mkdirs() }
@@ -152,5 +209,12 @@ fun BoxScope.PostcardPreview(w: World) {
         if (bmp != null) Image(bmp.asImageBitmap(), null, Modifier.fillMaxWidth().heightIn(max = 480.dp), contentScale = ContentScale.Fit)
         Spacer(Modifier.height(12.dp))
         Btn(tr("Поделиться", "Share"), Modifier.fillMaxWidth(), enabled = bmp != null) { bmp?.let { Card.share(ctx, it) }; Ui.postcard = null }
+        if (bmp != null && android.os.Build.VERSION.SDK_INT >= 29) {
+            Spacer(Modifier.height(8.dp))
+            Ghost(tr("Сохранить в галерею", "Save to the gallery"), Modifier.fillMaxWidth()) {
+                Ui.toast = if (Card.save(ctx, bmp)) tr("Открытка в галерее.", "The postcard is in the gallery.") else tr("Не получилось сохранить.", "Couldn't save it.")
+                Ui.postcard = null
+            }
+        }
     }
 }

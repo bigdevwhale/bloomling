@@ -55,7 +55,7 @@ class RenderGarden {
         val d = store.world.value.marks.last { it.note.isNotBlank() && it.tags.isNotEmpty() }.day
         rule.mainClock.autoAdvance = false
         rule.setContent { GardenTheme { val w by store.world.collectAsState(); Box(Modifier.fillMaxSize()) { DaySheet(w, store) } } }
-        Ui.day = d
+        rule.mainClock.advanceTimeBy(100); Ui.day = d; androidx.compose.runtime.snapshots.Snapshot.sendApplyNotifications()
         rule.mainClock.advanceTimeBy(1500); save("d-day")
     }
 
@@ -71,5 +71,44 @@ class RenderGarden {
         val r = store.mark(Mark(0, today, Engine.now(), Mood.CALM, Shade.TENDER, 3, note = "Гуляли по парку"))
         Ui.staying = true; Ui.planting = true; Ui.reaction = r
         for ((i, t) in listOf(200L, 400L, 500L, 700L, 1000L, 900L, 2500L).withIndex()) { rule.mainClock.advanceTimeBy(t); save("${i + 1}-plant") }
+    }
+
+    /** The evening after a mark: the companion is out, its question waits; then the answer and the bouquet (#8, #11, #12). */
+    @Test fun evening() {
+        // it is eight in the evening somewhere: the garden goes by the phone's zone
+        val h = java.time.LocalTime.now(java.time.ZoneOffset.UTC).hour
+        java.util.TimeZone.setDefault(java.util.TimeZone.getTimeZone("GMT" + (((20 - h + 36) % 24) - 12).let { if (it < 0) "$it" else "+$it" }))
+        val ctx = ApplicationProvider.getApplicationContext<App>()
+        val store = ctx.store
+        val today = store.today()
+        val demo = Demo.world(today) { sp -> ctx.resources.getIdentifier("sp_${sp}_0", "drawable", ctx.packageName) != 0 }.copy(walk = null, letters = emptyList())
+        store.replace(Engine.mark(demo, Mark(0, today, Engine.now(), Mood.CALM, Shade.TENDER, 3, note = "Гуляли"), today).first.copy(guest = null))
+        rule.mainClock.autoAdvance = false
+        rule.setContent { GardenTheme { app.bloomling.ui.Root(store) } }
+        rule.mainClock.advanceTimeBy(6000); save("e0-away")
+        Ui.answering = today; rule.mainClock.advanceTimeBy(1500); save("e1-answer"); Ui.answering = null
+        val r = store.answer("«Yesterday», ещё со школы", today)
+        Ui.staying = true; Ui.reaction = r; rule.mainClock.advanceTimeBy(1500); save("e2-reply")
+        Ui.home(); Ui.day = today; rule.mainClock.advanceTimeBy(1500); save("e3-day"); Ui.day = null
+        Ui.startFlow(listOf(Ui.Step.BOUQUET)); rule.mainClock.advanceTimeBy(1500); save("e4-bouquet")
+        Ui.postcard = app.bloomling.share.Post.Week(store.now().bouquets.last()); rule.mainClock.advanceTimeBy(1500); save("e5-share")
+        Ui.home(); Ui.flow = emptyList(); Ui.go(app.bloomling.ui.Screen.Valley)
+        store.replace(store.now().let { w -> w.copy(pets = w.pets.map { it.copy(hat = if (it.id % 2 == 0L) "hat_10" else "hat_14") }) })
+        rule.mainClock.advanceTimeBy(1500); save("e6-valley")
+    }
+
+    /** The flowers that lean furthest from their roots, one in every bed: all the roots are in the soil (#7). */
+    @Test fun roots() {
+        val ctx = ApplicationProvider.getApplicationContext<App>()
+        val store = ctx.store
+        val today = store.today()
+        val leaning = Mood.entries.flatMap { m -> Shade.entries.map { m to it } }
+            .distinctBy { (m, s) -> app.bloomling.domain.Flowers.pic(m, s) }
+            .sortedByDescending { (m, s) -> kotlin.math.abs(app.bloomling.ui.kit.Art.foot(ctx, app.bloomling.domain.Flowers.pic(m, s)) - 0.5f) }.take(9)
+        store.replace(Demo.world(today).copy(walk = null, guest = null, placed = emptyList(),
+            marks = leaning.mapIndexed { i, (m, s) -> Mark(i + 1L, today - i, Engine.at(today - i, 600), m, s) }))
+        rule.mainClock.autoAdvance = false
+        rule.setContent { GardenTheme { Box(Modifier.fillMaxSize()) { val w by store.world.collectAsState(); GardenScreen(store, w) } } }
+        rule.mainClock.advanceTimeBy(1500); save("f-roots")
     }
 }

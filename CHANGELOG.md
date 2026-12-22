@@ -6,6 +6,29 @@ line "<!-- tg", then 2-4 short lines in Russian for users (what is new, what is 
 then close it like any HTML comment. The release notes carry it, and the chat bot posts those lines.
 -->
 
+## [1.4.0] - 2026-12-22
+
+### Added
+- **Answering the companion's question (#12, #14).** «Answer» under the question of the day opens a talk of its own: no mood to pick, no flower to plant. The companion replies, the first answer of a day brings it closer, and the answer is kept on the day's page in the book, apart from the line about the day. It can be changed or deleted there. In the evening, when the companion is out walking, the question can still be answered from its note.
+- **The week's bouquet as a picture (#11).** «Share the bouquet» on its card, and «The week's bouquet» under the calendar for later. Lines from the diary are never on the picture.
+- **Any postcard can be saved to the gallery** (Android 10 and later).
+
+### Changed
+- **After midnight the evening goes on (#10).** Until five in the morning the talk starts with yesterday if yesterday is not told yet, so its flower no longer lands in the next day. The companion still goes for its walk after such a late telling.
+- The last step of the talk now asks for a line about the day; the question of the day has its own place.
+
+### Fixed
+- **Flowers stand in the soil (#7).** A bent flower was placed by the middle of its picture, so its root could end up on the edge of the bed.
+- **Hats sit on heads (#7).** The autumn and clover wreaths lie flat instead of standing upright, and hats no longer land on the face or the belly of some residents, or float above them.
+- «Out walking» is no longer hidden behind the buttons (#8).
+
+<!-- tg
+В «Палисаднике» теперь можно ответить на вопрос спутника отдельно, не сажая цветок: он откликнется, а доверие вырастет.
+Букетом недели можно поделиться, а любую открытку – сохранить в галерею.
+Если рассказать о дне после полуночи, цветок вырастет во вчерашнем дне.
+Цветы больше не встают на край грядки, а венки и шляпки сидят ровно на голове.
+-->
+
 ## [1.3.0] - 2026-12-16
 
 ### Added

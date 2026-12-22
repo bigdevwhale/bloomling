@@ -146,12 +146,11 @@ fun BoxScope.TalkSheet(w: World, store: Store) {
     var feels by remember(open) { mutableStateOf(setOf<String>()) }
     // a thing of the day being renamed or repainted (#5)
     var editing by remember(open) { mutableStateOf<Any?>(null) }
-    // the day told about: today, or yesterday if the evening slipped by (#2)
-    var day by remember(open) { mutableStateOf(today) }
+    // the day told about: today, or yesterday if the evening slipped by (#2); past midnight it starts with yesterday (#10)
+    var day by remember(open) { mutableStateOf(Engine.dayToTell(w, today, java.time.LocalTime.now().hour)) }
     var said by remember(open) { mutableStateOf<String?>(null) }
     var allShades by remember(open) { mutableStateOf(false) }
     var adding by remember(open) { mutableStateOf(false) }
-    val question = Engine.question(w, day)
     val (shoot, pick) = rememberPhoto(store) { photo = it }
     fun close() { Ui.marking = false; Ui.preset = null }
 
@@ -163,7 +162,7 @@ fun BoxScope.TalkSheet(w: World, store: Store) {
             1 -> tr("А какая она – ", "And what kind of ") + (mood?.title?.lowercase() ?: "") + tr("?", "?")
             2 -> said ?: if (day < today) tr("Что было во вчерашнем дне? Можно ничего не выбирать.", "What did yesterday have? Picking nothing is fine.")
                 else tr("Что было в дне? Можно ничего не выбирать.", "What did the day have? Picking nothing is fine.")
-            else -> question
+            else -> if (day < today) tr("Что записать о вчерашнем дне?", "What shall we write about yesterday?") else tr("Что записать об этом дне?", "What shall we write about today?")
         }
         Row(verticalAlignment = Alignment.Bottom) {
             if (buddy != null) Critter(buddy.species, if (step == 2 && said != null) Pose.HAPPY else Pose.SIT, 68.dp, hat = buddy.hat, breathe = false)
@@ -186,15 +185,14 @@ fun BoxScope.TalkSheet(w: World, store: Store) {
                         }
                         // forgot last evening? the flower goes to yesterday's bed (#2)
                         Spacer(Modifier.height(10.dp))
-                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally), verticalAlignment = Alignment.CenterVertically) {
-                            Chip(tr("Сегодня", "Today"), day == today) { day = today }
-                            Chip(tr("Вчера", "Yesterday") + if (w.marksOn(today - 1).isEmpty()) tr(" – не рассказано", " – not told") else "", day < today) { day = today - 1 }
-                        }
+                        DayChoice(w, today, day) { day = it }
                     }
                     1 -> {
                         // one screen, two clear parts: the shade picks the flower; the feelings are whatever else was mixed in (#6)
                         val m = mood ?: Mood.CALM
                         val fit = Flowers.FIT.getValue(m)
+                        // from the widget the talk starts here: past midnight the day must still be seen (#10)
+                        if (Ui.preset != null && day < today) { DayChoice(w, today, day) { day = it }; Spacer(Modifier.height(10.dp)) }
                         Section(tr("Какой цветок вырастет", "Which flower grows"), Modifier.padding(bottom = 6.dp))
                         for (row in fit.chunked(2)) {
                             Row(Modifier.fillMaxWidth().padding(bottom = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -288,7 +286,7 @@ fun BoxScope.TalkSheet(w: World, store: Store) {
                             val at = if (day == today) System.currentTimeMillis()
                                 else maxOf(Engine.at(day, 21 * 60), (w.marksOn(day).maxOfOrNull { it.at } ?: 0L) + 60_000L).coerceAtMost(Engine.at(day, 24 * 60) - 1)
                             val r = store.mark(Mark(0, day, at, m, s, energy, tags.toList(), note.trim(),
-                                if (note.isNotBlank()) question else "", photo, period, own = own.toList(), weather = weathers.firstOrNull(), weathers = weathers,
+                                "", photo, period, own = own.toList(), weather = weathers.firstOrNull(), weathers = weathers,
                                 feels = feels.toList()))
                             close()
                             Ui.staying = true
@@ -301,6 +299,15 @@ fun BoxScope.TalkSheet(w: World, store: Store) {
             }
         }
         if (step > 0) Link("← " + tr("Назад", "Back"), Modifier.align(Alignment.CenterHorizontally)) { step -= 1; if (step == 0) allShades = false }
+    }
+}
+
+/** Today or yesterday. */
+@Composable
+private fun DayChoice(w: World, today: Long, day: Long, onPick: (Long) -> Unit) {
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally), verticalAlignment = Alignment.CenterVertically) {
+        Chip(tr("Сегодня", "Today"), day == today) { onPick(today) }
+        Chip(tr("Вчера", "Yesterday") + if (w.marksOn(today - 1).isEmpty()) tr(" – не рассказано", " – not told") else "", day < today) { onPick(today - 1) }
     }
 }
 

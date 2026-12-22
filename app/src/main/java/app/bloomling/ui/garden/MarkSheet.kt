@@ -102,7 +102,7 @@ fun BoxScope.MarkSheet(w: World, store: Store) {
     var weathers by remember(open, editing?.id) { mutableStateOf(editing?.sky.orEmpty()) }
     var feels by remember(open, editing?.id) { mutableStateOf(editing?.feels.orEmpty().toSet()) }
     var own by remember(open, editing?.id) { mutableStateOf(editing?.own.orEmpty().toSet()) }
-    val question = editing?.question?.ifEmpty { null } ?: Engine.question(w, today)
+    val question = editing?.question?.ifEmpty { null } .orEmpty()
     val ctx = LocalContext.current
     val scope = rememberCoroutineScope()
     var shot by remember { mutableStateOf<File?>(null) }
@@ -180,14 +180,13 @@ fun BoxScope.MarkSheet(w: World, store: Store) {
         Wrap(gap = 6.dp) {
             for (wt in Weather.entries) Chip(wt.title, wt in weathers) { weathers = if (wt in weathers) weathers - wt else weathers + wt }
         }
-        Section(tr("Вопрос дня", "Question of the day"))
-        Row(verticalAlignment = Alignment.CenterVertically) {
+        Section(if (question.isEmpty()) tr("Строка о дне", "A line about the day") else tr("Вопрос дня", "Question of the day"))
+        if (question.isNotEmpty()) Row(Modifier.padding(bottom = 6.dp), verticalAlignment = Alignment.CenterVertically) {
             w.buddy?.let { Critter(it.species, Pose.SIT, 44.dp, breathe = false) }
             Spacer(Modifier.width(8.dp))
             Text(question, style = T.italic.copy(color = C.ink), modifier = Modifier.weight(1f))
         }
-        Spacer(Modifier.height(6.dp))
-        Field(note, { note = it }, tr("Можно ответить строкой, можно пропустить", "Answer in a line, or skip"), Modifier.fillMaxWidth(), single = false, lines = 5)
+        Field(note, { note = it }, tr("Строка о дне – или пропусти", "A line about the day, or skip"), Modifier.fillMaxWidth(), single = false, lines = 5)
         Spacer(Modifier.height(8.dp))
         Row(verticalAlignment = Alignment.CenterVertically) {
             if (photo.isNotEmpty()) {

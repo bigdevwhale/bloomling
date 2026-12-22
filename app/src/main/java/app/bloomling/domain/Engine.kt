@@ -94,11 +94,59 @@ object Engine {
         return qs[(rnd(day, p.species.hashCode().toLong()) % qs.size).toInt()].text
     }
 
-    fun answeredToday(w: World, day: Long) = w.marksOn(day).any { it.note.isNotBlank() }
+    /** What the companion says to an answer (#12); an answer can be about anything, so the words stay quiet. */
+    private val HEARD = listOf(
+        Words("Спасибо. Теперь я знаю тебя чуточку лучше.", "Thank you. Now I know you a little better."),
+        Words("Запомню. Мне важно такое о тебе знать.", "I'll remember. Things like that about you matter to me."),
+        Words("Хорошо, что мы об этом поговорили.", "I'm glad we talked about it."),
+        Words("Я ещё подумаю об этом на прогулке.", "I'll think about it on my walk."),
+        Words("Люблю, когда ты мне что-нибудь рассказываешь.", "I love it when you tell me things."),
+        Words("Сохраню твой ответ в книге, рядом с этим днём.", "I'll keep your answer in the book, next to this day."),
+    )
+
+    /**
+     * Answers the question of [day] (#12), with no flower planted. The first answer of today brings the companion closer;
+     * a changed one is only rewritten. Returns the companion's reply, or null when nothing new was heard.
+     */
+    fun answer(w0: World, text: String, day: Long, today: Long, at: Long = now()): Pair<World, Reaction?> {
+        val t = text.trim()
+        if (t.isEmpty()) return w0 to null
+        val old = w0.answerOn(day)
+        if (old != null) return w0.copy(answers = w0.answers.map { if (it.day == day) it.copy(text = t) else it }) to null
+        if (day != today) return w0 to null
+        val buddy = w0.buddy
+        var w = w0.copy(answers = w0.answers + Answer(day, at, question(w0, day), t, buddy?.species.orEmpty()))
+        var level = -1
+        var dew = 0
+        if (w.count("answerDay") != day.toInt()) { // an answer deleted and written again is not a second one
+            dew = 2
+            w = earn(w.copy(counters = w.counters + ("answerDay" to day.toInt())), dew)
+            if (buddy != null) trust(w, buddy.id, 2, today).let { (w2, l) -> w = w2; level = l }
+        }
+        w = tick(w, today)
+        val pose = if (w.flower(day)?.let { hard(it) } == true) Pose.CARE else Pose.HAPPY
+        return w to Reaction(HEARD[(rnd(day, 23) % HEARD.size).toInt()].text, pose, null, dew, "", false, false,
+            (w.badges.keys - w0.badges.keys).toList(), level, first = false)
+    }
+
+    fun deleteAnswer(w: World, day: Long) = w.copy(answers = w.answers.filter { it.day != day })
+
+    /** Until this hour of the night the evening is not over: a day not told yet is told as yesterday (#10). */
+    const val LATE = 5
+
+    /** The day a talk starts with: after midnight it is still yesterday, unless yesterday is told or the garden is brand new (#10). */
+    fun dayToTell(w: World, today: Long, hour: Int) =
+        if (hour < LATE && w.marks.any { it.day < today } && w.marksOn(today - 1).isEmpty() && w.marksOn(today).isEmpty()) today - 1 else today
+
+    /** The companion is on its walk: from the evening of the day until the small hours are over. */
+    fun out(w: World, today: Long, hour: Int): Boolean {
+        val d = w.walk?.day ?: return false
+        return (d == today && (hour >= 17 || hour < LATE)) || (d == today - 1 && hour < LATE)
+    }
 
     // ——— marks ———
 
-    fun mark(w0: World, m0: Mark, today: Long): Pair<World, Reaction> {
+    fun mark(w0: World, m0: Mark, today: Long, late: Boolean = false): Pair<World, Reaction> {
         var w = w0
         val buddy = w.buddy
         val m = m0.copy(id = w.nextId, by = buddy?.species.orEmpty())
@@ -136,8 +184,9 @@ object Engine {
         // a letter from a good day, on a hard one
         val lettersBefore = w.letters.size
         if (hard(m)) w = letter(w, today)
-        // the companion's walk tonight: far on a day with a line. Yesterday told this morning (#2) sends no walk.
-        if (buddy != null && m.day >= today) {
+        // the companion's walk tonight: far on a day with a line. Yesterday told this morning (#2) sends no walk;
+        // told past midnight ([late], #10) it is still the same evening.
+        if (buddy != null && (m.day >= today || (late && (w.walk?.day ?: 0) <= m.day))) {
             val wk = w.walk
             if (wk == null || wk.day != m.day) {
                 if (wk != null) w = walkBack(w) // a postcard never read: its find is kept anyway
@@ -492,7 +541,7 @@ object Engine {
         fun c(k: String) = w.count("$k:$mon")
         return when (key) {
             "days3", "days5" -> byDay.size
-            "notes2", "notes4" -> byDay.count { (_, l) -> l.any { it.note.isNotBlank() } }
+            "notes2", "notes4" -> (byDay.filter { (_, l) -> l.any { it.note.isNotBlank() } }.keys + w.answers.map { it.day }.filter { it in mon..mon + 6 }).size
             "photo" -> byDay.count { (_, l) -> l.any { it.photo.isNotBlank() } }
             "twice" -> byDay.count { (_, l) -> l.size >= 2 }
             "tags" -> byDay.count { (_, l) -> l.any { it.tags.isNotEmpty() } }
