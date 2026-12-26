@@ -25,7 +25,7 @@ Bloomling is a mood diary without little coloured squares. In the evening you te
 
 ## How it works
 
-- **A flower for every day.** Five moods and twelve shades make sixty flowers. The beds hold the last nine days; the rest is in the calendar of the book.
+- **A flower for every day.** Eight moods and twelve shades make ninety-six flowers. The beds hold the last nine days; the rest is in the calendar of the book.
 - **A walk and a postcard.** After you tell about the day, your companion goes for a walk in the valley and brings a postcard in the morning: who it met, what it found and which day of your diary it remembered. A day with a diary line sends it further, where hats and garden things turn up.
 - **Guests.** 300 garden folk in 15 families, each with a gift: one sits with you on sad days, another lets you rest, a third comes for days with people. They come for the kind of week you had, so one mark can't call them. Until the day is told a guest is a silhouette with a riddle. Invite it to live in the valley, or let it go.
 - **Trust.** Days together and favourite treats grow trust. Each level opens a chapter of a resident's story, and a friend builds itself one of 100 little houses in the valley.
