@@ -17,15 +17,17 @@ import app.bloomling.domain.tr
 import app.bloomling.store
 import app.bloomling.ui.kit.Art
 import java.time.LocalDate
+import java.time.LocalTime
 
-/** The companion on the home screen and six flowers: a tap on one opens the mark with that mood. */
+/** The companion on the home screen and eight flowers: a tap on one opens the mark with that mood. */
 class Widget : AppWidgetProvider() {
     override fun onUpdate(ctx: Context, mgr: AppWidgetManager, ids: IntArray) {
         for (id in ids) mgr.updateAppWidget(id, views(ctx))
     }
 
     companion object {
-        private val BUTTONS = listOf(R.id.w_joy to Mood.JOY, R.id.w_calm to Mood.CALM, R.id.w_sad to Mood.SAD, R.id.w_anxious to Mood.ANXIOUS, R.id.w_angry to Mood.ANGRY, R.id.w_apathy to Mood.APATHY)
+        private val BUTTONS = listOf(R.id.w_joy to Mood.JOY, R.id.w_calm to Mood.CALM, R.id.w_love to Mood.LOVE, R.id.w_spark to Mood.SPARK,
+            R.id.w_sad to Mood.SAD, R.id.w_anxious to Mood.ANXIOUS, R.id.w_angry to Mood.ANGRY, R.id.w_apathy to Mood.APATHY)
 
         fun refresh(ctx: Context) {
             val mgr = AppWidgetManager.getInstance(ctx) ?: return
@@ -52,8 +54,8 @@ class Widget : AppWidgetProvider() {
             val marked = w.flower(today)
             v.setTextViewText(R.id.w_text, when {
                 marked != null -> tr("Сегодня: ", "Today: ") + marked.mood.title.lowercase()
-                buddy != null -> Engine.question(w, today)
-                else -> tr("Как ты?", "How are you?")
+                // over the flowers of the moods the companion asks about the mood, by the hour (#16)
+                else -> Engine.greet(LocalTime.now().hour)
             })
             v.setOnClickPendingIntent(R.id.w_pet, open(ctx, 10, "mark"))
             for ((i, p) in BUTTONS.withIndex()) v.setOnClickPendingIntent(p.first, open(ctx, 11 + i, "mood:${p.second.name}"))

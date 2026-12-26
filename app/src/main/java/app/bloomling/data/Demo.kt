@@ -54,7 +54,9 @@ object Demo {
                 in 0.18f..0.30f -> Mood.ANXIOUS
                 in 0.30f..0.34f -> Mood.ANGRY
                 in 0.34f..0.39f -> Mood.APATHY
-                in 0.36f..0.66f -> Mood.CALM
+                in 0.36f..0.58f -> Mood.CALM
+                in 0.58f..0.68f -> Mood.LOVE
+                in 0.80f..0.92f -> Mood.SPARK
                 else -> Mood.JOY
             }
             val shade = Shade.entries[rnd.nextInt(Shade.entries.size)]

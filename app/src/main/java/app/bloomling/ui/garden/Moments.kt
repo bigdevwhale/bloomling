@@ -211,12 +211,16 @@ private fun Postcard(w: World, wk: Walk, today: Long, store: Store) {
             }
         }
     }
-    Engine.memory(w, today)?.let { m ->
+    // picked once: asking to forget it must not bring up another day
+    remember(today) { Engine.memory(w, today) }?.let { m ->
+        val off = m.day in w.forgot
         Spacer(Modifier.height(10.dp))
-        Text(tr("А ещё вспомнилось: ${date(m.day, today)} в дневнике было «${m.note.trimEnd('.')}». Помнишь тот день?",
+        Text(if (off) tr("Хорошо, об этом дне больше не напомню.", "All right, I won't bring that day up again.")
+            else tr("А ещё вспомнилось: ${date(m.day, today)} в дневнике было «${m.note.trimEnd('.')}». Помнишь тот день?",
             "And I remembered: on ${date(m.day, today)} the diary said «${m.note.trimEnd('.')}». Remember that day?"),
             style = T.italic.copy(color = C.ink), textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().paper(14.dp).padding(12.dp))
+        Link(if (off) tr("Вернуть", "Undo") else tr("Больше не вспоминать этот день", "Don't bring this day up again"), color = C.ink2) { store.forget(m.day, !off) }
     }
-    Spacer(Modifier.height(14.dp))
+    Spacer(Modifier.height(10.dp))
     Btn(tr("Спасибо!", "Thank you!"), Modifier.fillMaxWidth()) { store.walkBack() }
 }

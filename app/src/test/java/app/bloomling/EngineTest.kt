@@ -155,4 +155,56 @@ class EngineTest {
         w = Engine.placeDecor(w, "decor_1", null)
         assertTrue(w.placed.isEmpty())
     }
+
+    /** The walk recalls only good days, and never one the user asked to leave alone (#18). */
+    @Test fun memoryIsKind() {
+        fun m(id: Long, day: Long, mood: Mood, note: String) = Mark(id, day, Engine.at(day, 600), mood, Shade.TENDER, note = note)
+        val bad = World(marks = listOf(m(1, today - 11, Mood.ANGRY, "всё плохо"), m(2, today - 12, Mood.CALM, "сначала ничего"), m(3, today - 12, Mood.ANGRY, "а потом"), m(4, today - 12, Mood.ANGRY, "")))
+        assertEquals(null, Engine.memory(bad, today))
+        val w = bad.copy(marks = bad.marks + m(5, today - 20, Mood.LOVE, "гуляли у реки"))
+        assertEquals(5L, Engine.memory(w, today)!!.id)
+        val off = Engine.forget(w, today - 20, true)
+        assertEquals(null, Engine.memory(off, today))
+        assertTrue(Engine.letter(off, today).letters.isEmpty())
+        assertEquals(5L, Engine.memory(Engine.forget(off, today - 20, false), today)!!.id)
+    }
+
+    /** Nobody is asked in the morning how the day went (#16). */
+    @Test fun greetsByTheHour() {
+        val evening = Engine.greet(20)
+        for (h in 5..16) assertTrue(Engine.greet(h) != evening)
+        for (h in listOf(17, 23, 0, 4)) assertEquals(evening, Engine.greet(h))
+    }
+
+    /** Every mood, the new ones too, has its flowers, its bud, its feelings and every gift's replies (#19). */
+    @Test fun moodsAreWhole() {
+        assertEquals(4, Mood.entries.count { it.good })
+        assertEquals(Mood.entries.size, Mood.entries.map { app.bloomling.domain.Flowers.bud(it) }.toSet().size)
+        val res = java.io.File("src/main/res/drawable-nodpi")
+        for (m in Mood.entries) {
+            for (s in Shade.entries) {
+                assertTrue(app.bloomling.domain.Flowers.name(m, s).isNotBlank())
+                assertTrue(java.io.File(res, app.bloomling.domain.Flowers.pic(m, s) + ".webp").exists())
+            }
+            assertTrue(java.io.File(res, app.bloomling.domain.Flowers.bud(m) + ".webp").exists())
+            assertEquals(4, app.bloomling.domain.Flowers.FIT.getValue(m).size)
+            assertTrue(app.bloomling.domain.Feelings.of(m).size >= 7)
+        }
+        val gifts = kotlinx.serialization.json.Json.parseToJsonElement(java.io.File("src/main/assets/catalog.json").readText())
+            .let { it as kotlinx.serialization.json.JsonObject }.getValue("gifts") as kotlinx.serialization.json.JsonArray
+        for (g in gifts) {
+            val react = (g as kotlinx.serialization.json.JsonObject).getValue("react") as kotlinx.serialization.json.JsonObject
+            for (m in Mood.entries) assertTrue(m.name, (react.getValue(m.name) as kotlinx.serialization.json.JsonArray).size >= 3)
+        }
+    }
+
+    /** In the valley no neighbour stands before somebody else's house (#17). */
+    @Test fun housesAreInSight() {
+        val tall = 1672f / 941f
+        for ((i, h) in app.bloomling.ui.valley.HOUSES.withIndex()) for ((j, r) in app.bloomling.ui.valley.SPOTS.withIndex()) if (i != j) {
+            val apartX = kotlin.math.abs(h.first - r.first) >= (0.15f + 0.175f) / 2 - 0.005f
+            val apartY = h.second <= r.second - 0.215f / tall + 0.005f || h.second - 0.15f / tall >= r.second - 0.005f
+            assertTrue("house $i, resident $j", apartX || apartY)
+        }
+    }
 }

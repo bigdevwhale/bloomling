@@ -70,11 +70,30 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
 
-/** Six moods share a row: a long name («Спокойствие») gets a slightly smaller type so it is not cut. */
-internal val Mood.fit: Float get() = if (title.length > 9) 0.8f else 1f
-
-/** The flower that stands for a mood in the picker: its first, most typical one. */
-private fun moodPic(m: Mood) = Flowers.pic(m, when (m) { Mood.JOY -> Shade.INSPIRED; Mood.CALM -> Shade.TENDER; Mood.SAD -> Shade.LAZY; Mood.ANXIOUS -> Shade.DREAMY; Mood.ANGRY -> Shade.TENDER; Mood.APATHY -> Shade.LAZY })
+/** The eight moods in two rows of four, the bright ones above (#19). Names keep whole on narrow screens and big type. */
+@Composable
+internal fun MoodPicker(picked: Mood?, onPick: (Mood) -> Unit) {
+    val big = androidx.compose.ui.platform.LocalDensity.current.fontScale.coerceAtLeast(1f)
+    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        for (row in Mood.entries.chunked(4)) Row(Modifier.fillMaxWidth()) {
+            for (m in row) {
+                val on = picked == m
+                Column(
+                    Modifier.weight(1f).clip(RoundedCornerShape(16.dp)).clickable { onPick(m) }
+                        .background(if (on) C.mood(m).copy(alpha = 0.2f) else androidx.compose.ui.graphics.Color.Transparent)
+                        .border(if (on) 1.5.dp else 0.dp, if (on) C.mood(m) else androidx.compose.ui.graphics.Color.Transparent, RoundedCornerShape(16.dp))
+                        .padding(vertical = 6.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                ) {
+                    Pic(Flowers.pic(m, Flowers.FIT.getValue(m).first()), Modifier.size(58.dp))
+                    val k = (if (m.title.length > 9) 0.92f else 1f) / if (big > 1.1f) big / 1.1f else 1f
+                    Text(m.title, style = T.tiny.copy(color = C.ink, fontSize = T.tiny.fontSize * k), textAlign = TextAlign.Center, maxLines = 1, softWrap = false,
+                        overflow = androidx.compose.ui.text.style.TextOverflow.Visible)
+                }
+            }
+        }
+    }
+}
 
 /** Saves a photo into filesDir/photos, at most 1600 px on the long side. */
 internal fun keepPhoto(store: Store, src: () -> java.io.InputStream?, name: String): String? = runCatching {
@@ -126,21 +145,7 @@ fun BoxScope.MarkSheet(w: World, store: Store) {
     Sheet(open, ::close, scroll = true) {
         Text(if (editing != null) tr("Отметка", "The mark") else tr("Как ты сейчас?", "How are you now?"), style = T.title)
         Spacer(Modifier.height(10.dp))
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-            for (m in Mood.entries) {
-                val on = mood == m
-                Column(
-                    Modifier.weight(1f).clip(RoundedCornerShape(16.dp)).clickable { mood = m }
-                        .background(if (on) C.mood(m).copy(alpha = 0.2f) else androidx.compose.ui.graphics.Color.Transparent)
-                        .border(if (on) 1.5.dp else 0.dp, if (on) C.mood(m) else androidx.compose.ui.graphics.Color.Transparent, RoundedCornerShape(16.dp))
-                        .padding(vertical = 6.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                ) {
-                    Pic(moodPic(m), Modifier.size(52.dp))
-                    Text(m.title, style = T.tiny.copy(color = C.ink, fontSize = T.tiny.fontSize * m.fit), textAlign = TextAlign.Center, maxLines = 1, softWrap = false)
-                }
-            }
-        }
+        MoodPicker(mood) { mood = it }
         Section(tr("Оттенок", "Shade"))
         Wrap(gap = 6.dp) {
             for (s in Shade.entries) Chip(s.title, shade == s, tint = mood?.let { C.mood(it) } ?: C.moss) { shade = s }

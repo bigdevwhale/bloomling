@@ -51,6 +51,10 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInRoot
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import app.bloomling.data.Store
 import app.bloomling.domain.Engine
@@ -158,11 +162,14 @@ fun GardenScreen(store: Store, w: World) {
     LaunchedEffect(away) { if (away && !Still.on) delay(2600); gone = away }
     // the question of the day waits for its answer, whatever else was told (#12)
     val asked = buddy != null && w.answerOn(today) == null
+    // where the buttons begin: the companion and the guest stand above them on any screen (#20)
+    var bar by remember { mutableStateOf<Dp?>(null) }
+    val density = LocalDensity.current
     Box(Modifier.fillMaxSize().then(swipe)) {
         Scene("garden_${season.key}") {
             Bed(w, store, today)
-            w.guest?.let { g -> Guest(g.species, Engine.guestHidden(w)) }
-            if (buddy != null) Companion(w, buddy.species, buddy.hat, today, away)
+            w.guest?.let { g -> Guest(g.species, Engine.guestHidden(w), bar) }
+            if (buddy != null) Companion(w, buddy.species, buddy.hat, today, away, bar)
             if (Ui.planting) w.flower(today)?.let { Planting(it, stage, r?.dew ?: 0) }
         }
         Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().padding(horizontal = 14.dp, vertical = 8.dp)) {
@@ -201,7 +208,7 @@ fun GardenScreen(store: Store, w: World) {
                 if (asked) Reply(tr("Ответить на вопрос дня", "Answer today's question")) { Ui.answering = today }
             }
             if (Ui.placing != null) Placing(w, store)
-            else if (r == null && !Ui.planting) Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.Bottom) {
+            else if (r == null && !Ui.planting) Row(Modifier.fillMaxWidth().onGloballyPositioned { bar = with(density) { it.positionInRoot().y.toDp() } }, horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.Bottom) {
                 Tool(Ic.BOOK, tr("Книга", "Book")) { store.bump("book"); Ui.go(Screen.Book) }
                 Tool(Ic.SHOP, tr("Лавка", "Shop")) { Ui.go(Screen.Shop) }
                 Btn(if (told) tr("Ещё о дне", "More") else tr("Рассказать\nо дне", "Tell about\nthe day"), Modifier.widthIn(min = 118.dp).padding(bottom = 16.dp)) { Ui.marking = true }
@@ -379,11 +386,11 @@ private fun SceneScope.Planting(m: Mark, stage: Int, dew: Int) {
 }
 
 @Composable
-private fun SceneScope.Guest(species: String, hidden: Boolean) {
+private fun SceneScope.Guest(species: String, hidden: Boolean, bar: Dp?) {
     val s = w(GW)
     val t = if (Still.on) null else rememberInfiniteTransition(label = "guest")
     val bob = t?.animateFloat(0f, -6f, infiniteRepeatable(tween(900), RepeatMode.Reverse), label = "bob")
-    At(GX, GY, s) {
+    At(GX, upTo(GY, bar), s) {
         Box(Modifier.size(s).clickable { if (hidden) Ui.riddle = true else Ui.guestOpen = true }) {
             Critter(species, Pose.SIT, s, flip = true, silhouette = hidden, alpha = if (hidden) 0.85f else 1f)
             Box(Modifier.align(Alignment.TopEnd).offset(y = (bob?.value ?: 0f).dp).size(26.dp).card(13.dp), contentAlignment = Alignment.Center) {
@@ -394,13 +401,14 @@ private fun SceneScope.Guest(species: String, hidden: Boolean) {
 }
 
 @Composable
-private fun SceneScope.Companion(w: World, species: String, hat: String, today: Long, away: Boolean) {
+private fun SceneScope.Companion(w: World, species: String, hat: String, today: Long, away: Boolean, bar: Dp?) {
     val s = w(BW)
+    val by = upTo(BY, bar)
     val r = Ui.reaction
     val pose = when { r != null && !Ui.planting -> r.pose; Ui.planting -> Pose.HAPPY; night() -> Pose.ASLEEP; else -> Pose.SIT }
     // leaving for the walk: it walks off to the right
     val gone by animateDpAsState(if (away) screenW else 0.dp, tween(if (Still.on) 0 else 2600), label = "walk")
-    if (gone < screenW) At(BX, BY, s) {
+    if (gone < screenW) At(BX, by, s) {
         Box(Modifier.offset(x = gone).size(s).clickable(remember { MutableInteractionSource() }, null) { Ui.pet = w.companion.takeIf { w.pet(it) != null } ?: w.buddy?.id }) {
             Critter(species, pose, s, hat = hat)
         }
@@ -408,28 +416,32 @@ private fun SceneScope.Companion(w: World, species: String, hat: String, today: 
     if (away) return
     // what the companion says: its answer after a mark, a letter, or the question of the day until it is told
     val letter = w.letters.lastOrNull { !it.read }
+    // by day, before anything is told, it simply greets (#16); its question of the day comes after that, or in the evening
+    val greeting = w.marksOn(today).isEmpty() && w.answerOn(today) == null && LocalTime.now().hour in 6..16
     val bubble: String? = when {
         Ui.planting -> null
         Ui.say != null -> Ui.say
         r != null -> null
         letter != null -> tr("У меня для тебя весточка.", "I have a letter for you.")
+        greeting -> Engine.greet(LocalTime.now().hour)
         w.answerOn(today) != null -> null
         pose == Pose.ASLEEP -> tr("Вопрос дня ждёт ответа.", "The question of the day is waiting.")
         else -> Engine.question(w, today)
     }
     val asking = bubble != null && Ui.say == null && letter == null
     if (bubble != null) {
-        Column(Modifier.fillMaxWidth().offset(y = y(BY) - s - 8.dp).graphicsLayer { translationY = -size.height }, horizontalAlignment = Alignment.CenterHorizontally) {
+        Column(Modifier.fillMaxWidth().offset(y = y(by) - s - 8.dp).graphicsLayer { translationY = -size.height }, horizontalAlignment = Alignment.CenterHorizontally) {
             Row(
                 Modifier.padding(horizontal = 36.dp).widthIn(max = 320.dp).clip(RoundedCornerShape(18.dp)).card(18.dp, C.bubble)
-                    .clickable { if (Ui.say != null) return@clickable; if (letter != null) Ui.letter = letter.id else Ui.answering = today }
+                    .clickable { if (Ui.say != null) return@clickable; if (letter != null) Ui.letter = letter.id else if (greeting) Ui.marking = true else Ui.answering = today }
                     .padding(horizontal = 14.dp, vertical = 10.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 if (letter != null && Ui.say == null) { Pic("ic_letter", Modifier.size(28.dp)); Spacer(Modifier.width(8.dp)) }
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     Text(bubble, style = T.italic.copy(color = C.ink), textAlign = TextAlign.Center, maxLines = 5, overflow = TextOverflow.Ellipsis)
-                    if (asking) Reply(tr("Ответить", "Answer")) { Ui.answering = today }
+                    // a greeting has no button of its own: telling about the day is the big one right below
+                    if (asking && !greeting) Reply(tr("Ответить", "Answer")) { Ui.answering = today }
                 }
             }
             val help = r?.help

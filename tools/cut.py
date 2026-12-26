@@ -25,6 +25,39 @@ OUT = ROOT / "app" / "src" / "main" / "res" / "drawable-nodpi"
 MAX = 300
 
 
+# flowers that are magenta or pink themselves: the usual cleaning would wash them grey
+PINK = {"flowers_love", "flowers_spark", "stage_love", "stage_spark"}
+
+
+def key_pink(im):
+    """Cuts a pink figure out of the magenta: only the outer two pixels are touched, they take the colour from inside."""
+    arr = np.array(im.convert("RGBA"))
+    d = dist(arr)
+    lab, _ = ndimage.label(d < 60)
+    edge = set(np.unique(np.concatenate([lab[0], lab[-1], lab[:, 0], lab[:, -1]]))) - {0}
+    bg = np.isin(lab, list(edge))
+    lab2, n2 = ndimage.label(d < 32)   # gaps between stems
+    sizes = ndimage.sum(np.ones_like(lab2), lab2, range(n2 + 1))
+    bg |= np.isin(lab2, [k for k in range(1, n2 + 1) if sizes[k] >= 12])
+    # slivers between leaves are magenta mixed with ink: red and blue alike and strong, almost no green
+    r, g, b = (arr[..., i].astype(float) for i in range(3))
+    bg |= (b > r * 0.84) & (r > 140) & (g < r * 0.33)
+    band = ndimage.binary_dilation(bg, iterations=2) & ~bg
+    # and their darker rims, wherever they are
+    band |= ~bg & (b > r * 0.8) & (r > 85) & (g < r * 0.42) & ndimage.binary_dilation(bg, iterations=5)
+    solid = ~bg & ~band
+    _, (yy, xx) = ndimage.distance_transform_edt(~solid, return_indices=True)
+    inner = arr[yy, xx]
+    away = dist(inner)
+    out = arr.copy()
+    # how much of the pixel is the figure, by how far it has gone from magenta toward the colour inside
+    a = np.clip(d / np.maximum(away, 1), 0, 1)
+    for c in range(3):
+        out[..., c] = np.where(band, inner[..., c], arr[..., c])
+    out[..., 3] = np.where(bg, 0, np.where(band, a * 255, 255)).astype(np.uint8)
+    return Image.fromarray(out)
+
+
 def dist(arr):
     """How far each pixel is from pure magenta (0 = exactly #FF00FF)."""
     r, g, b = arr[..., 0].astype(float), arr[..., 1].astype(float), arr[..., 2].astype(float)
@@ -95,7 +128,7 @@ def border_clean(cell):
 
 
 def frames(sheet, cols, rows):
-    im = key(Image.open(sheet))
+    im = (key_pink if sheet.stem in PINK else key)(Image.open(sheet))
     w, h = im.size
     cw, ch = w / cols, h / rows
     out = []
@@ -155,6 +188,8 @@ def main():
         grid(f"flowers_{m}", 4, 3, [f"flower_{m}_{i}" for i in range(12)], 220, want)
     grid("stages", 4, 2, [f"stage_{i}" for i in range(8)], 200, want)
     grid("stage_apathy", 1, 1, ["stage_8"], 200, want)
+    grid("stage_love", 1, 1, ["stage_9"], 200, want)
+    grid("stage_spark", 1, 1, ["stage_10"], 200, want)
     grid("treats", 4, 3, [f"treat_{k}" for k, _ in TREATS], 160, want)
     grid("hats", 4, 4, [f"hat_{i}" for i in range(16)], 160, want)
     grid("tags", 4, 2, [f"tag_{k}" for k, _ in TAGS], 160, want)

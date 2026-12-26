@@ -111,4 +111,46 @@ class RenderGarden {
         rule.setContent { GardenTheme { Box(Modifier.fillMaxSize()) { val w by store.world.collectAsState(); GardenScreen(store, w) } } }
         rule.mainClock.advanceTimeBy(1500); save("f-roots")
     }
+
+    /** Eight moods, the full valley with every house, leafing through its cards, and the kind postcard (#17–#21). */
+    @Test fun second() {
+        val ctx = ApplicationProvider.getApplicationContext<App>()
+        val store = ctx.store
+        val today = store.today()
+        val demo = Demo.world(today) { sp -> ctx.resources.getIdentifier("sp_${sp}_0", "drawable", ctx.packageName) != 0 }
+        val full = demo.copy(walk = null, letters = emptyList(), pets = demo.pets.map { it.copy(house = true) })
+        store.replace(full)
+        rule.mainClock.autoAdvance = false
+        rule.setContent { GardenTheme { app.bloomling.ui.Root(store) } }
+        rule.mainClock.advanceTimeBy(1500); save("g0-garden")
+        Ui.marking = true; rule.mainClock.advanceTimeBy(1500); save("g1-moods")
+        Ui.home(); Ui.preset = Mood.SPARK; Ui.marking = true; rule.mainClock.advanceTimeBy(1500); save("g2-spark")
+        Ui.home(); Ui.editing = store.now().marks.last().id; Ui.marking = true; rule.mainClock.advanceTimeBy(1500); save("g3-edit")
+        Ui.home(); Ui.go(app.bloomling.ui.Screen.Valley); rule.mainClock.advanceTimeBy(1500); save("g4-valley")
+        Ui.pet = store.now().pets.first { it.area == 0 }.id; rule.mainClock.advanceTimeBy(1500); save("g5-card")
+        Ui.home(); store.replace(demo.copy(letters = emptyList())); rule.mainClock.advanceTimeBy(2500); save("g6-walk")
+    }
+
+    /** A small screen: the companion stands above the buttons (#20); the widget at its smallest and at a usual size (#19). */
+    @Test @Config(sdk = [34], qualifiers = "w360dp-h600dp-xhdpi") fun small() {
+        val ctx = ApplicationProvider.getApplicationContext<App>()
+        val store = ctx.store
+        val today = store.today()
+        store.replace(Demo.world(today) { sp -> ctx.resources.getIdentifier("sp_${sp}_0", "drawable", ctx.packageName) != 0 }.copy(walk = null, letters = emptyList()))
+        rule.mainClock.autoAdvance = false
+        rule.setContent { GardenTheme { app.bloomling.ui.Root(store) } }
+        rule.mainClock.advanceTimeBy(1500); save("h0-small")
+        Ui.marking = true; rule.mainClock.advanceTimeBy(1500); save("h1-moods"); Ui.home()
+        rule.runOnUiThread {
+            for ((n, w, h) in listOf(Triple("h2-widget", 250, 110), Triple("h3-widget", 340, 160))) {
+                val v = app.bloomling.widget.Widget.views(ctx).apply(ctx, android.widget.FrameLayout(ctx))
+                val d = ctx.resources.displayMetrics.density
+                fun px(x: Int) = android.view.View.MeasureSpec.makeMeasureSpec((x * d).toInt(), android.view.View.MeasureSpec.EXACTLY)
+                v.measure(px(w), px(h)); v.layout(0, 0, v.measuredWidth, v.measuredHeight)
+                val b = android.graphics.Bitmap.createBitmap(v.width, v.height, android.graphics.Bitmap.Config.ARGB_8888)
+                v.draw(android.graphics.Canvas(b))
+                File(out, "$n.png").outputStream().use { b.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it) }
+            }
+        }
+    }
 }

@@ -6,6 +6,29 @@ line "<!-- tg", then 2-4 short lines in Russian for users (what is new, what is 
 then close it like any HTML comment. The release notes carry it, and the chat bot posts those lines.
 -->
 
+## [1.5.0] - 2026-12-26
+
+### Added
+- **Two more bright moods, tenderness and inspiration (#19).** Now there are four bright and four heavy ones, in two rows. Each new mood has twelve flowers of its own, its finer feelings, and replies from every kind of resident. The home screen widget has all eight.
+- **Leafing through the residents (#21).** Swipe a resident's card sideways, or tap its arrows, to go to the next one; the valley behind follows to where it lives.
+- **«Don't bring this day up again» (#18)** under the memory on the walk's postcard, with a way to undo it. Letters leave such a day alone too.
+
+### Changed
+- **A greeting for the hour (#16).** In the morning and by day the companion, the reminder and the widget ask how you are; only in the evening, how the day was. By day the question of the day comes after the day's first flower.
+- **Only good days are remembered on the postcard (#18):** a line from a bad day no longer comes back by itself.
+
+### Fixed
+- **Houses in the valley are in sight (#17):** every resident and house has a spot of its own, and nobody stands before a neighbour's house.
+- **The companion stands above the buttons (#20)** on any screen, the guest too.
+- Long names of moods and shades are no longer cut.
+
+<!-- tg
+В «Палисаднике» два новых светлых настроения – нежность и вдохновение, у каждого двенадцать своих цветов.
+Карточки жильцов долины теперь листаются пальцем, а домики больше никто не загораживает.
+Открытка с прогулки вспоминает только хорошие дни, и любой день можно попросить больше не вспоминать.
+Утром спутник спрашивает «Как ты?», а «Как прошёл день?» – только вечером.
+-->
+
 ## [1.4.0] - 2026-12-22
 
 ### Added

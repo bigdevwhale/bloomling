@@ -88,8 +88,6 @@ import java.io.File
 
 /** Pictures an own thing of the day can wear; without one it is a paper label. */
 
-/** The flower that stands for a mood in the picker. */
-private fun moodFlower(m: Mood) = Flowers.pic(m, Flowers.FIT.getValue(m).first())
 
 /** The camera and the gallery for the photo of the day; each hands back the kept file's name. */
 @Composable
@@ -158,8 +156,8 @@ fun BoxScope.TalkSheet(w: World, store: Store) {
         if (step == 0) Tip("talk", tr("Цветок растёт по настроению. Остальное – по желанию.", "The flower grows from the mood. The rest is up to you."))
         // the companion, talking from the top of the sheet
         val line = when (step) {
-            0 -> if (day < today) tr("А как было вчера?", "And how was yesterday?") else tr("Как ты сегодня?", "How are you today?")
-            1 -> tr("А какая она – ", "And what kind of ") + (mood?.title?.lowercase() ?: "") + tr("?", "?")
+            0 -> if (day < today) tr("А как было вчера?", "And how was yesterday?") else Engine.greet(java.time.LocalTime.now().hour)
+            1 -> (if (mood == Mood.CALM || mood == Mood.SPARK) tr("А какое оно – ", "And what kind of ") else tr("А какая она – ", "And what kind of ")) + (mood?.title?.lowercase() ?: "") + tr("?", "?")
             2 -> said ?: if (day < today) tr("Что было во вчерашнем дне? Можно ничего не выбирать.", "What did yesterday have? Picking nothing is fine.")
                 else tr("Что было в дне? Можно ничего не выбирать.", "What did the day have? Picking nothing is fine.")
             else -> if (day < today) tr("Что записать о вчерашнем дне?", "What shall we write about yesterday?") else tr("Что записать об этом дне?", "What shall we write about today?")
@@ -174,15 +172,7 @@ fun BoxScope.TalkSheet(w: World, store: Store) {
             Column {
                 when (st) {
                     0 -> {
-                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                            for (m in Mood.entries) Column(
-                                Modifier.weight(1f).clip(RoundedCornerShape(16.dp)).clickable { mood = m; shade = null; step = 1 }.padding(vertical = 6.dp),
-                                horizontalAlignment = Alignment.CenterHorizontally,
-                            ) {
-                                Pic(moodFlower(m), Modifier.size(60.dp))
-                                Text(m.title, style = T.tiny.copy(color = C.ink, fontSize = T.tiny.fontSize * m.fit), textAlign = TextAlign.Center, maxLines = 1, softWrap = false, overflow = TextOverflow.Visible)
-                            }
-                        }
+                        MoodPicker(mood) { mood = it; shade = null; step = 1 }
                         // forgot last evening? the flower goes to yesterday's bed (#2)
                         Spacer(Modifier.height(10.dp))
                         DayChoice(w, today, day) { day = it }
@@ -321,7 +311,7 @@ private fun ShadeCard(m: Mood, s: Shade, on: Boolean, modifier: Modifier, onClic
         Pic(Flowers.pic(m, s), Modifier.size(52.dp))
         Spacer(Modifier.width(6.dp))
         Column(Modifier.weight(1f)) {
-            Text(s.title, style = T.ui.copy(fontWeight = FontWeight.SemiBold), maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(s.title, style = T.ui.copy(fontWeight = FontWeight.SemiBold, fontSize = T.ui.fontSize * if (s.title.length > 12) 0.88f else 1f), maxLines = 1, overflow = TextOverflow.Ellipsis)
             Text(Flowers.name(m, s), style = T.tiny, maxLines = 2)
         }
     }

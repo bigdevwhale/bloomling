@@ -14,6 +14,7 @@ import androidx.core.app.NotificationCompat
 import androidx.core.content.ContextCompat
 import app.bloomling.MainActivity
 import app.bloomling.R
+import app.bloomling.domain.Engine
 import app.bloomling.domain.World
 import app.bloomling.domain.tr
 import app.bloomling.store
@@ -49,8 +50,8 @@ class Remind : BroadcastReceiver() {
             val nm = ctx.getSystemService(NotificationManager::class.java) ?: return
             nm.createNotificationChannel(NotificationChannel(CHANNEL, tr("Цветок дня", "Flower of the day"), NotificationManager.IMPORTANCE_DEFAULT))
             val who = w.buddy?.name
-            val text = if (who != null) tr("$who ждёт у калитки. Как прошёл день?", "$who is waiting at the gate. How was the day?")
-            else tr("Как прошёл день?", "How was the day?")
+            val ask = Engine.greet(LocalDateTime.now().hour)
+            val text = if (who != null) tr("$who ждёт у калитки. ", "$who is waiting at the gate. ") + ask else ask
             val open = PendingIntent.getActivity(ctx, 0, Intent(ctx, MainActivity::class.java).putExtra("open", "mark").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP),
                 PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
             nm.notify(ID, NotificationCompat.Builder(ctx, CHANNEL)

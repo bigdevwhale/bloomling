@@ -2,10 +2,12 @@ package app.bloomling.domain
 
 import kotlinx.serialization.Serializable
 
-/** The five moods. Each has its family of flowers (and colours) in the garden. */
+/** The eight moods, four bright and four heavy (#19). Each has its family of flowers (and colours) in the garden. */
 enum class Mood(val ru: String, val en: String, val color: Long, val good: Boolean) {
     JOY("Радость", "Joy", 0xFFE0A93B, true),
     CALM("Спокойствие", "Calm", 0xFF7F9FC4, true),
+    LOVE("Нежность", "Tenderness", 0xFFDB8CA0, true),
+    SPARK("Вдохновение", "Inspiration", 0xFFB03A78, true),
     SAD("Грусть", "Sadness", 0xFF7FA38E, false),
     ANXIOUS("Тревога", "Anxiety", 0xFFA48CB8, false),
     ANGRY("Злость", "Anger", 0xFFC0574A, false),
@@ -228,6 +230,8 @@ data class World(
     val bouquets: List<Long> = emptyList(),
     /** Answers to the questions of the day, at most one a day (#12). */
     val answers: List<Answer> = emptyList(),
+    /** Days the user asked never to be reminded of (#18): no walk's postcard and no letter brings them back. */
+    val forgot: List<Long> = emptyList(),
     val nextId: Long = 1,
 ) {
     fun pet(id: Long) = pets.firstOrNull { it.id == id }
@@ -239,8 +243,8 @@ data class World(
     fun count(key: String) = counters[key] ?: 0
 }
 
-/** How bright a mood is, to weigh a day of several marks: joy +2, calm +1, sadness, anxiety and apathy −1, anger −2. */
-val Mood.score get() = when (this) { Mood.JOY -> 2; Mood.CALM -> 1; Mood.SAD, Mood.ANXIOUS, Mood.APATHY -> -1; Mood.ANGRY -> -2 }
+/** How bright a mood is, to weigh a day of several marks: joy and inspiration +2, calm and tenderness +1, sadness, anxiety and apathy −1, anger −2. */
+val Mood.score get() = when (this) { Mood.JOY, Mood.SPARK -> 2; Mood.CALM, Mood.LOVE -> 1; Mood.SAD, Mood.ANXIOUS, Mood.APATHY -> -1; Mood.ANGRY -> -2 }
 
 /**
  * The mark that stands for a day of several (#3): the mood most of them had; between moods as frequent, the one nearest

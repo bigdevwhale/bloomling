@@ -122,6 +122,7 @@ class Store(private val ctx: Context, private val scope: CoroutineScope) {
     fun moveDecor(item: String, x: Float, y: Float) = update { Engine.moveDecor(it, item, x, y) }
     fun readLetter(id: Long) = update { Engine.tick(Engine.readLetter(it, id, today()), today()) }
     fun press(day: Long) = update { Engine.tick(Engine.press(it, day, today()), today()) }
+    fun forget(day: Long, yes: Boolean) = update { Engine.forget(it, day, yes) }
     fun walkBack() = update { Engine.tick(Engine.walkBack(it), today()) }
     fun addOwn(t: app.bloomling.domain.OwnTag) = update { Engine.addOwn(it, t) }
     fun dropOwn(name: String) = update { Engine.dropOwn(it, name) }

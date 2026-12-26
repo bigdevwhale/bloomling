@@ -164,6 +164,35 @@ FLOWERS = {
         "a dried grey-blue sea holly head",
         "a silver dusty miller plant with soft felted leaves",
     ]),
+    # tenderness and inspiration (#19): two more bright moods, so they are as many as the heavy ones
+    "love": ("blush pink, dusty rose and cream", [
+        "a lush pink peony whose heavy head nods lazily to one side",
+        "a soft blush-pink ranunculus",
+        "an upright young twig of pale pink cherry blossom",
+        "an arching stem of pink bleeding heart with its row of small hanging blooms",
+        "a tall upright pink hollyhock",
+        "a pale pink tulip with its head bowed low",
+        "a single pink magnolia bloom on a short bare stem",
+        "a small bunch of pink sweet william",
+        "a tall proud pink foxtail lily spike",
+        "a pink Japanese anemone leaning to the side",
+        "a wild pink dog-rose stem with small thorns",
+        "a pale pink astrantia with its papery star collar",
+    ]),
+    "spark": ("deep fuchsia and plum-magenta with small golden centres", [
+        "a big fuchsia hibiscus bloom nodding lazily to one side",
+        "a magenta cyclamen with swept-back petals",
+        "a purple passion flower with its ring of fine threads",
+        "a fuchsia plant with several dancing hanging bells",
+        "a tall upright magenta fireweed spike",
+        "a magenta cosmos with its head bowed",
+        "a single stem of a magenta orchid with one bloom",
+        "a small bunch of magenta zinnias with golden centres",
+        "a tall proud plum-magenta lupin",
+        "a shaggy magenta bee-balm flower with ragged petals",
+        "a spiky globe artichoke in purple flower",
+        "a nodding chequered plum snake's-head fritillary",
+    ]),
 }
 
 
@@ -367,6 +396,8 @@ for s in species():
 for m in FLOWERS:
     JOBS["flowers_" + m] = flowers(m)
 JOBS["stage_apathy"] = sheet("one small growth stage of a garden plant for a cosy mood-diary app.", ["a closed flower bud on a green stem, faded pale grey-beige tip, from a small mound of soil"], 1, 1)
+JOBS["stage_love"] = sheet("one small growth stage of a garden plant for a cosy mood-diary app.", ["a closed flower bud on a green stem, soft blush-pink tip, from a small mound of soil"], 1, 1)
+JOBS["stage_spark"] = sheet("one small growth stage of a garden plant for a cosy mood-diary app.", ["a closed flower bud on a green stem, deep fuchsia tip, from a small mound of soil"], 1, 1)
 JOBS["stages"] = sheet("a sheet of eight small growth stages of garden plants for a cosy mood-diary app.", STAGES, 4, 2)
 JOBS["treats"] = sheet("a sheet of twelve small treats for little garden folk.", [t for _, t in TREATS], 4, 3)
 JOBS["hats"] = sheet("a sheet of sixteen tiny hats and head decorations for little garden folk, each shown alone, front view.", HATS, 4, 4)

@@ -68,7 +68,7 @@ Also no fur, no animal ears, snouts, beaks, paws, tails or wings – the folk ar
 
 ### Conditions (cond) – evaluated on the LAST 7 DAYS
 Clauses joined by « & » (all must hold). Counts are numbers of DAYS (a day counts once even with several marks).
-- `mood:SAD>=3` – days where any mark had that mood. Moods: JOY CALM SAD ANXIOUS ANGRY
+- `mood:SAD>=3` – days where any mark had that mood. Moods: JOY CALM LOVE SPARK SAD ANXIOUS ANGRY APATHY
 - `shade:LAZY>=2` – days with that shade. Shades: LAZY TENDER DREAMY PLAYFUL INSPIRED TIRED LONELY GRATEFUL PROUD LOST PRICKLY THOUGHTFUL
 - `tag:PEOPLE>=3` – days with that tag. Tags: SLEPT PEOPLE WORK MOVE OUTSIDE CREATE HOME UNWELL
 - `energy<=2` / `energy>=4` – the average energy of the week's marks
@@ -105,7 +105,7 @@ NO faces, NO text. Each house different. ~6–7 houses per gift, fitting the gif
   "questions": [ {"ru": "Что сегодня можно было не делать?", "en": "..."} ],    // 30 questions of the day
   "help": [ {"ru": "Полежи десять минут, ничего не делая. Я посторожу.", "en": "..."} ],   // 8 tiny actions for a hard day, said by the companion
   "react": {                                                                    // what the companion says after a mark, 3 per mood
-     "JOY": [ {"ru": "...", "en": "..."} ], "CALM": [...], "SAD": [...], "ANXIOUS": [...], "ANGRY": [...]
+     "JOY": [ {"ru": "...", "en": "..."} ], "CALM": [...], "LOVE": [...], "SPARK": [...], "SAD": [...], "ANXIOUS": [...], "ANGRY": [...], "APATHY": [...]
   },
   "letter": [ {"ru": "Смотри, что у меня есть. Это было {date}.", "en": "Look what I kept. It was {date}."} ]  // 3 intros for a letter from a good day; {date} is replaced
 }

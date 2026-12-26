@@ -17,6 +17,17 @@ object Flowers {
             "Дельфиниум" to "Delphinium", "Пролеска" to "Bluebell", "Ирис" to "Iris", "Белый клевер" to "White clover",
             "Агапантус" to "Agapanthus", "Цикорий" to "Chicory", "Мордовник" to "Globe thistle", "Колокольчик" to "Harebell",
         ),
+        Mood.LOVE to listOf(
+            "Сонный пион" to "Drowsy peony", "Ранункулюс" to "Ranunculus", "Ветка вишни" to "Cherry twig",
+            "Дицентра" to "Bleeding heart", "Мальва" to "Hollyhock", "Розовый тюльпан" to "Pink tulip", "Магнолия" to "Magnolia",
+            "Турецкая гвоздика" to "Sweet william", "Эремурус" to "Foxtail lily", "Японская анемона" to "Japanese anemone",
+            "Дикая роза" to "Dog rose", "Астранция" to "Astrantia",
+        ),
+        Mood.SPARK to listOf(
+            "Гибискус" to "Hibiscus", "Цикламен" to "Cyclamen", "Страстоцвет" to "Passion flower", "Фуксия" to "Fuchsia",
+            "Иван-чай" to "Fireweed", "Космея" to "Cosmos", "Орхидея" to "Orchid", "Цинния" to "Zinnia", "Люпин" to "Lupin",
+            "Монарда" to "Bee balm", "Цветущий артишок" to "Artichoke in flower", "Рябчик" to "Fritillary",
+        ),
         Mood.SAD to listOf(
             "Кактус-бочонок" to "Barrel cactus", "Кактус с розовым цветком" to "Cactus in bloom", "Лунный кактус" to "Moon cactus",
             "Заячьи ушки" to "Bunny-ear cactus", "Кактус-свеча" to "Column cactus", "Алоэ" to "Aloe", "Крошка-кактус" to "Tiny cactus",
@@ -47,7 +58,9 @@ object Flowers {
     /** Both names, Russian and English. */
     fun names(m: Mood, s: Shade): Pair<String, String> = NAMES.getValue(m)[s.ordinal]
     fun pic(m: Mood, s: Shade) = "flower_${m.sheet}_${s.ordinal}"
-    fun bud(m: Mood) = if (m == Mood.APATHY) "stage_8" else "stage_${2 + m.ordinal}"
+    fun bud(m: Mood) = "stage_" + when (m) {
+        Mood.JOY -> 2; Mood.CALM -> 3; Mood.SAD -> 4; Mood.ANXIOUS -> 5; Mood.ANGRY -> 6; Mood.APATHY -> 8; Mood.LOVE -> 9; Mood.SPARK -> 10
+    }
     const val SPROUT = "stage_0"
     const val SEEDLING = "stage_1"
     const val SOIL = "stage_7"
@@ -60,6 +73,8 @@ object Flowers {
     val FIT: Map<Mood, List<Shade>> = mapOf(
         Mood.JOY to listOf(Shade.INSPIRED, Shade.PLAYFUL, Shade.GRATEFUL, Shade.PROUD),
         Mood.CALM to listOf(Shade.TENDER, Shade.LAZY, Shade.DREAMY, Shade.THOUGHTFUL),
+        Mood.LOVE to listOf(Shade.TENDER, Shade.GRATEFUL, Shade.DREAMY, Shade.PLAYFUL),
+        Mood.SPARK to listOf(Shade.INSPIRED, Shade.PLAYFUL, Shade.PROUD, Shade.DREAMY),
         Mood.SAD to listOf(Shade.TIRED, Shade.LONELY, Shade.TENDER, Shade.LOST),
         Mood.ANXIOUS to listOf(Shade.LOST, Shade.PRICKLY, Shade.TIRED, Shade.THOUGHTFUL),
         Mood.ANGRY to listOf(Shade.PRICKLY, Shade.TIRED, Shade.PROUD, Shade.LONELY),

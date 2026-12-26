@@ -63,6 +63,8 @@ object Engine {
     private val PULL = mapOf(
         Mood.JOY to listOf(Gift.THANKS, Gift.PLAY, Gift.PEOPLE, Gift.DREAM, Gift.MAKE),
         Mood.CALM to listOf(Gift.QUIET, Gift.THOUGHT, Gift.WONDER, Gift.MAKE),
+        Mood.LOVE to listOf(Gift.KIND, Gift.PEOPLE, Gift.THANKS, Gift.MEMORY),
+        Mood.SPARK to listOf(Gift.MAKE, Gift.DREAM, Gift.WONDER, Gift.COURAGE, Gift.PLAY),
         Mood.SAD to listOf(Gift.REST, Gift.KIND, Gift.MEMORY, Gift.QUIET),
         Mood.ANXIOUS to listOf(Gift.WORRY, Gift.QUIET, Gift.BODY, Gift.COURAGE),
         Mood.ANGRY to listOf(Gift.STEAM, Gift.BODY, Gift.COURAGE, Gift.PLAY),
@@ -85,6 +87,13 @@ object Engine {
     fun at(day: Long, min: Int) = LocalDate.ofEpochDay(day).atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli() + min * 60_000L
 
     // ——— the companion ———
+
+    /** A greeting for the hour (#16): nobody can tell in the morning how the day went. */
+    fun greet(hour: Int) = when (hour) {
+        in 5..11 -> tr("Как ты?", "How are you?")
+        in 12..16 -> tr("Как настроение?", "How are you feeling?")
+        else -> tr("Как прошёл день?", "How was the day?")
+    }
 
     /** The question of the day, asked by the companion. */
     fun question(w: World, day: Long): String {
@@ -238,12 +247,15 @@ object Engine {
         return earn(got.copy(walk = null), 3)
     }
 
-    /** A line from the diary of some time ago, for the companion to remember on its way back. */
+    /** A line of a good day some time ago, for the companion to remember on its way back; bad days are left alone (#18). */
     fun memory(w: World, today: Long): Mark? {
-        val old = w.marks.filter { it.note.isNotBlank() && it.day <= today - 7 }
+        val old = w.marks.filter { it.note.isNotBlank() && it.day <= today - 7 && it.mood.good && it.day !in w.forgot && goodDay(w.marksOn(it.day)) }
         if (old.isEmpty()) return null
         return old[(rnd(today, 41) % old.size).toInt()]
     }
+
+    /** The user asked not to be reminded of [day] any more (#18), or changed their mind. */
+    fun forget(w: World, day: Long, yes: Boolean) = w.copy(forgot = if (yes) (w.forgot + day).distinct() else w.forgot - day)
 
     /** The flowers of the last bouquet: one per told day, the seven days up to [day]. */
     fun bouquetOf(w: World, day: Long): List<Mark> {
@@ -322,6 +334,7 @@ object Engine {
                 is Rule.Clause.Count -> when (c.what) {
                     "mood" -> when (Mood.valueOf(c.key)) {
                         Mood.JOY -> tr("радостные дни", "joyful days"); Mood.CALM -> tr("спокойные дни", "calm days")
+                        Mood.LOVE -> tr("дни нежности", "tender days"); Mood.SPARK -> tr("дни вдохновения", "inspired days")
                         Mood.SAD -> tr("грустные дни", "sad days"); Mood.ANXIOUS -> tr("тревожные дни", "anxious days")
                         Mood.ANGRY -> tr("злые дни", "angry days"); Mood.APATHY -> tr("дни апатии", "days of apathy")
                     }
@@ -487,8 +500,8 @@ object Engine {
         val last = w.letters.maxOfOrNull { it.day } ?: Long.MIN_VALUE
         if (today - last < 3) return w
         val sent = w.letters.map { it.mark }.toSet()
-        val pool = w.marks.filter { it.day <= today - 14 && goodForLetter(it) && it.id !in sent }
-            .ifEmpty { w.marks.filter { it.day <= today - 14 && goodForLetter(it) } }
+        val fit = w.marks.filter { it.day <= today - 14 && goodForLetter(it) && it.day !in w.forgot }
+        val pool = fit.filter { it.id !in sent }.ifEmpty { fit }
         if (pool.isEmpty()) return w
         val m = pool[(rnd(today, 3) % pool.size).toInt()]
         val from = w.buddy?.species.orEmpty()

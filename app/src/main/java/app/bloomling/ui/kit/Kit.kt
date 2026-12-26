@@ -180,9 +180,9 @@ fun TopBar(title: String = "", sub: String = "", right: @Composable () -> Unit =
     }
 }
 
-/** A page from below over a dim scrim. Back or a tap on the scrim closes it. */
+/** A page from below over a dim scrim. Back or a tap on the scrim closes it. Another [page] in it starts from its top. */
 @Composable
-fun BoxScope.Sheet(open: Boolean, onClose: () -> Unit, scroll: Boolean = false, content: @Composable ColumnScope.() -> Unit) {
+fun BoxScope.Sheet(open: Boolean, onClose: () -> Unit, scroll: Boolean = false, page: Any? = null, content: @Composable ColumnScope.() -> Unit) {
     if (open) BackHandler(onBack = onClose)
     AnimatedVisibility(open, enter = fadeIn(), exit = fadeOut()) {
         Box(Modifier.fillMaxSize().background(C.scrim).clickable(remember { MutableInteractionSource() }, null, onClick = onClose))
@@ -199,7 +199,7 @@ fun BoxScope.Sheet(open: Boolean, onClose: () -> Unit, scroll: Boolean = false, 
                 .border(1.dp, C.edge, RoundedCornerShape(topStart = 26.dp, topEnd = 26.dp))
                 .clickable(remember { MutableInteractionSource() }, null) {}
                 .navigationBarsPadding()
-                .then(if (scroll) Modifier.verticalScroll(rememberScrollState()) else Modifier)
+                .then(if (scroll) Modifier.verticalScroll(remember(page) { androidx.compose.foundation.ScrollState(0) }) else Modifier)
                 .padding(start = 20.dp, end = 20.dp, top = 10.dp, bottom = 16.dp),
         ) {
             Box(Modifier.align(Alignment.CenterHorizontally).width(42.dp).height(4.dp).clip(CircleShape).background(C.edge))

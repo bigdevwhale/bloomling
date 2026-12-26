@@ -190,6 +190,34 @@
      "en": "Shall we sit a while? Sometimes thoughts come on their own."
     }
    ],
+   "LOVE": [
+    {
+     "ru": "Тепло внутри. Такие минуты не нужно объяснять.",
+     "en": "Warm inside. Moments like this need no explaining."
+    },
+    {
+     "ru": "Нежность – тоже способ понимать.",
+     "en": "Tenderness is a way of understanding too."
+    },
+    {
+     "ru": "О ком сейчас думается так хорошо?",
+     "en": "Who are you thinking of so fondly?"
+    }
+   ],
+   "SPARK": [
+    {
+     "ru": "Сколько идей сразу! Запишем самую смелую?",
+     "en": "So many ideas at once! Shall we write down the boldest?"
+    },
+    {
+     "ru": "Мысли сегодня летают. Люблю такие дни.",
+     "en": "Thoughts are flying today. I love days like this."
+    },
+    {
+     "ru": "Кажется, в голове что-то зажглось.",
+     "en": "Something just lit up in your head, I think."
+    }
+   ],
    "SAD": [
     {
      "ru": "Грустно – значит, что-то важно. Я рядом.",
@@ -451,6 +479,34 @@
     {
      "ru": "Хорошо, когда можно просто быть.",
      "en": "It's nice when you can just be."
+    }
+   ],
+   "LOVE": [
+    {
+     "ru": "Как тепло. Есть кому сказать за это спасибо?",
+     "en": "How warm. Is there someone to thank for it?"
+    },
+    {
+     "ru": "Такое хочется беречь. Спасибо, что рассказываешь.",
+     "en": "That's worth cherishing. Thank you for telling me."
+    },
+    {
+     "ru": "Нежность и благодарность растут на одной грядке.",
+     "en": "Tenderness and gratitude grow in the same bed."
+    }
+   ],
+   "SPARK": [
+    {
+     "ru": "Вот это подъём! Спасибо этому дню.",
+     "en": "What a lift! Thanks to this day."
+    },
+    {
+     "ru": "Кто-то или что-то тебя зажгло. Скажем спасибо?",
+     "en": "Someone or something lit you up. Shall we say thanks?"
+    },
+    {
+     "ru": "Вдохновение – подарок без повода.",
+     "en": "Inspiration is a gift for no reason at all."
     }
    ],
    "SAD": [
@@ -716,6 +772,34 @@
      "en": "A calm day is already a rest."
     }
    ],
+   "LOVE": [
+    {
+     "ru": "Мягко, как под пледом. Побудем так ещё?",
+     "en": "Soft as under a blanket. Shall we stay like this a while?"
+    },
+    {
+     "ru": "Нежный день. Никуда не торопись.",
+     "en": "A tender day. No need to hurry."
+    },
+    {
+     "ru": "Хорошо отдыхать, когда на душе тепло.",
+     "en": "It's good to rest when you feel warm inside."
+    }
+   ],
+   "SPARK": [
+    {
+     "ru": "Какой заряд! Только не забудь потом передохнуть.",
+     "en": "What energy! Just remember to rest afterwards."
+    },
+    {
+     "ru": "Делай, пока делается. А я постелю тебе потом.",
+     "en": "Go while it flows. I'll make your bed for later."
+    },
+    {
+     "ru": "Вдохновение тоже любит выспавшихся.",
+     "en": "Inspiration likes the well-rested too."
+    }
+   ],
    "SAD": [
     {
      "ru": "Грустно. Можно лечь и ничего не делать – это тоже помогает.",
@@ -977,6 +1061,34 @@
     {
      "ru": "Ровно и тихо. Так тоже бывает.",
      "en": "Steady and quiet. Days like this happen too."
+    }
+   ],
+   "LOVE": [
+    {
+     "ru": "Когда тепло внутри, тревоге негде сесть.",
+     "en": "When it's warm inside, worry has nowhere to sit."
+    },
+    {
+     "ru": "Нежность тихая, но сильная. Держись за неё.",
+     "en": "Tenderness is quiet but strong. Hold on to it."
+    },
+    {
+     "ru": "Здесь спокойно и мягко. Побудь тут.",
+     "en": "It's calm and soft here. Stay a while."
+    }
+   ],
+   "SPARK": [
+    {
+     "ru": "Горят глаза – и бояться некогда.",
+     "en": "With eyes this bright there's no time to be afraid."
+    },
+    {
+     "ru": "Пробуй! А за «вдруг» присмотрю я.",
+     "en": "Go for it! I'll keep an eye on the what-ifs."
+    },
+    {
+     "ru": "Как легко стало. Запомним это чувство.",
+     "en": "How light it feels. Let's remember it."
     }
    ],
    "SAD": [
@@ -1242,6 +1354,34 @@
      "en": "Good. Let this day settle softly into memory."
     }
    ],
+   "LOVE": [
+    {
+     "ru": "Это тепло я положу в шкатулку, на самый верх.",
+     "en": "I'll put this warmth in my little box, right on top."
+    },
+    {
+     "ru": "Такие дни вспоминаются первыми.",
+     "en": "Days like this are the first to come back."
+    },
+    {
+     "ru": "Сохраню бережно, как письмо.",
+     "en": "I'll keep it carefully, like a letter."
+    }
+   ],
+   "SPARK": [
+    {
+     "ru": "Запомним, с чего всё началось?",
+     "en": "Shall we remember how it all began?"
+    },
+    {
+     "ru": "День, когда загорелось. Обязательно сберегу.",
+     "en": "The day it caught fire. I'll keep it for sure."
+    },
+    {
+     "ru": "Потом откроешь эту страницу – и снова захочется.",
+     "en": "You'll open this page one day and want it all again."
+    }
+   ],
    "SAD": [
     {
      "ru": "Грустно. У меня есть для тебя хорошие дни – когда захочется.",
@@ -1503,6 +1643,34 @@
     {
      "ru": "Спокойный день. Не забудь поесть горячего.",
      "en": "A calm day. Don't forget a hot meal."
+    }
+   ],
+   "LOVE": [
+    {
+     "ru": "Самое время кого-нибудь обнять. Можно и себя.",
+     "en": "A perfect time to hug someone. Yourself counts."
+    },
+    {
+     "ru": "От нежности и плечи опускаются.",
+     "en": "Tenderness makes even the shoulders drop."
+    },
+    {
+     "ru": "Тёплый день. Чувствуешь, как легко дышится?",
+     "en": "A warm day. Feel how easy it is to breathe?"
+    }
+   ],
+   "SPARK": [
+    {
+     "ru": "Прямо на месте не сидится! Пройдёмся?",
+     "en": "Can't sit still! Shall we walk?"
+    },
+    {
+     "ru": "Искры до кончиков пальцев. Здорово.",
+     "en": "Sparks right to the fingertips. Wonderful."
+    },
+    {
+     "ru": "Столько сил! Потянись – и вперёд.",
+     "en": "So much energy! Stretch, and off you go."
     }
    ],
    "SAD": [
@@ -1768,6 +1936,34 @@
      "en": "Steady and peaceful. I'm here if you want to chat."
     }
    ],
+   "LOVE": [
+    {
+     "ru": "Нежность любит, когда о ней говорят вслух. Скажешь кому-нибудь?",
+     "en": "Tenderness likes to be said aloud. Will you tell someone?"
+    },
+    {
+     "ru": "Хорошо, когда есть о ком так думать.",
+     "en": "It's good to have someone to feel this about."
+    },
+    {
+     "ru": "От твоего тепла и соседям теплее.",
+     "en": "Your warmth warms the neighbours too."
+    }
+   ],
+   "SPARK": [
+    {
+     "ru": "С кем поделишься идеей первым делом?",
+     "en": "Who will hear the idea first?"
+    },
+    {
+     "ru": "Горящие глаза заразительны. Проверим?",
+     "en": "Bright eyes are catching. Shall we test it?"
+    },
+    {
+     "ru": "Кто-то точно захочет присоединиться.",
+     "en": "Someone will surely want to join in."
+    }
+   ],
    "SAD": [
     {
      "ru": "Грустно. Я рядом и никуда не уйду.",
@@ -2029,6 +2225,34 @@
     {
      "ru": "Спокойный день – тоже победа.",
      "en": "A calm day is a win too."
+    }
+   ],
+   "LOVE": [
+    {
+     "ru": "Нежность – это тоже смелость.",
+     "en": "Tenderness takes courage too."
+    },
+    {
+     "ru": "Открытое сердце – самое храброе.",
+     "en": "An open heart is the bravest kind."
+    },
+    {
+     "ru": "Скажи тёплые слова вслух. Они того стоят.",
+     "en": "Say the warm words out loud. They're worth it."
+    }
+   ],
+   "SPARK": [
+    {
+     "ru": "Вот он, тот самый день! Начинаем?",
+     "en": "This is the day! Shall we start?"
+    },
+    {
+     "ru": "Первый шаг – прямо сейчас, пока горит.",
+     "en": "The first step, right now, while it burns."
+    },
+    {
+     "ru": "С таким настроем и гора – кочка.",
+     "en": "In this mood a mountain is a molehill."
     }
    ],
    "SAD": [
@@ -2294,6 +2518,34 @@
      "en": "A steady day. Plans grow from days like this."
     }
    ],
+   "LOVE": [
+    {
+     "ru": "Тихо и сладко, как перед хорошим сном.",
+     "en": "Quiet and sweet, like just before a good dream."
+    },
+    {
+     "ru": "О чём мечтается, когда так тепло?",
+     "en": "What do you dream of when it's this warm?"
+    },
+    {
+     "ru": "Нежные мечты растут медленно. Зато надолго.",
+     "en": "Tender dreams grow slowly, but they last."
+    }
+   ],
+   "SPARK": [
+    {
+     "ru": "Мечта подошла совсем близко. Видишь?",
+     "en": "The dream has come very close. See it?"
+    },
+    {
+     "ru": "Мечтай крупнее – сегодня можно.",
+     "en": "Dream bigger. Today it's allowed."
+    },
+    {
+     "ru": "Кажется, у мечты выросли крылья.",
+     "en": "I think the dream has grown wings."
+    }
+   ],
    "SAD": [
     {
      "ru": "Грустно. Мечты подождут, а я рядом.",
@@ -2555,6 +2807,34 @@
     {
      "ru": "Ровно. Запомни, что помогло – пригодится.",
      "en": "Steady. Remember what helped – it'll come in handy."
+    }
+   ],
+   "LOVE": [
+    {
+     "ru": "Чайник тихонько мурлычет. Налить тебе чаю?",
+     "en": "The kettle's purring softly. Tea?"
+    },
+    {
+     "ru": "Сегодня тепло без кипения. Хорошо.",
+     "en": "Warm today, without boiling. Nice."
+    },
+    {
+     "ru": "Мягкий день. Углов совсем не видно.",
+     "en": "A soft day. Not a sharp corner in sight."
+    }
+   ],
+   "SPARK": [
+    {
+     "ru": "Вот это пар – на полном ходу!",
+     "en": "Now that's steam – full speed ahead!"
+    },
+    {
+     "ru": "Огонёк что надо. Главное, не выкипеть.",
+     "en": "A fine flame. Just don't boil dry."
+    },
+    {
+     "ru": "Весь жар – в дело. Одобряю.",
+     "en": "All that heat put to work. I approve."
     }
    ],
    "SAD": [
@@ -2820,6 +3100,34 @@
      "en": "Nice. Hear how quiet it is?"
     }
    ],
+   "LOVE": [
+    {
+     "ru": "Тсс. Нежность говорит шёпотом.",
+     "en": "Shh. Tenderness speaks in a whisper."
+    },
+    {
+     "ru": "Помолчим вместе. Тепло и так слышно.",
+     "en": "Let's be quiet together. Warmth can be heard anyway."
+    },
+    {
+     "ru": "Такая тишина – самая ласковая.",
+     "en": "This kind of silence is the gentlest."
+    }
+   ],
+   "SPARK": [
+    {
+     "ru": "Слышишь? В тишине что-то зазвучало.",
+     "en": "Hear that? Something began to sing in the silence."
+    },
+    {
+     "ru": "Посижу тихо, чтобы не спугнуть идею.",
+     "en": "I'll sit quietly so I don't scare the idea off."
+    },
+    {
+     "ru": "Лучшие искры загораются без шума.",
+     "en": "The best sparks catch without a sound."
+    }
+   ],
    "SAD": [
     {
      "ru": "Грустно. Можно помолчать вместе.",
@@ -3081,6 +3389,34 @@
     {
      "ru": "Ровно. Самое время разложить пасьянс.",
      "en": "Steady. Just the time for a game of patience."
+    }
+   ],
+   "LOVE": [
+    {
+     "ru": "Обнимашки? Я за!",
+     "en": "Cuddles? I'm in!"
+    },
+    {
+     "ru": "Нежный день. Поиграем во что-нибудь тихое?",
+     "en": "A tender day. Shall we play something quiet?"
+    },
+    {
+     "ru": "Так тепло, что хочется жмуриться.",
+     "en": "So warm it makes me close my eyes."
+    }
+   ],
+   "SPARK": [
+    {
+     "ru": "О, глаза горят! Что затеваем?",
+     "en": "Ooh, bright eyes! What are we up to?"
+    },
+    {
+     "ru": "Давай придумаем что-нибудь невозможное.",
+     "en": "Let's invent something impossible."
+    },
+    {
+     "ru": "Самое время для большой затеи.",
+     "en": "Just the time for a grand scheme."
     }
    ],
    "SAD": [
@@ -3346,6 +3682,34 @@
      "en": "A steady day. Maybe a few strokes on something?"
     }
    ],
+   "LOVE": [
+    {
+     "ru": "Сделанное с нежностью видно сразу.",
+     "en": "You can always tell what was made with tenderness."
+    },
+    {
+     "ru": "Из такого тепла хорошо выходят подарки.",
+     "en": "This kind of warmth makes good presents."
+    },
+    {
+     "ru": "Руки сегодня ласковые. Им всё удастся.",
+     "en": "Your hands are gentle today. They'll manage anything."
+    }
+   ],
+   "SPARK": [
+    {
+     "ru": "Вдохновение пришло! Где наши краски?",
+     "en": "Inspiration is here! Where are our paints?"
+    },
+    {
+     "ru": "Начни с одной линии – дальше само пойдёт.",
+     "en": "Start with one line, the rest will follow."
+    },
+    {
+     "ru": "Лови его за хвост и твори.",
+     "en": "Catch it by the tail and create."
+    }
+   ],
    "SAD": [
     {
      "ru": "Грустно. Можно ничего не создавать. Я рядом.",
@@ -3609,6 +3973,34 @@
      "en": "A steady day. Trees aren't in a hurry either."
     }
    ],
+   "LOVE": [
+    {
+     "ru": "День мягкий, как мох у ручья.",
+     "en": "A day as soft as moss by the brook."
+    },
+    {
+     "ru": "Даже ветер сегодня гладит, а не дует.",
+     "en": "Even the wind strokes today instead of blowing."
+    },
+    {
+     "ru": "Нежно, как первый лепесток.",
+     "en": "Tender as the first petal."
+    }
+   ],
+   "SPARK": [
+    {
+     "ru": "Как после грозы: всё блестит и дышит.",
+     "en": "Like after a storm: everything shines and breathes."
+    },
+    {
+     "ru": "Мир сегодня полон подсказок. Смотри вокруг.",
+     "en": "The world is full of hints today. Look around."
+    },
+    {
+     "ru": "Такое чувство, будто всё зацвело разом.",
+     "en": "It feels as if everything bloomed at once."
+    }
+   ],
    "SAD": [
     {
      "ru": "Грустно. Даже в дождь деревья стоят. Я рядом.",
@@ -3870,6 +4262,34 @@
     {
      "ru": "Ровно и мягко. Так с собой и надо.",
      "en": "Steady and soft. That's how to treat yourself."
+    }
+   ],
+   "LOVE": [
+    {
+     "ru": "Оставь немного этой нежности и себе.",
+     "en": "Keep a little of that tenderness for yourself."
+    },
+    {
+     "ru": "Как хорошо, когда внутри так мягко.",
+     "en": "How good it is when it's soft inside."
+    },
+    {
+     "ru": "Ты умеешь быть тёплым местом. Для себя тоже можно.",
+     "en": "You know how to be a warm place. For yourself too."
+    }
+   ],
+   "SPARK": [
+    {
+     "ru": "Сияешь! Так приятно смотреть.",
+     "en": "You're glowing! Such a pleasure to see."
+    },
+    {
+     "ru": "Доверься этому порыву. Он твой.",
+     "en": "Trust this impulse. It's yours."
+    },
+    {
+     "ru": "Пусть получится как получится – главное, что хочется.",
+     "en": "Let it turn out as it will. What matters is that you want to."
     }
    ],
    "SAD": [

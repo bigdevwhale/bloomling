@@ -22,6 +22,8 @@ class SceneScope(private val sw: Dp, private val sh: Dp, private val iw: Dp, pri
     fun y(fy: Float): Dp = dy + ih * fy
     /** A size relative to the picture's width. */
     fun w(f: Float): Dp = iw * f
+    /** The picture's height at which something stands on the screen at [d] from the top, but never below [fy] (0..1). */
+    fun upTo(fy: Float, d: Dp?): Float = if (d == null) fy else minOf(fy, (d - dy) / ih)
     val screenW get() = sw
     val screenH get() = sh
 

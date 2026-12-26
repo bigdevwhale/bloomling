@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parent.parent
 CAT = ROOT / "tools" / "catalog"
 OUT = ROOT / "app" / "src" / "main" / "assets" / "catalog.json"
 
-MOODS = {"JOY", "CALM", "SAD", "ANXIOUS", "ANGRY"}
+MOODS = {"JOY", "CALM", "LOVE", "SPARK", "SAD", "ANXIOUS", "ANGRY", "APATHY"}
 SHADES = {"LAZY", "TENDER", "DREAMY", "PLAYFUL", "INSPIRED", "TIRED", "LONELY", "GRATEFUL", "PROUD", "LOST", "PRICKLY", "THOUGHTFUL"}
 TAGS = {"SLEPT", "PEOPLE", "WORK", "MOVE", "OUTSIDE", "CREATE", "HOME", "UNWELL"}
 TREATS = {"honey", "berries", "nuts", "mint", "apple", "cookie", "seeds", "carrot", "mushroom", "pear", "bun", "clover"}
